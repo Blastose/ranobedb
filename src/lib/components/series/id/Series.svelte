@@ -1,15 +1,19 @@
 <script lang="ts">
-	import Hr from '$lib/components/layout/Hr.svelte';
-	import DBItemShell from '$lib/components/layout/db/DBItemShell.svelte';
-	import type { Series } from '$lib/server/db/series/series';
-	import type { User } from '$lib/server/lucia/lucia';
-	import { groupBy } from '$lib/db/array';
-	import BookImageContainer from '$lib/components/layout/container/BookImageContainer.svelte';
-	import { getDisplayPrefsContext, getTitleDisplay, getTitleDisplaySub } from '$lib/display/prefs';
-	import BookImage from '$lib/components/book/BookImage.svelte';
-	import Description from '$lib/components/book/Description.svelte';
-	import PublishersSection from '$lib/components/publisher/PublishersSection.svelte';
-	import { DateNumber } from '$lib/components/form/release/releaseDate';
+	import Hr from '#lib/components/layout/Hr.svelte';
+	import DBItemShell from '#lib/components/layout/db/DBItemShell.svelte';
+	import type { Series } from '#lib/server/db/series/series.ts';
+	import type { User } from '#lib/server/lucia/lucia.ts';
+	import { groupBy } from '#lib/db/array.ts';
+	import BookImageContainer from '#lib/components/layout/container/BookImageContainer.svelte';
+	import {
+		getDisplayPrefsContext,
+		getTitleDisplay,
+		getTitleDisplaySub,
+	} from '#lib/display/prefs.ts';
+	import BookImage from '#lib/components/book/BookImage.svelte';
+	import Description from '#lib/components/book/Description.svelte';
+	import PublishersSection from '#lib/components/publisher/PublishersSection.svelte';
+	import { DateNumber } from '#lib/components/form/release/releaseDate.ts';
 	import {
 		aniDbLink,
 		anilistLink,
@@ -17,23 +21,23 @@
 		malLink,
 		wikidataLink,
 		getDomain,
-	} from '$lib/components/db-links/db-ext-links';
-	import DbExtLinkShort from '$lib/components/db-links/DbExtLinkShort.svelte';
-	import TitlesSection from '$lib/components/titles/TitlesSection.svelte';
-	import Collapsible from '$lib/components/display/Collapsible.svelte';
-	import StaffsSectionGroupedLang from '$lib/components/staff/StaffsSectionGroupedLang.svelte';
+	} from '#lib/components/db-links/db-ext-links.ts';
+	import DbExtLinkShort from '#lib/components/db-links/DbExtLinkShort.svelte';
+	import TitlesSection from '#lib/components/titles/TitlesSection.svelte';
+	import Collapsible from '#lib/components/display/Collapsible.svelte';
+	import StaffsSectionGroupedLang from '#lib/components/staff/StaffsSectionGroupedLang.svelte';
 	import SeriesModal from './SeriesModal.svelte';
 	import type { Infer, SuperValidated } from 'sveltekit-superforms';
-	import type { userListBookBatchSchema, userListSeriesSchema } from '$lib/server/zod/schema';
-	import { buildRedirectUrl } from '$lib/utils/url';
+	import type { userListBookBatchSchema, userListSeriesSchema } from '#lib/server/zod/schema.ts';
+	import { buildRedirectUrl } from '#lib/utils/url.ts';
 	import { page } from '$app/state';
 	import Tags from '../Tags.svelte';
-	import MarkdownToHtml from '$lib/components/markdown/MarkdownToHtml.svelte';
-	import BookImageBadge from '$lib/components/book/BookImageBadge.svelte';
-	import UserStats from '$lib/components/shared/UserStats.svelte';
-	import Rating from '$lib/components/shared/Rating.svelte';
+	import MarkdownToHtml from '#lib/components/markdown/MarkdownToHtml.svelte';
+	import BookImageBadge from '#lib/components/book/BookImageBadge.svelte';
+	import UserStats from '#lib/components/shared/UserStats.svelte';
+	import Rating from '#lib/components/shared/Rating.svelte';
 	import SeriesBatchBookModal from './SeriesBatchBookModal.svelte';
-	import { defaultUserListLabelsCssClass } from '$lib/utils/colors';
+	import { defaultUserListLabelsCssClass } from '#lib/utils/colors.ts';
 
 	interface Props {
 		series: Series;
@@ -102,8 +106,9 @@
 				</div>
 			{/if}
 		{:else}
-			<a class="primary-btn w-full max-w-xs" href={buildRedirectUrl(page.url, '/login')}
-				>Add to reading list</a
+			<a
+				class="primary-btn w-full max-w-xs"
+				href={buildRedirectUrl(new URL(page.url.href), '/login')}>Add to reading list</a
 			>
 		{/if}
 	{/if}

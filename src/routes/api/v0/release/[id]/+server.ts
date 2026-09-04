@@ -1,7 +1,7 @@
-import { db } from '$lib/server/db/db.js';
+import { db } from '#lib/server/db/db.ts';
 import type { RequestHandler } from './$types';
-import { error, json } from '@sveltejs/kit';
-import { DBReleases } from '$lib/server/db/releases/releases';
+import { error } from '@sveltejs/kit';
+import { DBReleases } from '#lib/server/db/releases/releases.ts';
 
 async function get(params: { id: number; locals: App.Locals }) {
 	const { id, locals } = params;
@@ -18,5 +18,5 @@ async function get(params: { id: number; locals: App.Locals }) {
 export type ReleaseApi = Awaited<ReturnType<typeof get>>;
 
 export const GET: RequestHandler = async ({ params, locals }) => {
-	return json(await get({ id: Number(params.id), locals }));
+	return Response.json(await get({ id: Number(params.id), locals }));
 };

@@ -1,14 +1,14 @@
-import { releaseSchema } from '$lib/server/zod/schema.js';
+import { releaseSchema } from '#lib/server/zod/schema.ts';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { message, setError, superValidate } from 'sveltekit-superforms';
 import { redirect as flashRedirect } from 'sveltekit-flash-message/server';
 import { zod4 } from 'sveltekit-superforms/adapters';
 import pkg from 'pg';
-import { hasEditPerms } from '$lib/db/permissions';
-import { DBReleaseActions } from '$lib/server/db/releases/actions.js';
-import { db } from '$lib/server/db/db.js';
-import { buildRedirectUrl } from '$lib/utils/url.js';
-import { dbItemActionsLimiter, isLimited } from '$lib/server/rate-limiter/rate-limiter.js';
+import { hasEditPerms } from '#lib/db/permissions.ts';
+import { DBReleaseActions } from '#lib/server/db/releases/actions.ts';
+import { db } from '#lib/server/db/db.ts';
+import { buildRedirectUrl } from '#lib/utils/url.ts';
+import { dbItemActionsLimiter, isLimited } from '#lib/server/rate-limiter/rate-limiter.ts';
 const { DatabaseError } = pkg;
 
 export const load = async ({ locals, url }) => {
@@ -18,7 +18,7 @@ export const load = async ({ locals, url }) => {
 
 	// Let users with edit perms add new releases
 	if (!hasEditPerms(locals.user)) {
-		error(403, { missingPerm: 'edit' });
+		error(403, 'Forbidden', { missingPerm: 'edit' });
 	}
 
 	const form = await superValidate(

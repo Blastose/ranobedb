@@ -1,12 +1,12 @@
 <script lang="ts">
-	import BookImage from '$lib/components/book/BookImage.svelte';
-	import BookImageBadge from '$lib/components/book/BookImageBadge.svelte';
-	import ListFilters from '$lib/components/form/book/ListFilters.svelte';
-	import SeriesFilters from '$lib/components/form/series/filters/SeriesFilters.svelte';
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import BookImageContainer from '$lib/components/layout/container/BookImageContainer.svelte';
-	import DbShell from '$lib/components/layout/db/DBShell.svelte';
-	import LinkBox from '$lib/components/layout/db/LinkBox.svelte';
+	import BookImage from '#lib/components/book/BookImage.svelte';
+	import BookImageBadge from '#lib/components/book/BookImageBadge.svelte';
+	import ListFilters from '#lib/components/form/book/ListFilters.svelte';
+	import SeriesFilters from '#lib/components/form/series/filters/SeriesFilters.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
+	import BookImageContainer from '#lib/components/layout/container/BookImageContainer.svelte';
+	import DbShell from '#lib/components/layout/db/DBShell.svelte';
+	import LinkBox from '#lib/components/layout/db/LinkBox.svelte';
 
 	let { data } = $props();
 </script>

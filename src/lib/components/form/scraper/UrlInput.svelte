@@ -1,9 +1,9 @@
 <script lang="ts">
-	import TextField from '$lib/components/form/TextField.svelte';
+	import TextField from '#lib/components/form/TextField.svelte';
 	import { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
-	import SubmitButton from '$lib/components/form/SubmitButton.svelte';
-	import type { bookWalkerScraperUrlSchema } from '$lib/server/scraper/bookwalker/bookwalker-scraper';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
+	import SubmitButton from '#lib/components/form/SubmitButton.svelte';
+	import type { bookWalkerScraperUrlSchema } from '#lib/server/scraper/bookwalker/bookwalker-scraper.ts';
 
 	interface Props {
 		urlForm: SuperValidated<Infer<typeof bookWalkerScraperUrlSchema>>;

@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { buildImageUrl } from '$lib/components/book/book';
-	import NoIndex from '$lib/components/layout/NoIndex.svelte';
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import Reviews from '$lib/components/review/Reviews.svelte';
-	import { getDisplayPrefsContext, getTitleDisplay } from '$lib/display/prefs';
+	import { buildImageUrl } from '#lib/components/book/book.ts';
+	import NoIndex from '#lib/components/layout/NoIndex.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
+	import Reviews from '#lib/components/review/Reviews.svelte';
+	import { getDisplayPrefsContext, getTitleDisplay } from '#lib/display/prefs.ts';
 
 	let { data } = $props();
 

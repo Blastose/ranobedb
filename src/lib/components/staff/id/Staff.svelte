@@ -1,10 +1,10 @@
 <script lang="ts">
-	import Hr from '$lib/components/layout/Hr.svelte';
-	import DBItemShell from '$lib/components/layout/db/DBItemShell.svelte';
-	import MarkdownToHtml from '$lib/components/markdown/MarkdownToHtml.svelte';
-	import type { Staff, StaffWorks } from '$lib/server/db/staff/staff';
-	import type { User } from '$lib/server/lucia/lucia';
-	import { getDisplayPrefsContext, getNameDisplay, getNameDisplaySub } from '$lib/display/prefs';
+	import Hr from '#lib/components/layout/Hr.svelte';
+	import DBItemShell from '#lib/components/layout/db/DBItemShell.svelte';
+	import MarkdownToHtml from '#lib/components/markdown/MarkdownToHtml.svelte';
+	import type { Staff, StaffWorks } from '#lib/server/db/staff/staff.ts';
+	import type { User } from '#lib/server/lucia/lucia.ts';
+	import { getDisplayPrefsContext, getNameDisplay, getNameDisplaySub } from '#lib/display/prefs.ts';
 	import Works from './Works.svelte';
 	import {
 		bookwalkerAuthorLink,
@@ -15,15 +15,15 @@
 		syosetuLink,
 		twitterLink,
 		wikidataLink,
-	} from '$lib/components/db-links/db-ext-links';
-	import DbExtLinkShort from '$lib/components/db-links/DbExtLinkShort.svelte';
-	import FollowStaff from '$lib/components/form/staff/FollowStaff.svelte';
+	} from '#lib/components/db-links/db-ext-links.ts';
+	import DbExtLinkShort from '#lib/components/db-links/DbExtLinkShort.svelte';
+	import FollowStaff from '#lib/components/form/staff/FollowStaff.svelte';
 	import type { Infer, SuperValidated } from 'sveltekit-superforms';
-	import type { userListStaffSchema } from '$lib/server/zod/schema';
-	import NameDisplayBoth from '$lib/components/display/NameDisplayBoth.svelte';
-	import Icon from '$lib/components/icon/Icon.svelte';
-	import LangFlag from '$lib/components/titles/LangFlag.svelte';
-	import { languageNames } from '$lib/db/dbConsts';
+	import type { userListStaffSchema } from '#lib/server/zod/schema.ts';
+	import NameDisplayBoth from '#lib/components/display/NameDisplayBoth.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
+	import LangFlag from '#lib/components/titles/LangFlag.svelte';
+	import { languageNames } from '#lib/db/dbConsts.ts';
 
 	interface Props {
 		staff: Staff;

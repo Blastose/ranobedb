@@ -1,11 +1,11 @@
 import { jsonArrayFrom, jsonObjectFrom } from 'kysely/helpers/postgres';
-import { RanobeDB } from '$lib/server/db/db';
+import { RanobeDB } from '#lib/server/db/db.ts';
 import { Kysely, sql, type InferResult } from 'kysely';
 import { DBBooks, withBookTitleCte } from '../books/books';
-import type { DB, StaffRole } from '$lib/server/db/dbTypes';
-import type { User } from '$lib/server/lucia/lucia';
+import type { DB, StaffRole } from '#lib/server/db/dbTypes.ts';
+import type { User } from '#lib/server/lucia/lucia.ts';
 import { DBSeries } from '../series/series';
-import type { staffTabs } from '$lib/db/dbConsts';
+import type { staffTabs } from '#lib/db/dbConsts.ts';
 import { paginationBuilderExecuteWithCount } from '../dbHelpers';
 
 export class DBStaff {

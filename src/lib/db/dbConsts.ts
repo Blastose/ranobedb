@@ -1,16 +1,16 @@
-import type { IconType } from '$lib/components/icon/Icon.svelte';
+import type { IconType } from '#lib/components/icon/Icon.svelte';
 import type {
 	ReadingStatus,
 	Language,
 	PublisherRelType,
 	SeriesRelType,
-} from '$lib/server/db/dbTypes';
+} from '#lib/server/db/dbTypes.ts';
 import type {
 	BehaviorSettings,
 	DisplayPrefs,
 	UserListSeriesSettings,
-} from '$lib/server/zod/schema';
-import type { LanguagePriority } from '$lib/server/zod/schema';
+} from '#lib/server/zod/schema.ts';
+import type { LanguagePriority } from '#lib/server/zod/schema.ts';
 
 export const languagesArray = [
 	'ja',

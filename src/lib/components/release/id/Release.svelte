@@ -1,24 +1,24 @@
 <script lang="ts">
-	import NameDisplay from '$lib/components/display/NameDisplay.svelte';
-	import { DateNumber } from '$lib/components/form/release/releaseDate';
-	import DBItemShell from '$lib/components/layout/db/DBItemShell.svelte';
-	import MarkdownToHtml from '$lib/components/markdown/MarkdownToHtml.svelte';
-	import { languageNames } from '$lib/db/dbConsts';
-	import type { Release } from '$lib/server/db/releases/releases';
-	import type { User } from '$lib/server/lucia/lucia';
-	import { formatDuration } from '$lib/utils/duration';
+	import NameDisplay from '#lib/components/display/NameDisplay.svelte';
+	import { DateNumber } from '#lib/components/form/release/releaseDate.ts';
+	import DBItemShell from '#lib/components/layout/db/DBItemShell.svelte';
+	import MarkdownToHtml from '#lib/components/markdown/MarkdownToHtml.svelte';
+	import { languageNames } from '#lib/db/dbConsts.ts';
+	import type { Release } from '#lib/server/db/releases/releases.ts';
+	import type { User } from '#lib/server/lucia/lucia.ts';
+	import { formatDuration } from '#lib/utils/duration.ts';
 	import {
 		getDisplayPrefsContext,
 		getReleaseTitleDisplay,
 		getReleaseTitleDisplaySub,
-	} from '$lib/display/prefs';
-	import BookImageContainer from '$lib/components/layout/container/BookImageContainer.svelte';
-	import BookImage from '$lib/components/book/BookImage.svelte';
-	import ReleaseOptions from '$lib/components/book/id/ReleaseOptions.svelte';
+	} from '#lib/display/prefs.ts';
+	import BookImageContainer from '#lib/components/layout/container/BookImageContainer.svelte';
+	import BookImage from '#lib/components/book/BookImage.svelte';
+	import ReleaseOptions from '#lib/components/book/id/ReleaseOptions.svelte';
 	import type { Infer, SuperValidated } from 'sveltekit-superforms';
-	import type { userListReleaseSchema } from '$lib/server/zod/schema';
-	import BookImageBadge from '$lib/components/book/BookImageBadge.svelte';
-	import DbExtLinkShort from '$lib/components/db-links/DbExtLinkShort.svelte';
+	import type { userListReleaseSchema } from '#lib/server/zod/schema.ts';
+	import BookImageBadge from '#lib/components/book/BookImageBadge.svelte';
+	import DbExtLinkShort from '#lib/components/db-links/DbExtLinkShort.svelte';
 
 	interface Props {
 		release: Release;

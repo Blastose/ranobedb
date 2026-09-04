@@ -1,14 +1,14 @@
-import { DBChanges } from '$lib/server/db/change/change';
-import { db } from '$lib/server/db/db';
-import { getDefaultSavedFilter } from '$lib/server/db/user/saved-filters';
-import { historyFiltersSchema, releaseFiltersSchema } from '$lib/server/zod/schema';
+import { DBChanges } from '#lib/server/db/change/change.ts';
+import { db } from '#lib/server/db/db.ts';
+import { getDefaultSavedFilter } from '#lib/server/db/user/saved-filters.ts';
+import { historyFiltersSchema, releaseFiltersSchema } from '#lib/server/zod/schema.ts';
 import { superValidate } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
 import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
-import { DBReviews } from '$lib/server/db/reviews/reviews.js';
-import { DBSeries } from '$lib/server/db/series/series';
-import { getReleases } from '$lib/server/db/releases/query.js';
+import { DBReviews } from '#lib/server/db/reviews/reviews.ts';
+import { DBSeries } from '#lib/server/db/series/series.ts';
+import { getReleases } from '#lib/server/db/releases/query.ts';
 import { z } from 'zod/v4';
 
 dayjs.extend(customParseFormat);

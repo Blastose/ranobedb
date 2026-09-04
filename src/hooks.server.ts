@@ -1,20 +1,21 @@
-import type { Theme } from '$lib/stores/themeStore';
-import { error, type Handle } from '@sveltejs/kit';
-import { getMode } from '$lib/mode/mode';
+import { error } from '@sveltejs/kit';
+import type { Handle } from '@sveltejs/kit/hooks';
+import type { Theme } from '#lib/stores/themeStore.ts';
+import { getMode } from '#lib/mode/mode.ts';
 import schedule from 'node-schedule';
-import { sendRecentlyReleasedNotifications } from '$lib/server/db/cron/release';
-import { updateBookReleaseDate, updateBookReleaseDates } from '$lib/server/db/cron/book';
+import { sendRecentlyReleasedNotifications } from '#lib/server/db/cron/release.ts';
+import { updateBookReleaseDate, updateBookReleaseDates } from '#lib/server/db/cron/book.ts';
 import {
 	updateNewlyLicensedEnglishSeries,
 	updateSeriesAverage,
 	updateSeriesPopularity,
 	updateSeriesStartEndDates,
 	updateSeriesTranslated,
-} from '$lib/server/db/cron/series';
-import { Lucia } from '$lib/server/lucia/lucia';
-import { db } from '$lib/server/db/db';
-import { DateNumber, DateNumberGenerator } from '$lib/components/form/release/releaseDate';
-import { DBUsers } from '$lib/server/db/user/user';
+} from '#lib/server/db/cron/series.ts';
+import { Lucia } from '#lib/server/lucia/lucia.ts';
+import { db } from '#lib/server/db/db.ts';
+import { DateNumber, DateNumberGenerator } from '#lib/components/form/release/releaseDate.ts';
+import { DBUsers } from '#lib/server/db/user/user.ts';
 
 schedule.scheduleJob('0 0 * * *', async function () {
 	await sendRecentlyReleasedNotifications();

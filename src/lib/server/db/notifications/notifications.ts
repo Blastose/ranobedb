@@ -1,5 +1,5 @@
 import { type InferResult, type Kysely } from 'kysely';
-import type { DB } from '$lib/server/db/dbTypes';
+import type { DB } from '#lib/server/db/dbTypes.ts';
 import { jsonObjectFrom } from 'kysely/helpers/postgres';
 
 export class Notifications {

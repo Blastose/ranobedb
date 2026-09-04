@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { staffSchema } from '$lib/server/zod/schema';
+	import type { staffSchema } from '#lib/server/zod/schema.ts';
 	import { type SuperForm, arrayProxy, type Infer } from 'sveltekit-superforms';
 
 	interface Props {

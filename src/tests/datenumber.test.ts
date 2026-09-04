@@ -1,4 +1,4 @@
-import { DateNumber, DateNumberGenerator } from '$lib/components/form/release/releaseDate';
+import { DateNumber, DateNumberGenerator } from '#lib/components/form/release/releaseDate.ts';
 import { describe, it, expect } from 'vitest';
 
 describe('date number', () => {

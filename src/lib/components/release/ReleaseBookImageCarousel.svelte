@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { languageNames, languageNamesShort } from '$lib/db/dbConsts';
-	import type { getReleases } from '$lib/server/db/releases/query';
+	import { languageNames, languageNamesShort } from '#lib/db/dbConsts.ts';
+	import type { getReleases } from '#lib/server/db/releases/query.ts';
 	import BookCarousel from '../book/BookCarousel.svelte';
 	import BookImage from '../book/BookImage.svelte';
 	import BookImageBadge from '../book/BookImageBadge.svelte';

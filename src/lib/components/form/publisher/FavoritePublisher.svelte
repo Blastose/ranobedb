@@ -1,11 +1,11 @@
 <script lang="ts">
-	import type { userListPublisherSchema } from '$lib/server/zod/schema';
+	import type { userListPublisherSchema } from '#lib/server/zod/schema.ts';
 	import type { Infer, SuperValidated } from 'sveltekit-superforms';
 	import { superForm } from 'sveltekit-superforms';
-	import SubmitButton from '$lib/components/form/SubmitButton.svelte';
+	import SubmitButton from '#lib/components/form/SubmitButton.svelte';
 	import { tick } from 'svelte';
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
-	import type { Publisher } from '$lib/server/db/publishers/publishers';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
+	import type { Publisher } from '#lib/server/db/publishers/publishers.ts';
 	import HiddenInput from '../HiddenInput.svelte';
 
 	interface Props {

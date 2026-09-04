@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { staffFilters } from '$lib/server/zod/schema';
+	import type { staffFilters } from '#lib/server/zod/schema.ts';
 	import { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
 	import StaffFiltersInput from './StaffFiltersInput.svelte';
 

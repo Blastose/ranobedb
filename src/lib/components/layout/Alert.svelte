@@ -1,6 +1,6 @@
 <script lang="ts">
-	import Icon from '$lib/components/icon/Icon.svelte';
-	import type { ToastData } from '$lib/components/toast/toast';
+	import Icon from '#lib/components/icon/Icon.svelte';
+	import type { ToastData } from '#lib/components/toast/toast.ts';
 
 	interface Props {
 		type: ToastData['type'];

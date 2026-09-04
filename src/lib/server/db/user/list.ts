@@ -1,6 +1,6 @@
-import { db } from '$lib/server/db/db';
-import type { Nullish } from '$lib/server/zod/schema';
-import { defaultUserListLabelsArray } from '$lib/db/dbConsts';
+import { db } from '#lib/server/db/db.ts';
+import type { Nullish } from '#lib/server/zod/schema.ts';
+import { defaultUserListLabelsArray } from '#lib/db/dbConsts.ts';
 import { Kysely, sql, type Transaction, type InferResult } from 'kysely';
 import { jsonArrayFrom } from 'kysely/helpers/postgres';
 import type { DB } from '../dbTypes';

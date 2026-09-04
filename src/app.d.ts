@@ -1,9 +1,9 @@
 // See https://kit.svelte.dev/docs/types#app
 
-import type { Theme } from '$lib/stores/themeStore';
-import type { ToastData } from '$lib/components/toast/toast';
-import type { Perm } from '$lib/db/permissions';
-import type { Session, User } from '$lib/server/lucia/lucia';
+import type { Theme } from '#lib/stores/themeStore.ts';
+import type { ToastData } from '#lib/components/toast/toast.ts';
+import type { Perm } from '#lib/db/permissions.ts';
+import type { Session, User } from '#lib/server/lucia/lucia.ts';
 
 interface RenderParameters {
 	sitekey: string;
@@ -33,7 +33,6 @@ interface RenderParameters {
 declare global {
 	namespace App {
 		interface Error {
-			message?: string | null;
 			dbItemDeleted?: {
 				title: string | null;
 				reason: string | null;

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { Change } from '$lib/server/db/change/change';
-	import MarkdownToHtml from '$lib/components/markdown/MarkdownToHtml.svelte';
+	import type { Change } from '#lib/server/db/change/change.ts';
+	import MarkdownToHtml from '#lib/components/markdown/MarkdownToHtml.svelte';
 
 	interface Props {
 		change: Change | undefined;

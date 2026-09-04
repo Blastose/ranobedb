@@ -1,8 +1,8 @@
 <script lang="ts">
-	import MarkdownToHtml from '$lib/components/markdown/MarkdownToHtml.svelte';
-	import { buildRevisionLink, getHistoryEntryTitle } from '$lib/db/revision';
-	import { getDisplayPrefsContext } from '$lib/display/prefs';
-	import type { Change } from '$lib/server/db/change/change';
+	import MarkdownToHtml from '#lib/components/markdown/MarkdownToHtml.svelte';
+	import { buildRevisionLink, getHistoryEntryTitle } from '#lib/db/revision.ts';
+	import { getDisplayPrefsContext } from '#lib/display/prefs.ts';
+	import type { Change } from '#lib/server/db/change/change.ts';
 
 	interface Props {
 		changes: Change[];

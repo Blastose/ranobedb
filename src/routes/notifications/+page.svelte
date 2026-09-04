@@ -1,10 +1,10 @@
 <script lang="ts">
-	import Cover from '$lib/components/image/Cover.svelte';
-	import Icon from '$lib/components/icon/Icon.svelte';
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import MarkdownToHtml from '$lib/components/markdown/MarkdownToHtml.svelte';
-	import PaginationContainer from '$lib/components/pagination/PaginationContainer.svelte';
-	import { relativeTime } from '$lib/utils/relative-time';
+	import Cover from '#lib/components/image/Cover.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
+	import MarkdownToHtml from '#lib/components/markdown/MarkdownToHtml.svelte';
+	import PaginationContainer from '#lib/components/pagination/PaginationContainer.svelte';
+	import { relativeTime } from '#lib/utils/relative-time.ts';
 
 	let { data } = $props();
 </script>

@@ -1,10 +1,10 @@
 <script lang="ts">
-	import type { BookOne } from '$lib/server/db/books/books';
+	import type { BookOne } from '#lib/server/db/books/books.ts';
 	import { DropdownMenu } from 'bits-ui';
 	import { fly } from 'svelte/transition';
-	import Icon from '$lib/components/icon/Icon.svelte';
-	import { getDomain } from '$lib/components/db-links/db-ext-links';
-	import Favicon from '$lib/components/db-links/Favicon.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
+	import { getDomain } from '#lib/components/db-links/db-ext-links.ts';
+	import Favicon from '#lib/components/db-links/Favicon.svelte';
 
 	interface Props {
 		release: BookOne['releases'][number];

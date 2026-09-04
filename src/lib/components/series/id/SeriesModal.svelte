@@ -1,31 +1,31 @@
 <script lang="ts">
 	import { Dialog } from 'bits-ui';
-	import Icon from '$lib/components/icon/Icon.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
 	import { fade, fly } from 'svelte/transition';
-	import type { userListSeriesSchema } from '$lib/server/zod/schema';
+	import type { userListSeriesSchema } from '#lib/server/zod/schema.ts';
 	import type { Infer, SuperValidated } from 'sveltekit-superforms';
 	import { superForm, formFieldProxy } from 'sveltekit-superforms';
-	import SubmitButton from '$lib/components/form/SubmitButton.svelte';
+	import SubmitButton from '#lib/components/form/SubmitButton.svelte';
 	import { tick } from 'svelte';
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
 	import {
 		defaultUserListLabelsArray,
 		languageNames,
 		languagesArray,
 		releaseFormatArray,
-	} from '$lib/db/dbConsts';
-	import TitleDisplay from '$lib/components/display/TitleDisplay.svelte';
-	import type { Series } from '$lib/server/db/series/series';
-	import MultiSelectField from '$lib/components/form/MultiSelectField.svelte';
-	import Keyed from '$lib/components/form/Keyed.svelte';
-	import SelectField from '$lib/components/form/SelectField.svelte';
-	import TextField from '$lib/components/form/TextField.svelte';
-	import CheckboxField from '$lib/components/form/CheckboxField.svelte';
-	import LabelIcon from '$lib/components/icon/LabelIcon.svelte';
-	import { defaultUserListLabelsCssClass } from '$lib/utils/colors';
-	import type { ReadingStatus } from '$lib/server/db/dbTypes';
-	import { applyReadingStatusToForm } from '$lib/utils/autoFillDates';
-	import { getBehaviorSettingsContext } from '$lib/display/prefs';
+	} from '#lib/db/dbConsts.ts';
+	import TitleDisplay from '#lib/components/display/TitleDisplay.svelte';
+	import type { Series } from '#lib/server/db/series/series.ts';
+	import MultiSelectField from '#lib/components/form/MultiSelectField.svelte';
+	import Keyed from '#lib/components/form/Keyed.svelte';
+	import SelectField from '#lib/components/form/SelectField.svelte';
+	import TextField from '#lib/components/form/TextField.svelte';
+	import CheckboxField from '#lib/components/form/CheckboxField.svelte';
+	import LabelIcon from '#lib/components/icon/LabelIcon.svelte';
+	import { defaultUserListLabelsCssClass } from '#lib/utils/colors.ts';
+	import type { ReadingStatus } from '#lib/server/db/dbTypes.ts';
+	import { applyReadingStatusToForm } from '#lib/utils/autoFillDates.ts';
+	import { getBehaviorSettingsContext } from '#lib/display/prefs.ts';
 
 	interface Props {
 		series: Series;

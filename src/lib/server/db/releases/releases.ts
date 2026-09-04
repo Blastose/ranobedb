@@ -1,9 +1,9 @@
 import { jsonArrayFrom, jsonObjectFrom } from 'kysely/helpers/postgres';
-import { RanobeDB } from '$lib/server/db/db';
+import { RanobeDB } from '#lib/server/db/db.ts';
 import type { InferResult, Kysely } from 'kysely';
 import { withBookTitleCte } from '../books/books';
-import type { DB } from '$lib/server/db/dbTypes';
-import type { User } from '$lib/server/lucia/lucia';
+import type { DB } from '#lib/server/db/dbTypes.ts';
+import type { User } from '#lib/server/lucia/lucia.ts';
 
 export class DBReleases {
 	ranobeDB: RanobeDB;

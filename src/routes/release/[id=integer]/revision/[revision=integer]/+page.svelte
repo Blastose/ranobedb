@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { buildImageUrl } from '$lib/components/book/book.js';
-	import Revision from '$lib/components/history/Revision.svelte';
-	import RevisionContainer from '$lib/components/history/RevisionContainer.svelte';
-	import MetaTags from '$lib/components/layout/MetaTags.svelte';
-	import NoIndex from '$lib/components/layout/NoIndex.svelte';
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import Release from '$lib/components/release/id/Release.svelte';
-	import { getDisplayPrefsContext, getNameDisplay } from '$lib/display/prefs.js';
+	import { buildImageUrl } from '#lib/components/book/book.ts';
+	import Revision from '#lib/components/history/Revision.svelte';
+	import RevisionContainer from '#lib/components/history/RevisionContainer.svelte';
+	import MetaTags from '#lib/components/layout/MetaTags.svelte';
+	import NoIndex from '#lib/components/layout/NoIndex.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
+	import Release from '#lib/components/release/id/Release.svelte';
+	import { getDisplayPrefsContext, getNameDisplay } from '#lib/display/prefs.ts';
 
 	let { data } = $props();
 

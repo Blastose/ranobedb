@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
-	import type { userListSeriesSettingsSchema } from '$lib/server/zod/schema';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
+	import type { userListSeriesSettingsSchema } from '#lib/server/zod/schema.ts';
 	import { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
 	import SelectField from '../../SelectField.svelte';
 	import SubmitButton from '../../SubmitButton.svelte';
@@ -10,11 +10,11 @@
 		languageNames,
 		languagesArray,
 		releaseFormatArray,
-	} from '$lib/db/dbConsts';
+	} from '#lib/db/dbConsts.ts';
 	import MultiSelectField from '../../MultiSelectField.svelte';
 	import CheckboxField from '../../CheckboxField.svelte';
 	import { Dialog } from 'bits-ui';
-	import Icon from '$lib/components/icon/Icon.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
 	import { fade, fly } from 'svelte/transition';
 	import { tick } from 'svelte';
 

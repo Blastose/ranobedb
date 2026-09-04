@@ -1,8 +1,8 @@
-import { error, json, type RequestEvent, type RequestHandler } from '@sveltejs/kit';
-import { userListStaffSchema } from '$lib/server/zod/schema';
+import { error, type RequestEvent, type RequestHandler } from '@sveltejs/kit';
+import { userListStaffSchema } from '#lib/server/zod/schema.ts';
 import * as z from 'zod';
-import { db } from '$lib/server/db/db';
-import { DBStaffListActions } from '$lib/server/db/user/staff-list';
+import { db } from '#lib/server/db/db.ts';
+import { DBStaffListActions } from '#lib/server/db/user/staff-list.ts';
 
 const apiUserListStaffSchema = userListStaffSchema.omit({
 	type: true,
@@ -36,7 +36,7 @@ async function addOrEditUserListStaff(event: RequestEvent) {
 	const validatedBody = apiUserListStaffSchema.safeParse(body);
 	if (!validatedBody.success) {
 		// cant use error() here because treeifyError doesnt satisfy Error
-		return json(z.treeifyError(validatedBody.error), { status: 400 });
+		return Response.json(z.treeifyError(validatedBody.error), { status: 400 });
 	}
 
 	const data = validatedBody.data;
@@ -70,7 +70,7 @@ async function addOrEditUserListStaff(event: RequestEvent) {
 			...data,
 		});
 	}
-	return json({ success: true, action: existingUserStaff ? 'edit' : 'add' });
+	return Response.json({ success: true, action: existingUserStaff ? 'edit' : 'add' });
 }
 
 async function deleteUserListStaff(event: RequestEvent) {
@@ -91,7 +91,7 @@ async function deleteUserListStaff(event: RequestEvent) {
 		user_id: user.id,
 		staff_id,
 	});
-	return json({ success: true });
+	return Response.json({ success: true });
 }
 
 export const PUT: RequestHandler = addOrEditUserListStaff;

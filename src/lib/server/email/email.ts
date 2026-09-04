@@ -1,7 +1,7 @@
 import type { Kysely } from 'kysely';
 import type { DB } from '../db/dbTypes';
 import { EmailBuilder, EmailSender } from './sender';
-import { getMode } from '$lib/mode/mode';
+import { getMode } from '#lib/mode/mode.ts';
 import { generateCode, generateEntropyId, type User } from '../lucia/lucia';
 import dayjs from 'dayjs';
 

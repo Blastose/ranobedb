@@ -1,8 +1,8 @@
-import { db } from '$lib/server/db/db.js';
-import { paginationBuilderExecuteWithCount } from '$lib/server/db/dbHelpers.js';
-import { DBReviews } from '$lib/server/db/reviews/reviews.js';
-import { DBUsers } from '$lib/server/db/user/user';
-import { pageSchema } from '$lib/server/zod/schema.js';
+import { db } from '#lib/server/db/db.ts';
+import { paginationBuilderExecuteWithCount } from '#lib/server/db/dbHelpers.ts';
+import { DBReviews } from '#lib/server/db/reviews/reviews.ts';
+import { DBUsers } from '#lib/server/db/user/user.ts';
+import { pageSchema } from '#lib/server/zod/schema.ts';
 import { error } from '@sveltejs/kit';
 import { superValidate } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';

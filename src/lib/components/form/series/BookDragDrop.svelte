@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { flip } from 'svelte/animate';
-	import Icon from '$lib/components/icon/Icon.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
 	import { quintOut } from 'svelte/easing';
 	import DndItem from './DndItem.svelte';
-	import TitleDisplay from '$lib/components/display/TitleDisplay.svelte';
-	import type { seriesSchema } from '$lib/server/zod/schema';
+	import TitleDisplay from '#lib/components/display/TitleDisplay.svelte';
+	import type { seriesSchema } from '#lib/server/zod/schema.ts';
 	import { tick } from 'svelte';
-	import { seriesBookTypeArray } from '$lib/db/dbConsts';
+	import { seriesBookTypeArray } from '#lib/db/dbConsts.ts';
 	import { arrayProxy, type Infer, type SuperForm } from 'sveltekit-superforms';
 
 	interface Props {

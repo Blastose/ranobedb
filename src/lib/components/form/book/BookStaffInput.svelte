@@ -1,7 +1,7 @@
 <script lang="ts">
-	import NameDisplayBoth from '$lib/components/display/NameDisplayBoth.svelte';
-	import { staffRolesArray } from '$lib/db/dbConsts';
-	import type { bookSchema } from '$lib/server/zod/schema';
+	import NameDisplayBoth from '#lib/components/display/NameDisplayBoth.svelte';
+	import { staffRolesArray } from '#lib/db/dbConsts.ts';
+	import type { bookSchema } from '#lib/server/zod/schema.ts';
 	import type { ApiStaff } from '../../../../routes/api/i/staff/+server';
 	import ComboboxInput from '../ComboboxInput.svelte';
 	import { type SuperForm, arrayProxy, type Infer } from 'sveltekit-superforms';

@@ -1,14 +1,14 @@
-import type { DB, UserListLabel } from '$lib/server/db/dbTypes';
+import type { DB, UserListLabel } from '#lib/server/db/dbTypes.ts';
 import {
 	defaultBehaviorSettings,
 	defaultDisplayPrefs,
 	defaultUserListLabels,
-} from '$lib/db/dbConsts';
+} from '#lib/db/dbConsts.ts';
 import type { Insertable, Kysely, Transaction } from 'kysely';
-import type { BehaviorSettings, DisplayPrefs } from '$lib/server/zod/schema';
+import type { BehaviorSettings, DisplayPrefs } from '#lib/server/zod/schema.ts';
 import { deletedUser } from './ranobebot';
-import type { User } from '$lib/server/lucia/lucia';
-import { hashPassword } from '$lib/server/password/hash';
+import type { User } from '#lib/server/lucia/lucia.ts';
+import { hashPassword } from '#lib/server/password/hash.ts';
 
 export async function insertDefaultUserListLabels(trx: Transaction<DB>, userId: string) {
 	const defaultUserListLabelValues = defaultUserListLabels.map((v, i) => {

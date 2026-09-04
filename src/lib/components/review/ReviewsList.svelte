@@ -1,6 +1,6 @@
 <script lang="ts">
-	import PaginationContainer from '$lib/components/pagination/PaginationContainer.svelte';
-	import type { BookReview } from '$lib/server/db/reviews/reviews';
+	import PaginationContainer from '#lib/components/pagination/PaginationContainer.svelte';
+	import type { BookReview } from '#lib/server/db/reviews/reviews.ts';
 	import Review from './Review.svelte';
 
 	interface Props {

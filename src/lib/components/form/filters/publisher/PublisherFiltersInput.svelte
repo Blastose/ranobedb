@@ -1,11 +1,11 @@
 <script lang="ts">
-	import type { publisherFilters } from '$lib/server/zod/schema';
-	import ComboboxInput from '$lib/components/form/ComboboxInput.svelte';
+	import type { publisherFilters } from '#lib/server/zod/schema.ts';
+	import ComboboxInput from '#lib/components/form/ComboboxInput.svelte';
 	import { type SuperForm, arrayProxy, type Infer } from 'sveltekit-superforms';
 	import HiddenInput from '../../HiddenInput.svelte';
-	import Icon from '$lib/components/icon/Icon.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
 	import type { ApiPublisher } from '../../../../../routes/api/i/publisher/+server';
-	import NameDisplay from '$lib/components/display/NameDisplay.svelte';
+	import NameDisplay from '#lib/components/display/NameDisplay.svelte';
 
 	interface Props {
 		form: SuperForm<Infer<typeof publisherFilters>, App.Superforms.Message>;

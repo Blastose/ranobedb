@@ -1,27 +1,27 @@
 <script lang="ts">
-	import BookEditionStaffInput from '$lib/components/form/book/BookEditionStaffInput.svelte';
-	import CheckboxField from '$lib/components/form/CheckboxField.svelte';
-	import LinkInput from '$lib/components/form/LinkInput.svelte';
-	import ReleaseDateInput from '$lib/components/form/release/ReleaseDateInput.svelte';
-	import SelectField from '$lib/components/form/SelectField.svelte';
-	import SubmitButton from '$lib/components/form/SubmitButton.svelte';
-	import TextareaFieldMarkdown from '$lib/components/form/TextareaFieldMarkdown.svelte';
-	import TextField from '$lib/components/form/TextField.svelte';
-	import Hr from '$lib/components/layout/Hr.svelte';
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
+	import BookEditionStaffInput from '#lib/components/form/book/BookEditionStaffInput.svelte';
+	import CheckboxField from '#lib/components/form/CheckboxField.svelte';
+	import LinkInput from '#lib/components/form/LinkInput.svelte';
+	import ReleaseDateInput from '#lib/components/form/release/ReleaseDateInput.svelte';
+	import SelectField from '#lib/components/form/SelectField.svelte';
+	import SubmitButton from '#lib/components/form/SubmitButton.svelte';
+	import TextareaFieldMarkdown from '#lib/components/form/TextareaFieldMarkdown.svelte';
+	import TextField from '#lib/components/form/TextField.svelte';
+	import Hr from '#lib/components/layout/Hr.svelte';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
 	import {
 		languageNames,
 		languagesArray,
 		releaseFormatArray,
 		releaseTypeArray,
 		seriesStatusArray,
-	} from '$lib/db/dbConsts';
-	import type { scrapedBookDataSchema } from '$lib/server/zod/schema';
+	} from '#lib/db/dbConsts.ts';
+	import type { scrapedBookDataSchema } from '#lib/server/zod/schema.ts';
 	import SuperDebug, { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
 	import StaffNotInDbInput from './StaffNotInDbInput.svelte';
 	import PublishersNotInDbInput from './PublishersNotInDbInput.svelte';
-	import ReleasePublisherInput from '$lib/components/form/release/ReleasePublisherInput.svelte';
-	import TitlesInput from '$lib/components/form/book/TitlesInput.svelte';
+	import ReleasePublisherInput from '#lib/components/form/release/ReleasePublisherInput.svelte';
+	import TitlesInput from '#lib/components/form/book/TitlesInput.svelte';
 	import { run } from 'svelte/legacy';
 
 	interface Props {

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { PUBLIC_CF_TURNSTILE_SITE_KEY } from '$env/static/public';
+	import { PUBLIC_CF_TURNSTILE_SITE_KEY } from '$app/env/public';
 	import SubmitButton from '../SubmitButton.svelte';
 	import Turnstile from '../cf/Turnstile.svelte';
 

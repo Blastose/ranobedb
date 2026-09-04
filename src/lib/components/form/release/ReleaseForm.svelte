@@ -1,21 +1,21 @@
 <script lang="ts">
-	import type { releaseSchema } from '$lib/server/zod/schema';
+	import type { releaseSchema } from '#lib/server/zod/schema.ts';
 	import SuperDebug, { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
 	import TextField from '../TextField.svelte';
-	import SubmitButton from '$lib/components/form/SubmitButton.svelte';
-	import Hr from '$lib/components/layout/Hr.svelte';
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
+	import SubmitButton from '#lib/components/form/SubmitButton.svelte';
+	import Hr from '#lib/components/layout/Hr.svelte';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
 	import VisibilityInputs from '../all/VisibilityInputs.svelte';
-	import { hasVisibilityPerms } from '$lib/db/permissions';
-	import type { User } from '$lib/server/lucia/lucia';
-	import type { ReleaseEdit } from '$lib/server/db/releases/releases';
+	import { hasVisibilityPerms } from '#lib/db/permissions.ts';
+	import type { User } from '#lib/server/lucia/lucia.ts';
+	import type { ReleaseEdit } from '#lib/server/db/releases/releases.ts';
 	import ReleasePublisherInput from './ReleasePublisherInput.svelte';
 	import ReleaseBookInput from './ReleaseBookInput.svelte';
 	import ReleaseDateInput from './ReleaseDateInput.svelte';
 	import { formFieldProxy } from 'sveltekit-superforms';
-	import { languageNames, languagesArray, releaseFormatArray } from '$lib/db/dbConsts';
+	import { languageNames, languagesArray, releaseFormatArray } from '#lib/db/dbConsts.ts';
 	import SelectField from '../SelectField.svelte';
-	import NameDisplay from '$lib/components/display/NameDisplay.svelte';
+	import NameDisplay from '#lib/components/display/NameDisplay.svelte';
 	import TextareaFieldMarkdown from '../TextareaFieldMarkdown.svelte';
 	import LinkInput from '../LinkInput.svelte';
 

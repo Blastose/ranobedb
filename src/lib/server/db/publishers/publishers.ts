@@ -1,11 +1,11 @@
 import { jsonArrayFrom, jsonObjectFrom } from 'kysely/helpers/postgres';
-import { RanobeDB } from '$lib/server/db/db';
+import { RanobeDB } from '#lib/server/db/db.ts';
 import { sql, type InferResult, type Kysely } from 'kysely';
 import { DBBooks } from '../books/books';
-import type { DB, ReleasePublisherType } from '$lib/server/db/dbTypes';
-import type { User } from '$lib/server/lucia/lucia';
+import type { DB, ReleasePublisherType } from '#lib/server/db/dbTypes.ts';
+import type { User } from '#lib/server/lucia/lucia.ts';
 import { DBSeries } from '../series/series';
-import type { publisherTabs } from '$lib/db/dbConsts';
+import type { publisherTabs } from '#lib/db/dbConsts.ts';
 import { paginationBuilderExecuteWithCount } from '../dbHelpers';
 
 export class DBPublishers {

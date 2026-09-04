@@ -1,6 +1,6 @@
 import { encodeBase32LowerCaseNoPadding } from '@oslojs/encoding';
 import { fail } from 'sveltekit-superforms';
-import { db } from '$lib/server/db/db.js';
+import { db } from '#lib/server/db/db.ts';
 import type { RequestEvent } from '../$types';
 
 export const refreshpat = async ({ locals }: RequestEvent) => {

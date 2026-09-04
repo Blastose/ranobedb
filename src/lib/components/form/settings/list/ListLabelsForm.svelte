@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
-	import type { userListLabelsSchema } from '$lib/server/zod/schema';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
+	import type { userListLabelsSchema } from '#lib/server/zod/schema.ts';
 	import { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
 	import SubmitButton from '../../SubmitButton.svelte';
-	import Hr from '$lib/components/layout/Hr.svelte';
-	import TextField from '$lib/components/form/TextField.svelte';
+	import Hr from '#lib/components/layout/Hr.svelte';
+	import TextField from '#lib/components/form/TextField.svelte';
 	import SelectField from '../../SelectField.svelte';
-	import Icon from '$lib/components/icon/Icon.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
 	import { Dialog } from 'bits-ui';
 	import { fade, fly } from 'svelte/transition';
 	import { tick } from 'svelte';

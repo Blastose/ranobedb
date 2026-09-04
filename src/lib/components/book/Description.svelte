@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { fade } from 'svelte/transition';
-	import Icon from '$lib/components/icon/Icon.svelte';
-	import MarkdownToHtml from '$lib/components/markdown/MarkdownToHtml.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
+	import MarkdownToHtml from '#lib/components/markdown/MarkdownToHtml.svelte';
 
 	let parentDescriptionElement: HTMLDivElement | undefined = $state();
 	let descriptionElement: HTMLParagraphElement | undefined = $state();

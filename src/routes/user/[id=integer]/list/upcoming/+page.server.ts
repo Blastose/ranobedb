@@ -2,16 +2,16 @@ import {
 	DateNumber,
 	DateNumberGenerator,
 	getTodayAsDateNumber,
-} from '$lib/components/form/release/releaseDate.js';
-import { groupBy } from '$lib/db/array.js';
-import { db } from '$lib/server/db/db';
-import { profilePrivateError } from '$lib/server/db/user/profile-private-error.js';
-import { DBUsers } from '$lib/server/db/user/user.js';
+} from '#lib/components/form/release/releaseDate.ts';
+import { groupBy } from '#lib/db/array.ts';
+import { db } from '#lib/server/db/db.ts';
+import { profilePrivateError } from '#lib/server/db/user/profile-private-error.ts';
+import { DBUsers } from '#lib/server/db/user/user.ts';
 import {
 	releaseFiltersObjCalendarSchema,
 	releaseFiltersSchema,
 	userListReleaseSchema,
-} from '$lib/server/zod/schema.js';
+} from '#lib/server/zod/schema.ts';
 import { error } from '@sveltejs/kit';
 import type { Expression, SqlBool } from 'kysely';
 import { jsonObjectFrom } from 'kysely/helpers/postgres';

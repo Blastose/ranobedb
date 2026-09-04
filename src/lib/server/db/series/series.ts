@@ -7,13 +7,13 @@ import {
 	sql,
 	type SqlBool,
 } from 'kysely';
-import { RanobeDB } from '$lib/server/db/db';
-import type { DB } from '$lib/server/db/dbTypes';
-import { type LanguagePriority } from '$lib/server/zod/schema';
-import { defaultLangPrio, type UserListStatus } from '$lib/db/dbConsts';
+import { RanobeDB } from '#lib/server/db/db.ts';
+import type { DB } from '#lib/server/db/dbTypes.ts';
+import { type LanguagePriority } from '#lib/server/zod/schema.ts';
+import { defaultLangPrio, type UserListStatus } from '#lib/db/dbConsts.ts';
 import { withBookTitleCte } from '../books/books';
-import type { User } from '$lib/server/lucia/lucia';
-import { escapeRegex } from '$lib/db/match';
+import type { User } from '#lib/server/lucia/lucia.ts';
+import { escapeRegex } from '#lib/db/match.ts';
 
 function titleCaseBuilder(
 	eb: ExpressionBuilder<DB, 'series_title' | 'series'>,

@@ -1,12 +1,12 @@
 <script lang="ts">
-	import RanobeDb from '$lib/components/layout/RanobeDB.svelte';
+	import RanobeDb from '#lib/components/layout/RanobeDB.svelte';
 	import { page } from '$app/state';
 	import SidebarListItem from './SidebarListItem.svelte';
 	import SidebarSection from './SidebarSection.svelte';
-	import type { User } from '$lib/server/lucia/lucia';
+	import type { User } from '#lib/server/lucia/lucia.ts';
 	import SidebarFormButton from './SidebarFormButton.svelte';
-	import Icon from '$lib/components/icon/Icon.svelte';
-	import { getSidebarStoreContext } from '$lib/stores/sidebarStore';
+	import Icon from '#lib/components/icon/Icon.svelte';
+	import { getSidebarStoreContext } from '#lib/stores/sidebarStore.ts';
 	import Hr from '../Hr.svelte';
 
 	interface Props {

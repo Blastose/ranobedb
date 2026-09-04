@@ -1,15 +1,15 @@
 <script lang="ts">
-	import Cover from '$lib/components/image/Cover.svelte';
-	import ReleaseOptions from '$lib/components/book/id/ReleaseOptions.svelte';
-	import ReleaseTitleDisplay from '$lib/components/display/ReleaseTitleDisplay.svelte';
-	import TitleDisplay from '$lib/components/display/TitleDisplay.svelte';
-	import ReleaseFilters from '$lib/components/form/release/filters/ReleaseFilters.svelte';
-	import Icon from '$lib/components/icon/Icon.svelte';
-	import DbShell from '$lib/components/layout/db/DBShell.svelte';
-	import ListTabs from '$lib/components/layout/list/ListTabs.svelte';
-	import NoIndex from '$lib/components/layout/NoIndex.svelte';
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import LangChip from '$lib/components/titles/LangChip.svelte';
+	import Cover from '#lib/components/image/Cover.svelte';
+	import ReleaseOptions from '#lib/components/book/id/ReleaseOptions.svelte';
+	import ReleaseTitleDisplay from '#lib/components/display/ReleaseTitleDisplay.svelte';
+	import TitleDisplay from '#lib/components/display/TitleDisplay.svelte';
+	import ReleaseFilters from '#lib/components/form/release/filters/ReleaseFilters.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
+	import DbShell from '#lib/components/layout/db/DBShell.svelte';
+	import ListTabs from '#lib/components/layout/list/ListTabs.svelte';
+	import NoIndex from '#lib/components/layout/NoIndex.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
+	import LangChip from '#lib/components/titles/LangChip.svelte';
 
 	let { data } = $props();
 

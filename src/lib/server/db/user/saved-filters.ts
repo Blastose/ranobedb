@@ -1,7 +1,7 @@
-import { db } from '$lib/server/db/db';
-import type { SavedFilterEntry } from '$lib/server/zod/schema';
-import type { DbItem } from '$lib/server/db/dbTypes';
-import { defaultFilterName } from '$lib/db/dbConsts';
+import { db } from '#lib/server/db/db.ts';
+import type { SavedFilterEntry } from '#lib/server/zod/schema.ts';
+import type { DbItem } from '#lib/server/db/dbTypes.ts';
+import { defaultFilterName } from '#lib/db/dbConsts.ts';
 
 export async function getSavedFilters(
 	userId: string | undefined,

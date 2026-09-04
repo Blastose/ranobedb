@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Theme } from '$lib/stores/themeStore';
+	import type { Theme } from '#lib/stores/themeStore.ts';
 
 	interface Props {
 		bgImageStyle: string | null;

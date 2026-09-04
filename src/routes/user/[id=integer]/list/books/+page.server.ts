@@ -1,8 +1,8 @@
-import { getBooks } from '$lib/server/db/books/query.js';
-import { db } from '$lib/server/db/db';
-import { getUserLabelCounts, getUserListCounts } from '$lib/server/db/user/list';
-import { profilePrivateError } from '$lib/server/db/user/profile-private-error.js';
-import { DBUsers } from '$lib/server/db/user/user.js';
+import { getBooks } from '#lib/server/db/books/query.ts';
+import { db } from '#lib/server/db/db.ts';
+import { getUserLabelCounts, getUserListCounts } from '#lib/server/db/user/list.ts';
+import { profilePrivateError } from '#lib/server/db/user/profile-private-error.ts';
+import { DBUsers } from '#lib/server/db/user/user.ts';
 import {
 	listLabelsSchema,
 	pageSchema,
@@ -10,11 +10,11 @@ import {
 	bookFiltersSchema,
 	bookListSchema,
 	listFiltersSchema,
-} from '$lib/server/zod/schema.js';
+} from '#lib/server/zod/schema.ts';
 import { error } from '@sveltejs/kit';
 import { superValidate } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
-import { getSavedFilters, getDefaultSavedFilter } from '$lib/server/db/user/saved-filters';
+import { getSavedFilters, getDefaultSavedFilter } from '#lib/server/db/user/saved-filters.ts';
 
 export const load = async ({ url, params, locals }) => {
 	const userIdNumeric = Number(params.id);

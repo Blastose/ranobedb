@@ -1,13 +1,13 @@
-import { releaseFiltersObjSchema, releaseFiltersSchema } from '$lib/server/zod/schema';
+import { releaseFiltersObjSchema, releaseFiltersSchema } from '#lib/server/zod/schema.ts';
 import { superValidate, type Infer, type SuperValidated } from 'sveltekit-superforms';
 import { DBReleases } from './releases';
 import { DeduplicateJoinsPlugin, sql, type Expression, type Kysely, type SqlBool } from 'kysely';
 import type { DB } from '../dbTypes';
-import type { User } from '$lib/server/lucia/lucia';
+import type { User } from '#lib/server/lucia/lucia.ts';
 import { paginationBuilderExecuteWithCount } from '../dbHelpers';
 import { zod4 } from 'sveltekit-superforms/adapters';
-import { dateStringToNumber } from '$lib/components/form/release/releaseDate';
-import { normalizeTitle } from '$lib/utils/title';
+import { dateStringToNumber } from '#lib/components/form/release/releaseDate.ts';
+import { normalizeTitle } from '#lib/utils/title.ts';
 
 export async function getReleases(params: {
 	currentPage: number;

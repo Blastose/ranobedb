@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { onNavigate } from '$app/navigation';
-	import Icon from '$lib/components/icon/Icon.svelte';
-	import { clickOutside } from '$lib/utils/actions';
-	import { search } from '$lib/components/layout/header/search.js';
+	import Icon from '#lib/components/icon/Icon.svelte';
+	import { clickOutside } from '#lib/utils/actions.ts';
+	import { search } from '#lib/components/layout/header/search.ts';
 	import { fly } from 'svelte/transition';
-	import TitleDisplay from '$lib/components/display/TitleDisplay.svelte';
-	import { DateNumber } from '$lib/components/form/release/releaseDate';
-	import NameDisplay from '$lib/components/display/NameDisplay.svelte';
+	import TitleDisplay from '#lib/components/display/TitleDisplay.svelte';
+	import { DateNumber } from '#lib/components/form/release/releaseDate.ts';
+	import NameDisplay from '#lib/components/display/NameDisplay.svelte';
 	import { onMount } from 'svelte';
-	import Cover from '$lib/components/image/Cover.svelte';
+	import Cover from '#lib/components/image/Cover.svelte';
 
 	let debounceTimer: ReturnType<typeof setTimeout>;
 	let loading = $state(false);
@@ -45,7 +45,9 @@
 		focus_state = 'not-active';
 	}
 
-	onNavigate(() => {
+	onNavigate(({ shallow }) => {
+		if (shallow) return;
+
 		focus_state = 'not-active';
 	});
 
@@ -91,9 +93,9 @@
 		<Icon name="search" />
 	</div>
 	{#if inputValue}
-		<button class="absolute right-0 top-0 p-2" aria-label="Clear input" onclick={clearInput}>
-			<Icon name="close"></Icon>
-		</button>
+		<button class="absolute right-0 top-0 p-2" aria-label="Clear input" onclick={clearInput}
+			><Icon name="close" /></button
+		>
 	{/if}
 	{#if focus_state === 'active' && inputValue}
 		<div class="results-display thin-scrollbar" transition:fly={{ duration: 150, y: -10 }}>
@@ -213,7 +215,8 @@
 					{/if}
 				{:else}
 					<p class="flex items-center gap-2">
-						<Icon class="animate-spin" name="loading"></Icon>Loading...
+						<Icon class="animate-spin" name="loading" />
+						Loading...
 					</p>
 				{/if}
 			</div>

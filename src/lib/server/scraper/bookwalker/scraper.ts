@@ -2,9 +2,9 @@ import { JSDOM } from 'jsdom';
 import { z } from 'zod/v4';
 import { fullToHalf } from '../char-conversion';
 import { filter } from './filter-bw-titles';
-import type { Nullish } from '$lib/server/zod/schema';
-import type { StaffRole } from '$lib/server/db/dbTypes';
-import { staffRolesArray } from '$lib/db/dbConsts';
+import type { Nullish } from '#lib/server/zod/schema.ts';
+import type { StaffRole } from '#lib/server/db/dbTypes.ts';
+import { staffRolesArray } from '#lib/db/dbConsts.ts';
 
 const zStaffRole = z.enum(staffRolesArray).catch('staff');
 

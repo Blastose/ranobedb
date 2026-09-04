@@ -1,9 +1,9 @@
 import type { RequestHandler } from './$types';
-import { error, json } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 
 export const GET: RequestHandler = async ({ locals }) => {
 	if (!locals.user) {
-		error(401, { message: 'unauthorized' });
+		error(401, 'unauthorized');
 	}
-	return json(locals.user);
+	return Response.json(locals.user);
 };

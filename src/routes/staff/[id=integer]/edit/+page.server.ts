@@ -1,19 +1,19 @@
-import { revisionSchema, staffSchema } from '$lib/server/zod/schema.js';
+import { revisionSchema, staffSchema } from '#lib/server/zod/schema.ts';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { redirect as flashRedirect } from 'sveltekit-flash-message/server';
 import pkg from 'pg';
 const { DatabaseError } = pkg;
 import { message, superValidate } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
-import { hasEditPerms, hasVisibilityPerms } from '$lib/db/permissions';
-import { ChangePermissionError } from '$lib/server/db/errors/errors.js';
-import { getCurrentVisibilityStatus } from '$lib/server/db/dbHelpers';
-import { DBStaff } from '$lib/server/db/staff/staff.js';
-import { DBStaffActions } from '$lib/server/db/staff/actions.js';
-import { revertedRevisionMarkdown } from '$lib/db/revision.js';
-import { db } from '$lib/server/db/db.js';
-import { buildRedirectUrl } from '$lib/utils/url.js';
-import { dbItemActionsLimiter, isLimited } from '$lib/server/rate-limiter/rate-limiter.js';
+import { hasEditPerms, hasVisibilityPerms } from '#lib/db/permissions.ts';
+import { ChangePermissionError } from '#lib/server/db/errors/errors.ts';
+import { getCurrentVisibilityStatus } from '#lib/server/db/dbHelpers.ts';
+import { DBStaff } from '#lib/server/db/staff/staff.ts';
+import { DBStaffActions } from '#lib/server/db/staff/actions.ts';
+import { revertedRevisionMarkdown } from '#lib/db/revision.ts';
+import { db } from '#lib/server/db/db.ts';
+import { buildRedirectUrl } from '#lib/utils/url.ts';
+import { dbItemActionsLimiter, isLimited } from '#lib/server/rate-limiter/rate-limiter.ts';
 
 export const load = async ({ params, locals, url }) => {
 	if (!locals.user) {

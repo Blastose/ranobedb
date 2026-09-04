@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
-	import type { displayPrefsSchema } from '$lib/server/zod/schema';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
+	import type { displayPrefsSchema } from '#lib/server/zod/schema.ts';
 	import { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
 	import TitlePrefsInput from './TitlePrefsInput.svelte';
 	import SelectField from '../SelectField.svelte';
 	import SubmitButton from '../SubmitButton.svelte';
 	import CheckboxField from '../CheckboxField.svelte';
-	import ReadingListBadge from '$lib/components/book/ReadingListBadge.svelte';
+	import ReadingListBadge from '#lib/components/book/ReadingListBadge.svelte';
 
 	interface Props {
 		displayPrefsForm: SuperValidated<Infer<typeof displayPrefsSchema>>;

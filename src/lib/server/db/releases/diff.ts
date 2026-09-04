@@ -1,5 +1,5 @@
-import { formatDuration } from '$lib/utils/duration';
-import { DateNumber } from '$lib/components/form/release/releaseDate';
+import { formatDuration } from '#lib/utils/duration.ts';
+import { DateNumber } from '#lib/components/form/release/releaseDate.ts';
 import {
 	generateReleaseBookChangeStringFromBooks,
 	generateReleasePublisherChangeStringFromPublishers,
@@ -8,8 +8,8 @@ import {
 	getDiffWords,
 	pushIfNotUndefined,
 	type Diff,
-} from '$lib/components/history/utils.js';
-import type { DisplayPrefs } from '$lib/server/zod/schema';
+} from '#lib/components/history/utils.ts';
+import type { DisplayPrefs } from '#lib/server/zod/schema.ts';
 import type { ReleaseEdit } from './releases';
 
 export function getReleaseDiffs(params: {

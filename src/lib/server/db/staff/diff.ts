@@ -4,7 +4,7 @@ import {
 	getDiffWords,
 	pushIfNotUndefined,
 	type Diff,
-} from '$lib/components/history/utils.js';
+} from '#lib/components/history/utils.ts';
 import type { StaffEdit } from './staff';
 
 export function getStaffDiffs(params: { prevStaffHistEdit: StaffEdit; staffHistEdit: StaffEdit }) {

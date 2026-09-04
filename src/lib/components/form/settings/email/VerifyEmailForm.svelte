@@ -1,12 +1,12 @@
 <script lang="ts">
-	import type { sendEmailVerificationSchema, verifyEmailSchema } from '$lib/server/zod/schema';
+	import type { sendEmailVerificationSchema, verifyEmailSchema } from '#lib/server/zod/schema.ts';
 	import SuperDebug, { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
-	import TextField from '$lib/components/form/TextField.svelte';
-	import SubmitButton from '$lib/components/form/SubmitButton.svelte';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
+	import TextField from '#lib/components/form/TextField.svelte';
+	import SubmitButton from '#lib/components/form/SubmitButton.svelte';
 	import Turnstile from '../../cf/Turnstile.svelte';
 	import PasswordField from '../../PasswordField.svelte';
-	import { PUBLIC_CF_TURNSTILE_SITE_KEY } from '$env/static/public';
+	import { PUBLIC_CF_TURNSTILE_SITE_KEY } from '$app/env/public';
 
 	interface Props {
 		sendEmailVerificationForm: SuperValidated<Infer<typeof sendEmailVerificationSchema>>;

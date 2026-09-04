@@ -1,23 +1,23 @@
 <script lang="ts">
-	import type { bookSchema } from '$lib/server/zod/schema';
+	import type { bookSchema } from '#lib/server/zod/schema.ts';
 	import SuperDebug, {
 		fileProxy,
 		superForm,
 		type Infer,
 		type SuperValidated,
 	} from 'sveltekit-superforms';
-	import SubmitButton from '$lib/components/form/SubmitButton.svelte';
-	import type { BookEdit } from '$lib/server/db/books/books';
-	import Hr from '$lib/components/layout/Hr.svelte';
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
+	import SubmitButton from '#lib/components/form/SubmitButton.svelte';
+	import type { BookEdit } from '#lib/server/db/books/books.ts';
+	import Hr from '#lib/components/layout/Hr.svelte';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
 	import VisibilityInputs from '../all/VisibilityInputs.svelte';
-	import { hasVisibilityPerms } from '$lib/db/permissions';
-	import type { User } from '$lib/server/lucia/lucia';
+	import { hasVisibilityPerms } from '#lib/db/permissions.ts';
+	import type { User } from '#lib/server/lucia/lucia.ts';
 	import BookEditionStaffInput from './BookEditionStaffInput.svelte';
 	import TextareaFieldMarkdown from '../TextareaFieldMarkdown.svelte';
-	import { languageNames, languagesArray } from '$lib/db/dbConsts';
+	import { languageNames, languagesArray } from '#lib/db/dbConsts.ts';
 	import SelectField from '../SelectField.svelte';
-	import { buildImageUrl } from '$lib/components/book/book';
+	import { buildImageUrl } from '#lib/components/book/book.ts';
 	import TextField from '../TextField.svelte';
 	import TitlesInput from './TitlesInput.svelte';
 	import CheckboxField from '../CheckboxField.svelte';

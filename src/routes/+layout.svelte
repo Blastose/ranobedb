@@ -1,27 +1,30 @@
 <script lang="ts">
 	import { run } from 'svelte/legacy';
 	import '../app.css';
-	import Layout from '$lib/components/layout/Layout.svelte';
-	import { createThemeStore } from '$lib/stores/themeStore';
+	import Layout from '#lib/components/layout/Layout.svelte';
+	import { createThemeStore } from '#lib/stores/themeStore.ts';
 	import { onNavigate } from '$app/navigation';
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
 	import { getFlash } from 'sveltekit-flash-message';
 	import { page } from '$app/state';
 	import { setContext } from 'svelte';
 	import { writable } from 'svelte/store';
-	import { getBehaviorSettingsUser, getDisplayPrefsUser } from '$lib/display/prefs';
-	import Progress from '$lib/components/layout/Progress.svelte';
+	import { getBehaviorSettingsUser, getDisplayPrefsUser } from '#lib/display/prefs.ts';
+	import Progress from '#lib/components/layout/Progress.svelte';
 	import { beforeNavigate } from '$app/navigation';
 	import { updated } from '$app/state';
-	import { createRelCalStore } from '$lib/stores/releaseCalendarViewStore';
+	import { createRelCalStore } from '#lib/stores/releaseCalendarViewStore.ts';
 
-	beforeNavigate(({ willUnload, to }) => {
+	beforeNavigate(({ willUnload, to, shallow }) => {
+		if (shallow) return;
+
 		if (updated.current && !willUnload && to?.url) {
 			location.href = to.url.href;
 		}
 	});
 
 	onNavigate((navigation) => {
+		if (navigation.shallow) return;
 		// if (!document.startViewTransition) return;
 		// return new Promise((resolve) => {
 		// 	document.startViewTransition(async () => {
@@ -81,7 +84,7 @@
 	setContext('today', () => data.today);
 </script>
 
-<svelte:document onkeydown={handleKeyDown} />
+<svelte:document onkeydown={handleKeyDown}></svelte:document>
 
 <Progress />
 

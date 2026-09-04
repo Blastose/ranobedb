@@ -1,5 +1,5 @@
-import { browser } from '$app/environment';
-import type { Nullish } from '$lib/server/zod/schema';
+import { browser } from '$app/env';
+import type { Nullish } from '#lib/server/zod/schema.ts';
 import { getContext } from 'svelte';
 import { writable } from 'svelte/store';
 

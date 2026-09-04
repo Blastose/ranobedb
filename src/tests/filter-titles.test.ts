@@ -1,4 +1,4 @@
-import { filter } from '$lib/server/scraper/bookwalker/filter-bw-titles';
+import { filter } from '#lib/server/scraper/bookwalker/filter-bw-titles.ts';
 import { describe, it, expect } from 'vitest';
 
 describe('filter function', () => {

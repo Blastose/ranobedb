@@ -5,8 +5,8 @@ import {
 	getDiffWords,
 	pushIfNotUndefined,
 	type Diff,
-} from '$lib/components/history/utils.js';
-import type { DisplayPrefs } from '$lib/server/zod/schema';
+} from '#lib/components/history/utils.ts';
+import type { DisplayPrefs } from '#lib/server/zod/schema.ts';
 import type { PublisherEdit } from './publishers';
 
 export function getPublisherDiffs(params: {

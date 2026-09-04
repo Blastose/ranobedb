@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { buildImageUrl } from '$lib/components/book/book.js';
-	import MetaTags from '$lib/components/layout/MetaTags.svelte';
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import DbRouteShell from '$lib/components/layout/db/DBRouteShell.svelte';
-	import Series from '$lib/components/series/id/Series.svelte';
-	import { getDisplayPrefsContext, getTitleDisplay } from '$lib/display/prefs.js';
-	import { getBgImageStyle, getThemeContext } from '$lib/stores/themeStore.js';
+	import { buildImageUrl } from '#lib/components/book/book.ts';
+	import MetaTags from '#lib/components/layout/MetaTags.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
+	import DbRouteShell from '#lib/components/layout/db/DBRouteShell.svelte';
+	import Series from '#lib/components/series/id/Series.svelte';
+	import { getDisplayPrefsContext, getTitleDisplay } from '#lib/display/prefs.ts';
+	import { getBgImageStyle, getThemeContext } from '#lib/stores/themeStore.ts';
 
 	let { data } = $props();
 	let series = $derived(data.series);

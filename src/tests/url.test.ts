@@ -1,4 +1,4 @@
-import { buildRedirectUrl, buildUrlFromRedirect } from '$lib/utils/url';
+import { buildRedirectUrl, buildUrlFromRedirect } from '#lib/utils/url.ts';
 import { describe, it, expect } from 'vitest';
 
 describe('url', () => {

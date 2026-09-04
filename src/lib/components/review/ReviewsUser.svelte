@@ -1,7 +1,7 @@
 <script lang="ts">
-	import PaginationContainer from '$lib/components/pagination/PaginationContainer.svelte';
-	import { getDisplayPrefsContext, getTitleDisplay } from '$lib/display/prefs';
-	import type { SeriesReviewWithSeriesObj } from '$lib/server/db/reviews/reviews';
+	import PaginationContainer from '#lib/components/pagination/PaginationContainer.svelte';
+	import { getDisplayPrefsContext, getTitleDisplay } from '#lib/display/prefs.ts';
+	import type { SeriesReviewWithSeriesObj } from '#lib/server/db/reviews/reviews.ts';
 	import Review from './Review.svelte';
 
 	interface Props {

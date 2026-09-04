@@ -1,7 +1,7 @@
 import { get } from 'svelte/store';
 import type { FormFieldProxy } from 'sveltekit-superforms';
-import type { BehaviorSettings } from '$lib/server/zod/schema';
-import type { defaultUserListLabelsArray } from '$lib/db/dbConsts';
+import type { BehaviorSettings } from '#lib/server/zod/schema.ts';
+import type { defaultUserListLabelsArray } from '#lib/db/dbConsts.ts';
 
 export function todayISO(): string {
 	const now = new Date();

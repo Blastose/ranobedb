@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { defaultUserListLabelsArray } from '$lib/db/dbConsts';
+	import type { defaultUserListLabelsArray } from '#lib/db/dbConsts.ts';
 	import Icon, { type IconType } from './Icon.svelte';
 
 	interface Props {

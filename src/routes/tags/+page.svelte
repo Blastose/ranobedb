@@ -1,8 +1,8 @@
 <script lang="ts">
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import DbShell from '$lib/components/layout/db/DBShell.svelte';
-	import DisplayBoxContainer from '$lib/components/layout/db/DisplayBoxContainer.svelte';
-	import LinkBox from '$lib/components/layout/db/LinkBox.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
+	import DbShell from '#lib/components/layout/db/DBShell.svelte';
+	import DisplayBoxContainer from '#lib/components/layout/db/DisplayBoxContainer.svelte';
+	import LinkBox from '#lib/components/layout/db/LinkBox.svelte';
 
 	let { data } = $props();
 </script>

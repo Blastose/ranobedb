@@ -1,9 +1,9 @@
 <script lang="ts">
-	import type { DbItem } from '$lib/server/db/dbTypes';
-	import type { User } from '$lib/server/lucia/lucia';
-	import type { CopyTo, Rec } from '$lib/components/layout/db/VisibilityDisplay.svelte';
+	import type { DbItem } from '#lib/server/db/dbTypes.ts';
+	import type { User } from '#lib/server/lucia/lucia.ts';
+	import type { CopyTo, Rec } from '#lib/components/layout/db/VisibilityDisplay.svelte';
 	import VisibilityDisplay from './VisibilityDisplay.svelte';
-	import type { Nullish } from '$lib/server/zod/schema';
+	import type { Nullish } from '#lib/server/zod/schema.ts';
 	import VisibilityDisplayPerm from './VisibilityDisplayPerm.svelte';
 
 	interface Props {

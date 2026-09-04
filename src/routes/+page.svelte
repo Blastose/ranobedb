@@ -1,13 +1,13 @@
 <script lang="ts">
-	import Hr from '$lib/components/layout/Hr.svelte';
-	import MetaTags from '$lib/components/layout/MetaTags.svelte';
-	import ReleaseBookImageCarousel from '$lib/components/release/ReleaseBookImageCarousel.svelte';
-	import Header from '$lib/components/home/Header.svelte';
-	import PopularSeries from '$lib/components/home/PopularSeries.svelte';
-	import Reviews from '$lib/components/home/Reviews.svelte';
-	import RecentChanges from '$lib/components/home/RecentChanges.svelte';
-	import SeasonalAnime from '$lib/components/home/SeasonalAnime.svelte';
-	import NewlyLicensed from '$lib/components/home/NewlyLicensed.svelte';
+	import Hr from '#lib/components/layout/Hr.svelte';
+	import MetaTags from '#lib/components/layout/MetaTags.svelte';
+	import ReleaseBookImageCarousel from '#lib/components/release/ReleaseBookImageCarousel.svelte';
+	import Header from '#lib/components/home/Header.svelte';
+	import PopularSeries from '#lib/components/home/PopularSeries.svelte';
+	import Reviews from '#lib/components/home/Reviews.svelte';
+	import RecentChanges from '#lib/components/home/RecentChanges.svelte';
+	import SeasonalAnime from '#lib/components/home/SeasonalAnime.svelte';
+	import NewlyLicensed from '#lib/components/home/NewlyLicensed.svelte';
 
 	let { data } = $props();
 

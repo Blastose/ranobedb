@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
-	import type { BookOne } from '$lib/server/db/books/books';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
+	import type { BookOne } from '#lib/server/db/books/books.ts';
 	import { superForm } from 'sveltekit-superforms';
 	import { DropdownMenu } from 'bits-ui';
 	import { fly } from 'svelte/transition';
-	import { userListReleaseStatus } from '$lib/db/dbConsts';
-	import Icon from '$lib/components/icon/Icon.svelte';
+	import { userListReleaseStatus } from '#lib/db/dbConsts.ts';
+	import Icon from '#lib/components/icon/Icon.svelte';
 	import type { SuperValidated, Infer } from 'sveltekit-superforms';
-	import type { userListReleaseSchema } from '$lib/server/zod/schema';
+	import type { userListReleaseSchema } from '#lib/server/zod/schema.ts';
 
 	interface Props {
 		release: BookOne['releases'][number];

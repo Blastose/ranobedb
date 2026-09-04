@@ -1,8 +1,8 @@
 <script lang="ts">
-	import Description from '$lib/components/book/Description.svelte';
-	import Icon from '$lib/components/icon/Icon.svelte';
-	import type { BookReview } from '$lib/server/db/reviews/reviews';
-	import Cover from '$lib/components/image/Cover.svelte';
+	import Description from '#lib/components/book/Description.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
+	import type { BookReview } from '#lib/server/db/reviews/reviews.ts';
+	import Cover from '#lib/components/image/Cover.svelte';
 	import MarkdownToHtml from '../markdown/MarkdownToHtml.svelte';
 
 	interface Props {

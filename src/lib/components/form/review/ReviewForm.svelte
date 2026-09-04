@@ -1,12 +1,12 @@
 <script lang="ts">
-	import type { userReviewSchema } from '$lib/server/zod/schema';
+	import type { userReviewSchema } from '#lib/server/zod/schema.ts';
 	import SuperDebug, { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
-	import SubmitButton from '$lib/components/form/SubmitButton.svelte';
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
+	import SubmitButton from '#lib/components/form/SubmitButton.svelte';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
 	import TextareaFieldMarkdown from '../TextareaFieldMarkdown.svelte';
 	import CheckboxField from '../CheckboxField.svelte';
 	import { Dialog } from 'bits-ui';
-	import Icon from '$lib/components/icon/Icon.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
 	import { fade, fly } from 'svelte/transition';
 	import TextField from '../TextField.svelte';
 

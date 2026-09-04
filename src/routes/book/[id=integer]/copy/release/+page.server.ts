@@ -1,12 +1,12 @@
-import { DBBooks } from '$lib/server/db/books/books';
-import { languageSchema, releaseSchema, revisionSchema } from '$lib/server/zod/schema.js';
+import { DBBooks } from '#lib/server/db/books/books.ts';
+import { languageSchema, releaseSchema, revisionSchema } from '#lib/server/zod/schema.ts';
 import { error, redirect } from '@sveltejs/kit';
 import { superValidate } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
-import { hasEditPerms, hasVisibilityPerms } from '$lib/db/permissions';
-import { getCurrentVisibilityStatus } from '$lib/server/db/dbHelpers';
-import { db } from '$lib/server/db/db.js';
-import { buildRedirectUrl } from '$lib/utils/url.js';
+import { hasEditPerms, hasVisibilityPerms } from '#lib/db/permissions.ts';
+import { getCurrentVisibilityStatus } from '#lib/server/db/dbHelpers.ts';
+import { db } from '#lib/server/db/db.ts';
+import { buildRedirectUrl } from '#lib/utils/url.ts';
 
 export const load = async ({ params, locals, url }) => {
 	if (!locals.user) {
@@ -41,7 +41,7 @@ export const load = async ({ params, locals, url }) => {
 	}
 	// Let users with edit perms add new releases
 	if (!hasEditPerms(user)) {
-		error(403, { missingPerm: 'edit' });
+		error(403, 'Forbidden', { missingPerm: 'edit' });
 	}
 
 	const lang = await superValidate(url, zod4(languageSchema));

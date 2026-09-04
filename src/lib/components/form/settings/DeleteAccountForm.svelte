@@ -1,11 +1,11 @@
 <script lang="ts">
-	import type { deleteAccountSchema } from '$lib/server/zod/schema';
+	import type { deleteAccountSchema } from '#lib/server/zod/schema.ts';
 	import SuperDebug, { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
 	import SubmitButton from '../SubmitButton.svelte';
 	import PasswordField from '../PasswordField.svelte';
 	import TextField from '../TextField.svelte';
-	import { accountDeletionPhrase } from '$lib/db/dbConsts';
+	import { accountDeletionPhrase } from '#lib/db/dbConsts.ts';
 
 	interface Props {
 		deleteAccountForm: SuperValidated<Infer<typeof deleteAccountSchema>>;

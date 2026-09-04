@@ -1,24 +1,24 @@
 <script lang="ts">
 	import { Dialog } from 'bits-ui';
-	import Icon from '$lib/components/icon/Icon.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
 	import { fade, fly } from 'svelte/transition';
-	import type { BookOne } from '$lib/server/db/books/books';
-	import type { userListBookSchema } from '$lib/server/zod/schema';
+	import type { BookOne } from '#lib/server/db/books/books.ts';
+	import type { userListBookSchema } from '#lib/server/zod/schema.ts';
 	import type { Infer, SuperValidated } from 'sveltekit-superforms';
 	import { superForm, formFieldProxy } from 'sveltekit-superforms';
-	import TextField from '$lib/components/form/TextField.svelte';
-	import SubmitButton from '$lib/components/form/SubmitButton.svelte';
+	import TextField from '#lib/components/form/TextField.svelte';
+	import SubmitButton from '#lib/components/form/SubmitButton.svelte';
 	import { tick } from 'svelte';
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
-	import SelectField from '$lib/components/form/SelectField.svelte';
-	import { defaultUserListLabelsArray } from '$lib/db/dbConsts';
-	import TitleDisplay from '$lib/components/display/TitleDisplay.svelte';
-	import MultiSelectField from '$lib/components/form/MultiSelectField.svelte';
-	import { defaultUserListLabelsCssClass } from '$lib/utils/colors';
-	import LabelIcon from '$lib/components/icon/LabelIcon.svelte';
-	import type { ReadingStatus } from '$lib/server/db/dbTypes';
-	import { getBehaviorSettingsContext } from '$lib/display/prefs';
-	import { applyReadingStatusToForm } from '$lib/utils/autoFillDates';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
+	import SelectField from '#lib/components/form/SelectField.svelte';
+	import { defaultUserListLabelsArray } from '#lib/db/dbConsts.ts';
+	import TitleDisplay from '#lib/components/display/TitleDisplay.svelte';
+	import MultiSelectField from '#lib/components/form/MultiSelectField.svelte';
+	import { defaultUserListLabelsCssClass } from '#lib/utils/colors.ts';
+	import LabelIcon from '#lib/components/icon/LabelIcon.svelte';
+	import type { ReadingStatus } from '#lib/server/db/dbTypes.ts';
+	import { getBehaviorSettingsContext } from '#lib/display/prefs.ts';
+	import { applyReadingStatusToForm } from '#lib/utils/autoFillDates.ts';
 
 	interface Props {
 		book: BookOne;

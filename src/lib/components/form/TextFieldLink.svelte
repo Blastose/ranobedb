@@ -4,7 +4,7 @@
 </script>
 
 <script lang="ts" generics="T extends Rec">
-	import { buildLink, type LinkBeforeAfter } from '$lib/components/db-links/db-ext-links';
+	import { buildLink, type LinkBeforeAfter } from '#lib/components/db-links/db-ext-links.ts';
 	import { formFieldProxy, type SuperForm, type FormPathLeaves } from 'sveltekit-superforms';
 
 	interface Props {

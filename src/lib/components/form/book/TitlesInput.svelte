@@ -1,6 +1,6 @@
 <script lang="ts" generics="T extends Record<string, unknown>, F extends FormPathArrays<T>">
-	import { langsWithoutRomaji, languageNames, languagesArray } from '$lib/db/dbConsts';
-	import type { Language } from '$lib/server/db/dbTypes';
+	import { langsWithoutRomaji, languageNames, languagesArray } from '#lib/db/dbConsts.ts';
+	import type { Language } from '#lib/server/db/dbTypes.ts';
 	import {
 		type SuperForm,
 		arrayProxy,

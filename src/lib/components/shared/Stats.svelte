@@ -1,11 +1,11 @@
 <script lang="ts">
-	import StatsFilters from '$lib/components/form/filters/StatsFilters.svelte';
-	import Icon from '$lib/components/icon/Icon.svelte';
-	import Hr from '$lib/components/layout/Hr.svelte';
-	import PaginationContainer from '$lib/components/pagination/PaginationContainer.svelte';
-	import { defaultUserListLabelsArray } from '$lib/db/dbConsts.js';
-	import type { statsFiltersSchema } from '$lib/server/zod/schema';
-	import { relativeTime } from '$lib/utils/relative-time.js';
+	import StatsFilters from '#lib/components/form/filters/StatsFilters.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
+	import Hr from '#lib/components/layout/Hr.svelte';
+	import PaginationContainer from '#lib/components/pagination/PaginationContainer.svelte';
+	import { defaultUserListLabelsArray } from '#lib/db/dbConsts.ts';
+	import type { statsFiltersSchema } from '#lib/server/zod/schema.ts';
+	import { relativeTime } from '#lib/utils/relative-time.ts';
 	import type { SuperValidated, Infer } from 'sveltekit-superforms';
 	import { buildAvatarImageUrl } from '../book/book';
 

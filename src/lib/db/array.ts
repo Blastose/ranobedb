@@ -1,4 +1,4 @@
-import type { Language } from '$lib/server/db/dbTypes';
+import type { Language } from '#lib/server/db/dbTypes.ts';
 import { languageNames, languageSortPrio } from './dbConsts';
 
 export function arrayDiff<T extends { id: number }>(a: T[], b: T[]) {

@@ -1,9 +1,9 @@
-import type { DB } from '$lib/server/db/dbTypes';
+import type { DB } from '#lib/server/db/dbTypes.ts';
 import { sql, Kysely, PostgresDialect } from 'kysely';
-import type { User } from '$lib/server/lucia/lucia';
+import type { User } from '#lib/server/lucia/lucia.ts';
 import dotenv from 'dotenv';
 import pkg from 'pg';
-import { defaultBehaviorSettings, defaultDisplayPrefs } from '$lib/db/dbConsts';
+import { defaultBehaviorSettings, defaultDisplayPrefs } from '#lib/db/dbConsts.ts';
 const { Pool } = pkg;
 
 dotenv.config({ path: '.env.testing' });

@@ -1,9 +1,9 @@
-import { error, json, type RequestEvent, type RequestHandler } from '@sveltejs/kit';
-import { userListBookSchema } from '$lib/server/zod/schema';
+import { error, type RequestEvent, type RequestHandler } from '@sveltejs/kit';
+import { userListBookSchema } from '#lib/server/zod/schema.ts';
 import * as z from 'zod';
-import { db } from '$lib/server/db/db';
-import { defaultUserListLabelsMap } from '$lib/db/dbConsts';
-import { DBListActions } from '$lib/server/db/user/list';
+import { db } from '#lib/server/db/db.ts';
+import { defaultUserListLabelsMap } from '#lib/db/dbConsts.ts';
+import { DBListActions } from '#lib/server/db/user/list.ts';
 
 const apiUserListBookSchema = userListBookSchema.omit({
 	type: true,
@@ -39,7 +39,7 @@ async function addOrEditUserBook(event: RequestEvent) {
 	const validatedBody = apiUserListBookSchema.safeParse(body);
 	if (!validatedBody.success) {
 		// cant use error() here because treeifyError doesnt satisfy Error
-		return json(z.treeifyError(validatedBody.error), { status: 400 });
+		return Response.json(z.treeifyError(validatedBody.error), { status: 400 });
 	}
 
 	const data = validatedBody.data;
@@ -101,7 +101,7 @@ async function addOrEditUserBook(event: RequestEvent) {
 			score: data.score ? data.score * 10 : data.score,
 		});
 	}
-	return json({ success: true, action: existingUserBook ? 'edit' : 'add' });
+	return Response.json({ success: true, action: existingUserBook ? 'edit' : 'add' });
 }
 
 async function deleteUserBook(event: RequestEvent) {
@@ -123,7 +123,7 @@ async function deleteUserBook(event: RequestEvent) {
 		userId: user.id,
 	});
 
-	return json({ success: true });
+	return Response.json({ success: true });
 }
 
 export const PUT: RequestHandler = addOrEditUserBook;

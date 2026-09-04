@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { logicalOps } from '$lib/db/dbConsts';
+	import { logicalOps } from '#lib/db/dbConsts.ts';
 	import { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
 	import SelectField from '../SelectField.svelte';
 	import PublisherFilters from './publisher/PublisherFilters.svelte';
 	import StaffFilters from './staff/StaffFilters.svelte';
-	import type { staffPublisherFilters } from '$lib/server/zod/schema';
+	import type { staffPublisherFilters } from '#lib/server/zod/schema.ts';
 
 	interface Props {
 		filtersForm: SuperValidated<Infer<typeof staffPublisherFilters>>;

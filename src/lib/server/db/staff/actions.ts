@@ -1,14 +1,14 @@
-import type { staffSchema } from '$lib/server/zod/schema';
+import type { staffSchema } from '#lib/server/zod/schema.ts';
 import type { Infer } from 'sveltekit-superforms';
-import type { User } from '$lib/server/lucia/lucia';
+import type { User } from '#lib/server/lucia/lucia.ts';
 import { addChange } from '../change/change';
-import { hasVisibilityPerms, permissions } from '$lib/db/permissions';
+import { hasVisibilityPerms, permissions } from '#lib/db/permissions.ts';
 import { ChangePermissionError } from '../errors/errors';
 import { jsonArrayFrom } from 'kysely/helpers/postgres';
-import type { StaffAlias, StaffAliasHist } from '$lib/server/db/dbTypes';
+import type { StaffAlias, StaffAliasHist } from '#lib/server/db/dbTypes.ts';
 import type { Insertable, Kysely } from 'kysely';
-import { RanobeDB } from '$lib/server/db/db';
-import type { DB } from '$lib/server/db/dbTypes';
+import { RanobeDB } from '#lib/server/db/db.ts';
+import type { DB } from '#lib/server/db/dbTypes.ts';
 
 export class DBStaffActions {
 	ranobeDB: RanobeDB;

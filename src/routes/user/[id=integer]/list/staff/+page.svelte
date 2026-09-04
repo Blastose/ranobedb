@@ -1,12 +1,12 @@
 <script lang="ts">
-	import DbShell from '$lib/components/layout/db/DBShell.svelte';
-	import NoIndex from '$lib/components/layout/NoIndex.svelte';
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import DisplayBoxContainer from '$lib/components/layout/db/DisplayBoxContainer.svelte';
-	import LinkBox from '$lib/components/layout/db/LinkBox.svelte';
-	import ListTabs from '$lib/components/layout/list/ListTabs.svelte';
-	import LangNameDisplay from '$lib/components/display/LangNameDisplay.svelte';
-	import StaffBrowseFilters from '$lib/components/form/filters/staff/StaffBrowseFilters.svelte';
+	import DbShell from '#lib/components/layout/db/DBShell.svelte';
+	import NoIndex from '#lib/components/layout/NoIndex.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
+	import DisplayBoxContainer from '#lib/components/layout/db/DisplayBoxContainer.svelte';
+	import LinkBox from '#lib/components/layout/db/LinkBox.svelte';
+	import ListTabs from '#lib/components/layout/list/ListTabs.svelte';
+	import LangNameDisplay from '#lib/components/display/LangNameDisplay.svelte';
+	import StaffBrowseFilters from '#lib/components/form/filters/staff/StaffBrowseFilters.svelte';
 
 	let { data } = $props();
 

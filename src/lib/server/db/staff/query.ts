@@ -1,9 +1,9 @@
 import { sql, type Kysely } from 'kysely';
 import type { DB } from '../dbTypes';
-import type { User } from '$lib/server/lucia/lucia';
+import type { User } from '#lib/server/lucia/lucia.ts';
 import { paginationBuilderExecuteWithCount } from '../dbHelpers';
 import { DBStaff } from './staff';
-import type { staffFiltersSchema } from '$lib/server/zod/schema';
+import type { staffFiltersSchema } from '#lib/server/zod/schema.ts';
 import type { Infer, SuperValidated } from 'sveltekit-superforms';
 
 export async function getStaff(params: {

@@ -5,7 +5,7 @@ import type {
 	ReleaseFormat,
 	UserListStaffLang,
 	UserListStaffFormat,
-} from '$lib/server/db/dbTypes';
+} from '#lib/server/db/dbTypes.ts';
 import type { Insertable, Transaction } from 'kysely';
 
 export class DBStaffListActions {

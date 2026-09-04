@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { buildLink, getDomain, linkColors, type FullLink } from './db-ext-links';
-	import Icon from '$lib/components/icon/Icon.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
 	import Favicon from './Favicon.svelte';
 
 	interface Props {

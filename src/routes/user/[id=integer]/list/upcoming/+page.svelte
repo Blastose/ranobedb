@@ -1,10 +1,10 @@
 <script lang="ts">
-	import BookRelease from '$lib/components/book/id/BookRelease.svelte';
-	import ReleaseFilters from '$lib/components/form/release/filters/ReleaseFilters.svelte';
-	import SubmitButton from '$lib/components/form/SubmitButton.svelte';
-	import Hr from '$lib/components/layout/Hr.svelte';
-	import NoIndex from '$lib/components/layout/NoIndex.svelte';
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
+	import BookRelease from '#lib/components/book/id/BookRelease.svelte';
+	import ReleaseFilters from '#lib/components/form/release/filters/ReleaseFilters.svelte';
+	import SubmitButton from '#lib/components/form/SubmitButton.svelte';
+	import Hr from '#lib/components/layout/Hr.svelte';
+	import NoIndex from '#lib/components/layout/NoIndex.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
 
 	let { data } = $props();
 

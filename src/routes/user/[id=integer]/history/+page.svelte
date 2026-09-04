@@ -1,8 +1,8 @@
 <script lang="ts">
-	import HistoryFilters from '$lib/components/form/history/HistoryFilters.svelte';
-	import HistoryPaged from '$lib/components/history/HistoryPaged.svelte';
-	import NoIndex from '$lib/components/layout/NoIndex.svelte';
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
+	import HistoryFilters from '#lib/components/form/history/HistoryFilters.svelte';
+	import HistoryPaged from '#lib/components/history/HistoryPaged.svelte';
+	import NoIndex from '#lib/components/layout/NoIndex.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
 
 	let { data } = $props();
 

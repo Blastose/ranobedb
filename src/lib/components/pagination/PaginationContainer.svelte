@@ -25,12 +25,12 @@
 <div class="flex flex-col gap-4">
 	{#if showTopPages && results !== undefined}
 		<div class="flex flex-col gap-2">
-			<Pagination url={page.url} {currentPage} {totalPages} {hideTotalPages} />
+			<Pagination url={new URL(page.url.href)} {currentPage} {totalPages} {hideTotalPages} />
 			<p>{results} results</p>
 		</div>
 	{:else}
 		{#if showTopPages}
-			<Pagination url={page.url} {currentPage} {totalPages} {hideTotalPages} />
+			<Pagination url={new URL(page.url.href)} {currentPage} {totalPages} {hideTotalPages} />
 		{/if}
 
 		{#if results !== undefined}
@@ -46,5 +46,5 @@
 		{/if}
 	</Fly>
 
-	<Pagination url={page.url} {currentPage} {totalPages} {hideTotalPages} />
+	<Pagination url={new URL(page.url.href)} {currentPage} {totalPages} {hideTotalPages} />
 </div>

@@ -1,4 +1,4 @@
-import { db } from '$lib/server/db/db';
+import { db } from '#lib/server/db/db.ts';
 import type { Language } from '../dbTypes';
 
 export async function updateBookReleaseDate() {

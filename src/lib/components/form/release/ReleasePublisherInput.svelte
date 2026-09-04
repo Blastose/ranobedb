@@ -1,5 +1,5 @@
 <script lang="ts" generics="T extends Record<string, unknown>, F extends FormPathArrays<T>">
-	import { releasePublisherTypeArray } from '$lib/db/dbConsts';
+	import { releasePublisherTypeArray } from '#lib/db/dbConsts.ts';
 	import {
 		type SuperForm,
 		arrayProxy,
@@ -9,8 +9,8 @@
 	} from 'sveltekit-superforms';
 	import ComboboxInput from '../ComboboxInput.svelte';
 	import type { ApiPublisher } from '../../../../routes/api/i/publisher/+server';
-	import NameDisplay from '$lib/components/display/NameDisplay.svelte';
-	import type { ReleasePublisherType } from '$lib/server/db/dbTypes';
+	import NameDisplay from '#lib/components/display/NameDisplay.svelte';
+	import type { ReleasePublisherType } from '#lib/server/db/dbTypes.ts';
 	import { onMount } from 'svelte';
 
 	interface Props {

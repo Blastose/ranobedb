@@ -6,9 +6,9 @@ import {
 	CF_ACCOUNT_ID,
 	CF_BUCKET_NAME,
 	CF_SECRET_ACCESS_KEY,
-} from '$env/static/private';
+} from '$app/env/private';
 import imageSize from 'image-size';
-import { avatarUrlPrefix } from '$lib/db/dbConsts';
+import { avatarUrlPrefix } from '#lib/db/dbConsts.ts';
 
 export function generateNanoid() {
 	const alphabet = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';

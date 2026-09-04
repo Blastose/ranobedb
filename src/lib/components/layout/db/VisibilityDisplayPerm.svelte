@@ -3,8 +3,8 @@
 </script>
 
 <script lang="ts" generics="T extends Rec">
-	import { hasVisibilityPerms } from '$lib/db/permissions';
-	import type { User } from '$lib/server/lucia/lucia';
+	import { hasVisibilityPerms } from '#lib/db/permissions.ts';
+	import type { User } from '#lib/server/lucia/lucia.ts';
 
 	interface Props {
 		item: T;

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { seriesSchema } from '$lib/server/zod/schema';
-	import ComboboxInput from '$lib/components/form/ComboboxInput.svelte';
+	import type { seriesSchema } from '#lib/server/zod/schema.ts';
+	import ComboboxInput from '#lib/components/form/ComboboxInput.svelte';
 	import { type SuperForm, arrayProxy, type Infer } from 'sveltekit-superforms';
 	import type { ApiTag } from '../../../../routes/api/i/tags/+server';
 	import TagFilter from './filters/tags/TagFilter.svelte';

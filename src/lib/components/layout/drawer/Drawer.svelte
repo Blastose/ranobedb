@@ -2,10 +2,10 @@
 	import { Dialog } from 'bits-ui';
 	import { fade, fly } from 'svelte/transition';
 	import { quintOut } from 'svelte/easing';
-	import Icon from '$lib/components/icon/Icon.svelte';
-	import Sidebar from '$lib/components/layout/sidebar/Sidebar.svelte';
-	import type { User } from '$lib/server/lucia/lucia';
-	import { getSidebarStoreContext } from '$lib/stores/sidebarStore';
+	import Icon from '#lib/components/icon/Icon.svelte';
+	import Sidebar from '#lib/components/layout/sidebar/Sidebar.svelte';
+	import type { User } from '#lib/server/lucia/lucia.ts';
+	import { getSidebarStoreContext } from '#lib/stores/sidebarStore.ts';
 
 	interface Props {
 		user: User | null;

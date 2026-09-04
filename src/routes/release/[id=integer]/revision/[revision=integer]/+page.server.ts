@@ -1,12 +1,12 @@
-import { DBChanges } from '$lib/server/db/change/change.js';
-import { hasVisibilityPerms } from '$lib/db/permissions';
+import { DBChanges } from '#lib/server/db/change/change.ts';
+import { hasVisibilityPerms } from '#lib/db/permissions.ts';
 import { error, redirect } from '@sveltejs/kit';
-import { getCurrentVisibilityStatus } from '$lib/server/db/dbHelpers.js';
-import { DBReleases } from '$lib/server/db/releases/releases.js';
-import { db } from '$lib/server/db/db.js';
-import { getDisplayPrefsUser } from '$lib/display/prefs.js';
-import { type Diff } from '$lib/components/history/utils.js';
-import { getReleaseDiffs } from '$lib/server/db/releases/diff.js';
+import { getCurrentVisibilityStatus } from '#lib/server/db/dbHelpers.ts';
+import { DBReleases } from '#lib/server/db/releases/releases.ts';
+import { db } from '#lib/server/db/db.ts';
+import { getDisplayPrefsUser } from '#lib/display/prefs.ts';
+import { type Diff } from '#lib/components/history/utils.ts';
+import { getReleaseDiffs } from '#lib/server/db/releases/diff.ts';
 
 export const load = async ({ params, locals }) => {
 	const id = params.id;

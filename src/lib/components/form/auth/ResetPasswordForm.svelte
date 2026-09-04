@@ -1,8 +1,8 @@
 <script lang="ts">
-	import AuthFormShell from '$lib/components/form/auth/AuthFormShell.svelte';
+	import AuthFormShell from '#lib/components/form/auth/AuthFormShell.svelte';
 	import { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
-	import type { resetPasswordSchema } from '$lib/server/zod/schema';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
+	import type { resetPasswordSchema } from '#lib/server/zod/schema.ts';
 	import PasswordField from '../PasswordField.svelte';
 
 	interface Props {

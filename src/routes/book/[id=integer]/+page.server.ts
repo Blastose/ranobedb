@@ -1,22 +1,22 @@
-import { DBBooks } from '$lib/server/db/books/books';
-import { DBChanges } from '$lib/server/db/change/change.js';
+import { DBBooks } from '#lib/server/db/books/books.ts';
+import { DBChanges } from '#lib/server/db/change/change.ts';
 import {
 	getUserBookLabels,
 	getUserBookLabelsForBook,
 	getUserListBookWithLabels,
 	type UserListBookWithLabels,
-} from '$lib/server/db/user/list.js';
+} from '#lib/server/db/user/list.ts';
 import {
 	userListBookSchema,
 	userListReleaseSchema,
 	type UserListFormType,
-} from '$lib/server/zod/schema.js';
-import { type ReadingStatus } from '$lib/server/db/dbTypes';
+} from '#lib/server/zod/schema.ts';
+import { type ReadingStatus } from '#lib/server/db/dbTypes.ts';
 import { error } from '@sveltejs/kit';
 import { superValidate } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
-import { db } from '$lib/server/db/db.js';
-import { getDisplayPrefsUser, getTitleDisplay } from '$lib/display/prefs.js';
+import { db } from '#lib/server/db/db.ts';
+import { getDisplayPrefsUser, getTitleDisplay } from '#lib/display/prefs.ts';
 
 export const load = async ({ params, locals }) => {
 	const id = params.id;

@@ -1,6 +1,6 @@
-import { PUBLIC_IMAGE_URL } from '$env/static/public';
-import { avatarUrlPrefix } from '$lib/db/dbConsts';
-import type { Nullish } from '$lib/server/zod/schema';
+import { PUBLIC_IMAGE_URL } from '$app/env/public';
+import { avatarUrlPrefix } from '#lib/db/dbConsts.ts';
+import type { Nullish } from '#lib/server/zod/schema.ts';
 
 export function buildImageUrl(filename: Nullish<string>, prefix?: string) {
 	if (!filename) {

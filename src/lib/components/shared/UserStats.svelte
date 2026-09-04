@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { defaultUserListLabelsArray } from '$lib/db/dbConsts';
+	import { defaultUserListLabelsArray } from '#lib/db/dbConsts.ts';
 	import ScoresChart from './ScoresChart.svelte';
 
 	interface Props {

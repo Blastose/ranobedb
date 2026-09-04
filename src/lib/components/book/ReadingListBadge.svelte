@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { defaultUserListLabelsArray, defaultUserListLabelsColorMap } from '$lib/db/dbConsts';
-	import { getDisplayPrefsContext } from '$lib/display/prefs';
+	import { defaultUserListLabelsArray, defaultUserListLabelsColorMap } from '#lib/db/dbConsts.ts';
+	import { getDisplayPrefsContext } from '#lib/display/prefs.ts';
 	import Icon from '../icon/Icon.svelte';
 	import LabelIcon from '../icon/LabelIcon.svelte';
 

@@ -1,8 +1,8 @@
-import { json, type RequestHandler } from '@sveltejs/kit';
-import { db } from '$lib/server/db/db';
+import type { RequestHandler } from '@sveltejs/kit';
+import { db } from '#lib/server/db/db.ts';
 import type { Expression, SqlBool } from 'kysely';
 import { superValidate } from 'sveltekit-superforms';
-import { searchNameSchema } from '$lib/server/zod/schema';
+import { searchNameSchema } from '#lib/server/zod/schema.ts';
 import { zod4 } from 'sveltekit-superforms/adapters';
 import { sql } from 'kysely';
 
@@ -42,12 +42,12 @@ export type ApiStaff = Awaited<ReturnType<typeof getStaffByName>>;
 export const GET: RequestHandler = async ({ url }) => {
 	const form = await superValidate(url.searchParams, zod4(searchNameSchema));
 	if (!form.valid) {
-		return json([]);
+		return Response.json([]);
 	}
 
 	const nameAsNumber = Number(form.data.name);
 	let name = form.data.name;
 
 	const s = await getStaffByName(name, nameAsNumber);
-	return json(s);
+	return Response.json(s);
 };

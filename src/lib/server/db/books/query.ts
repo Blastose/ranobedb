@@ -1,14 +1,18 @@
-import { listLabelsSchema, bookFiltersObjSchema, bookFiltersSchema } from '$lib/server/zod/schema';
+import {
+	listLabelsSchema,
+	bookFiltersObjSchema,
+	bookFiltersSchema,
+} from '#lib/server/zod/schema.ts';
 import { superValidate, type Infer, type SuperValidated } from 'sveltekit-superforms';
 import { DBBooks } from './books';
 import { DeduplicateJoinsPlugin, sql, type Expression, type Kysely, type SqlBool } from 'kysely';
 import type { DB } from '../dbTypes';
-import type { User } from '$lib/server/lucia/lucia';
+import type { User } from '#lib/server/lucia/lucia.ts';
 import { zod4 } from 'sveltekit-superforms/adapters';
 import { paginationBuilderExecuteWithCount } from '../dbHelpers';
 import { getUserBookLabels } from '../user/list';
-import { dateStringToNumber } from '$lib/components/form/release/releaseDate';
-import { normalizeTitle } from '$lib/utils/title';
+import { dateStringToNumber } from '#lib/components/form/release/releaseDate.ts';
+import { normalizeTitle } from '#lib/utils/title.ts';
 
 export async function getBooks(params: {
 	limit: number;

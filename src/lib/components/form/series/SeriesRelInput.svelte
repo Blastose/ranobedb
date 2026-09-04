@@ -1,10 +1,10 @@
 <script lang="ts">
-	import type { seriesSchema } from '$lib/server/zod/schema';
-	import { seriesRelTypeArray } from '$lib/db/dbConsts';
+	import type { seriesSchema } from '#lib/server/zod/schema.ts';
+	import { seriesRelTypeArray } from '#lib/db/dbConsts.ts';
 	import ComboboxInput from '../ComboboxInput.svelte';
 	import { type SuperForm, arrayProxy, type Infer } from 'sveltekit-superforms';
 	import type { ApiSeries } from '../../../../routes/api/i/series/+server';
-	import TitleDisplay from '$lib/components/display/TitleDisplay.svelte';
+	import TitleDisplay from '#lib/components/display/TitleDisplay.svelte';
 
 	interface Props {
 		form: SuperForm<Infer<typeof seriesSchema>, App.Superforms.Message>;

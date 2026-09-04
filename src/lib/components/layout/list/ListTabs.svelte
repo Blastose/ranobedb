@@ -2,7 +2,7 @@
 	import { cubicInOut } from 'svelte/easing';
 	import { crossfade } from 'svelte/transition';
 	import { page } from '$app/state';
-	import type { ListCounts } from '$lib/server/db/user/list';
+	import type { ListCounts } from '#lib/server/db/user/list.ts';
 
 	interface Props {
 		userIdNum: number;
@@ -39,7 +39,7 @@
 		},
 	] as const;
 
-	let currentPage = $derived(new URL(page.url));
+	let currentPage = $derived(new URL(page.url.href));
 	let currentTab = $derived(currentPage.pathname.split('/').at(-1)?.split('?').at(0) || '');
 
 	const [send, receive] = crossfade({

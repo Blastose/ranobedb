@@ -1,7 +1,7 @@
-import { defaultBehaviorSettings, defaultDisplayPrefs } from '$lib/db/dbConsts';
-import type { Language } from '$lib/server/db/dbTypes';
-import type { BehaviorSettings, DisplayPrefs, Nullish } from '$lib/server/zod/schema';
-import type { User } from '$lib/server/lucia/lucia';
+import { defaultBehaviorSettings, defaultDisplayPrefs } from '#lib/db/dbConsts.ts';
+import type { Language } from '#lib/server/db/dbTypes.ts';
+import type { BehaviorSettings, DisplayPrefs, Nullish } from '#lib/server/zod/schema.ts';
+import type { User } from '#lib/server/lucia/lucia.ts';
 import { getContext } from 'svelte';
 import type { Writable } from 'svelte/store';
 

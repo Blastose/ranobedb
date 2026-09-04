@@ -1,6 +1,6 @@
 <script lang="ts">
-	import MetaTags from '$lib/components/layout/MetaTags.svelte';
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
+	import MetaTags from '#lib/components/layout/MetaTags.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
 </script>
 
 <PageTitle title="About us" />

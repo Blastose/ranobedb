@@ -1,11 +1,10 @@
-import { addCharacterBetweenString } from '$lib/db/match.js';
-import { db } from '$lib/server/db/db.js';
-import { paginationBuilderExecuteWithCount } from '$lib/server/db/dbHelpers';
-import { pageSchema, qSchema } from '$lib/server/zod/schema.js';
+import { addCharacterBetweenString } from '#lib/db/match.ts';
+import { db } from '#lib/server/db/db.ts';
+import { paginationBuilderExecuteWithCount } from '#lib/server/db/dbHelpers.ts';
+import { pageSchema, qSchema } from '#lib/server/zod/schema.ts';
 import { superValidate } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
 import type { RequestHandler } from './$types';
-import { json } from '@sveltejs/kit';
 
 async function get(params: { url: URL }) {
 	const { url } = params;
@@ -51,5 +50,5 @@ async function get(params: { url: URL }) {
 export type TagsApi = Awaited<ReturnType<typeof get>>;
 
 export const GET: RequestHandler = async ({ url }) => {
-	return json(await get({ url }));
+	return Response.json(await get({ url }));
 };

@@ -1,6 +1,6 @@
 <script lang="ts">
 	// Adapted from https://github.com/ghostdevv/svelte-turnstile/blob/main/src/lib/Turnstile.svelte
-	import { PUBLIC_CF_TURNSTILE_SITE_KEY } from '$env/static/public';
+	import { PUBLIC_CF_TURNSTILE_SITE_KEY } from '$app/env/public';
 	import { onMount } from 'svelte';
 	import type { Action } from 'svelte/action';
 

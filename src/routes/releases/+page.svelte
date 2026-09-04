@@ -1,13 +1,13 @@
 <script lang="ts">
-	import ReleaseTitleDisplay from '$lib/components/display/ReleaseTitleDisplay.svelte';
-	import ListFilters from '$lib/components/form/book/ListFilters.svelte';
-	import ReleaseFilters from '$lib/components/form/release/filters/ReleaseFilters.svelte';
-	import { formatDuration } from '$lib/utils/duration';
-	import { DateNumber } from '$lib/components/form/release/releaseDate';
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import DbShell from '$lib/components/layout/db/DBShell.svelte';
-	import { languageNames } from '$lib/db/dbConsts';
-	import Cover from '$lib/components/image/Cover.svelte';
+	import ReleaseTitleDisplay from '#lib/components/display/ReleaseTitleDisplay.svelte';
+	import ListFilters from '#lib/components/form/book/ListFilters.svelte';
+	import ReleaseFilters from '#lib/components/form/release/filters/ReleaseFilters.svelte';
+	import { formatDuration } from '#lib/utils/duration.ts';
+	import { DateNumber } from '#lib/components/form/release/releaseDate.ts';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
+	import DbShell from '#lib/components/layout/db/DBShell.svelte';
+	import { languageNames } from '#lib/db/dbConsts.ts';
+	import Cover from '#lib/components/image/Cover.svelte';
 
 	let { data } = $props();
 </script>

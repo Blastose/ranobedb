@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { UserLabel } from '$lib/server/db/user/list';
+	import type { UserLabel } from '#lib/server/db/user/list.ts';
 	import LabelIcon from '../icon/LabelIcon.svelte';
 
 	interface Props {

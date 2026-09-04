@@ -1,12 +1,12 @@
-import { resetPasswordSchema, tokenSchema } from '$lib/server/zod/schema';
+import { resetPasswordSchema, tokenSchema } from '#lib/server/zod/schema.ts';
 import { error, fail } from '@sveltejs/kit';
 import { message, superValidate } from 'sveltekit-superforms';
-import { db } from '$lib/server/db/db.js';
+import { db } from '#lib/server/db/db.ts';
 import { zod4 } from 'sveltekit-superforms/adapters';
 import { redirect as flashRedirect } from 'sveltekit-flash-message/server';
-import { isLimited, resetPasswordLimiter } from '$lib/server/rate-limiter/rate-limiter.js';
-import { Lucia } from '$lib/server/lucia/lucia.js';
-import { hashPassword } from '$lib/server/password/hash.js';
+import { isLimited, resetPasswordLimiter } from '#lib/server/rate-limiter/rate-limiter.ts';
+import { Lucia } from '#lib/server/lucia/lucia.ts';
+import { hashPassword } from '#lib/server/password/hash.ts';
 import { encodeHexLowerCase } from '@oslojs/encoding';
 import { sha256 } from '@oslojs/crypto/sha2';
 

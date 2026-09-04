@@ -1,5 +1,5 @@
 <script lang="ts">
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
 </script>
 
 <PageTitle title="Adding/editing a book" />

@@ -1,10 +1,10 @@
-import { getDisplayPrefsUser, getTitleDisplay } from '$lib/display/prefs.js';
-import { DBChanges } from '$lib/server/db/change/change.js';
-import { db } from '$lib/server/db/db.js';
-import { DBReviews } from '$lib/server/db/reviews/reviews.js';
-import { DBSeries } from '$lib/server/db/series/series.js';
-import { userReviewSchema } from '$lib/server/zod/schema.js';
-import { buildRedirectUrl } from '$lib/utils/url.js';
+import { getDisplayPrefsUser, getTitleDisplay } from '#lib/display/prefs.ts';
+import { DBChanges } from '#lib/server/db/change/change.ts';
+import { db } from '#lib/server/db/db.ts';
+import { DBReviews } from '#lib/server/db/reviews/reviews.ts';
+import { DBSeries } from '#lib/server/db/series/series.ts';
+import { userReviewSchema } from '#lib/server/zod/schema.ts';
+import { buildRedirectUrl } from '#lib/utils/url.ts';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { jsonObjectFrom } from 'kysely/helpers/postgres';
 import { redirect as flashRedirect } from 'sveltekit-flash-message/server';

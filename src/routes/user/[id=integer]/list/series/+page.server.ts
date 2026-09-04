@@ -1,21 +1,21 @@
-import { db } from '$lib/server/db/db';
-import { getSeries } from '$lib/server/db/series/query.js';
-import { getUserListCounts } from '$lib/server/db/user/list.js';
-import { getUserSeriesListCounts } from '$lib/server/db/user/series-list.js';
-import { profilePrivateError } from '$lib/server/db/user/profile-private-error.js';
-import { DBUsers } from '$lib/server/db/user/user.js';
-import { seriesListSchema } from '$lib/server/zod/schema.js';
+import { db } from '#lib/server/db/db.ts';
+import { getSeries } from '#lib/server/db/series/query.ts';
+import { getUserListCounts } from '#lib/server/db/user/list.ts';
+import { getUserSeriesListCounts } from '#lib/server/db/user/series-list.ts';
+import { profilePrivateError } from '#lib/server/db/user/profile-private-error.ts';
+import { DBUsers } from '#lib/server/db/user/user.ts';
+import { seriesListSchema } from '#lib/server/zod/schema.ts';
 import {
 	listFiltersSchema,
 	listLabelsSchema,
 	pageSchema,
 	qSchema,
 	seriesFiltersSchema,
-} from '$lib/server/zod/schema.js';
+} from '#lib/server/zod/schema.ts';
 import { error } from '@sveltejs/kit';
 import { superValidate } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
-import { getSavedFilters, getDefaultSavedFilter } from '$lib/server/db/user/saved-filters';
+import { getSavedFilters, getDefaultSavedFilter } from '#lib/server/db/user/saved-filters.ts';
 
 export const load = async ({ params, locals, url }) => {
 	const userIdNumeric = Number(params.id);

@@ -1,18 +1,18 @@
-import { getDisplayPrefsUser, getTitleDisplay } from '$lib/display/prefs.js';
-import { DBChanges } from '$lib/server/db/change/change.js';
-import { db } from '$lib/server/db/db.js';
-import type { ReadingStatus } from '$lib/server/db/dbTypes.js';
-import { DBSeries } from '$lib/server/db/series/series.js';
+import { getDisplayPrefsUser, getTitleDisplay } from '#lib/display/prefs.ts';
+import { DBChanges } from '#lib/server/db/change/change.ts';
+import { db } from '#lib/server/db/db.ts';
+import type { ReadingStatus } from '#lib/server/db/dbTypes.ts';
+import { DBSeries } from '#lib/server/db/series/series.ts';
 import {
 	getUserSeriesLabels,
 	getUserSeriesLabelsForSeries,
-} from '$lib/server/db/user/series-list.js';
-import { DBUsers } from '$lib/server/db/user/user.js';
+} from '#lib/server/db/user/series-list.ts';
+import { DBUsers } from '#lib/server/db/user/user.ts';
 import {
 	userListBookBatchSchema,
 	userListSeriesSchema,
 	type UserListFormType,
-} from '$lib/server/zod/schema.js';
+} from '#lib/server/zod/schema.ts';
 import { error } from '@sveltejs/kit';
 import { jsonArrayFrom } from 'kysely/helpers/postgres';
 import { superValidate } from 'sveltekit-superforms';

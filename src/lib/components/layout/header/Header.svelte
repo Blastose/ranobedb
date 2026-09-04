@@ -1,10 +1,10 @@
 <script lang="ts">
-	import type { User } from '$lib/server/lucia/lucia';
-	import ProfileButton from '$lib/components/layout/profile/ProfileButton.svelte';
+	import type { User } from '#lib/server/lucia/lucia.ts';
+	import ProfileButton from '#lib/components/layout/profile/ProfileButton.svelte';
 	import RanobeDb from '../RanobeDB.svelte';
 	import { page } from '$app/state';
-	import { getSidebarStoreContext } from '$lib/stores/sidebarStore';
-	import SearchExpand from '$lib/components/layout/header/SearchExpand.svelte';
+	import { getSidebarStoreContext } from '#lib/stores/sidebarStore.ts';
+	import SearchExpand from '#lib/components/layout/header/SearchExpand.svelte';
 	import Notification from './Notification.svelte';
 
 	interface Props {

@@ -16,7 +16,7 @@
 
 	let { tabs, tabsIcons, currentTab, tabParam = 'tab' }: Props = $props();
 
-	let currentPage = $derived(new URL(page.url));
+	let currentPage = $derived(new URL(page.url.href));
 
 	const [send, receive] = crossfade({
 		duration: 250,
@@ -30,7 +30,7 @@
 			{@const active = tab === currentTab}
 			<div class="flex flex-col gap-2">
 				<a
-					data-sveltekit-noscroll
+					data-sveltekit-reset="false"
 					class="{active
 						? 'link no-underline'
 						: 'tab-hover'} flex items-center gap-2 px-2 font-semibold capitalize duration-[250ms]"

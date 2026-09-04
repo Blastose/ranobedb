@@ -3,9 +3,9 @@ import dotenv from 'dotenv';
 import { Kysely, PostgresDialect } from 'kysely';
 import pkg from 'pg';
 const { Pool } = pkg;
-import type { DB } from '$lib/server/db/dbTypes';
-import { DBUsers } from '$lib/server/db/user/user';
-import { generateUserId } from '$lib/server/lucia/lucia';
+import type { DB } from '#lib/server/db/dbTypes.ts';
+import { DBUsers } from '#lib/server/db/user/user.ts';
+import { generateUserId } from '#lib/server/lucia/lucia.ts';
 
 dotenv.config({ path: '.env.testing' });
 

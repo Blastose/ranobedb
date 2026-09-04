@@ -1,11 +1,11 @@
 <script lang="ts">
-	import type { staffFilters } from '$lib/server/zod/schema';
-	import ComboboxInput from '$lib/components/form/ComboboxInput.svelte';
+	import type { staffFilters } from '#lib/server/zod/schema.ts';
+	import ComboboxInput from '#lib/components/form/ComboboxInput.svelte';
 	import { type SuperForm, arrayProxy, type Infer } from 'sveltekit-superforms';
 	import type { ApiStaff } from '../../../../../routes/api/i/staff/+server';
 	import HiddenInput from '../../HiddenInput.svelte';
-	import Icon from '$lib/components/icon/Icon.svelte';
-	import NameDisplay from '$lib/components/display/NameDisplay.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
+	import NameDisplay from '#lib/components/display/NameDisplay.svelte';
 
 	interface Props {
 		form: SuperForm<Infer<typeof staffFilters>, App.Superforms.Message>;

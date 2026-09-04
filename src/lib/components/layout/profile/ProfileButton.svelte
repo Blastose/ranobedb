@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { DropdownMenu } from 'bits-ui';
-	import type { User } from '$lib/server/lucia/lucia';
+	import type { User } from '#lib/server/lucia/lucia.ts';
 	import { fly } from 'svelte/transition';
-	import Icon from '$lib/components/icon/Icon.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
 	import ProfileItem from './ProfileItem.svelte';
 	import ProfileFormButton from './ProfileFormButton.svelte';
 	import Hr from '../Hr.svelte';
-	import { buildAvatarImageUrl } from '$lib/components/book/book';
+	import { buildAvatarImageUrl } from '#lib/components/book/book.ts';
 
 	interface Props {
 		user: User | null;

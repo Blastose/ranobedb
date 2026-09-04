@@ -1,10 +1,10 @@
 <script lang="ts">
 	import Header from './header/Header.svelte';
-	import Sidebar from '$lib/components/layout/sidebar/Sidebar.svelte';
-	import type { User } from '$lib/server/lucia/lucia';
+	import Sidebar from '#lib/components/layout/sidebar/Sidebar.svelte';
+	import type { User } from '#lib/server/lucia/lucia.ts';
 	import Fly from './Fly.svelte';
-	import Toaster from '$lib/components/toast/Toaster.svelte';
-	import { getSidebarStoreContext } from '$lib/stores/sidebarStore';
+	import Toaster from '#lib/components/toast/Toaster.svelte';
+	import { getSidebarStoreContext } from '#lib/stores/sidebarStore.ts';
 
 	interface Props {
 		user: User | null;

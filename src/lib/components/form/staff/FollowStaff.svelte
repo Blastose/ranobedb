@@ -1,19 +1,19 @@
 <script lang="ts">
 	import { Dialog } from 'bits-ui';
-	import Icon from '$lib/components/icon/Icon.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
 	import { fade, fly } from 'svelte/transition';
-	import type { userListStaffSchema } from '$lib/server/zod/schema';
+	import type { userListStaffSchema } from '#lib/server/zod/schema.ts';
 	import type { Infer, SuperValidated } from 'sveltekit-superforms';
 	import { superForm } from 'sveltekit-superforms';
-	import SubmitButton from '$lib/components/form/SubmitButton.svelte';
+	import SubmitButton from '#lib/components/form/SubmitButton.svelte';
 	import { tick } from 'svelte';
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
-	import { languageNames, languagesArray, releaseFormatArray } from '$lib/db/dbConsts';
-	import MultiSelectField from '$lib/components/form/MultiSelectField.svelte';
-	import Keyed from '$lib/components/form/Keyed.svelte';
-	import CheckboxField from '$lib/components/form/CheckboxField.svelte';
-	import type { Staff } from '$lib/server/db/staff/staff';
-	import NameDisplay from '$lib/components/display/NameDisplay.svelte';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
+	import { languageNames, languagesArray, releaseFormatArray } from '#lib/db/dbConsts.ts';
+	import MultiSelectField from '#lib/components/form/MultiSelectField.svelte';
+	import Keyed from '#lib/components/form/Keyed.svelte';
+	import CheckboxField from '#lib/components/form/CheckboxField.svelte';
+	import type { Staff } from '#lib/server/db/staff/staff.ts';
+	import NameDisplay from '#lib/components/display/NameDisplay.svelte';
 
 	interface Props {
 		staff: Staff;

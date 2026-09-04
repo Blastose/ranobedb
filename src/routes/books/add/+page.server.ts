@@ -1,14 +1,14 @@
-import { DBBookActions } from '$lib/server/db/books/actions';
-import { bookSchema } from '$lib/server/zod/schema.js';
+import { DBBookActions } from '#lib/server/db/books/actions.ts';
+import { bookSchema } from '#lib/server/zod/schema.ts';
 import { error, redirect } from '@sveltejs/kit';
 import { fail, message, setError, superValidate } from 'sveltekit-superforms';
 import { redirect as flashRedirect } from 'sveltekit-flash-message/server';
 import { zod4 } from 'sveltekit-superforms/adapters';
 import pkg from 'pg';
-import { hasAddPerms } from '$lib/db/permissions';
-import { db } from '$lib/server/db/db.js';
-import { buildRedirectUrl } from '$lib/utils/url.js';
-import { dbItemActionsLimiter, isLimited } from '$lib/server/rate-limiter/rate-limiter.js';
+import { hasAddPerms } from '#lib/db/permissions.ts';
+import { db } from '#lib/server/db/db.ts';
+import { buildRedirectUrl } from '#lib/utils/url.ts';
+import { dbItemActionsLimiter, isLimited } from '#lib/server/rate-limiter/rate-limiter.ts';
 const { DatabaseError } = pkg;
 
 export const load = async ({ locals, url }) => {
@@ -17,7 +17,7 @@ export const load = async ({ locals, url }) => {
 	}
 
 	if (!hasAddPerms(locals.user)) {
-		error(403, { missingPerm: 'add' });
+		error(403, 'Forbidden', { missingPerm: 'add' });
 	}
 
 	const form = await superValidate(

@@ -1,5 +1,5 @@
-import { db } from '$lib/server/db/db';
-import { bookListSchema, listFiltersSchema, seriesListSchema } from '$lib/server/zod/schema.js';
+import { db } from '#lib/server/db/db.ts';
+import { bookListSchema, listFiltersSchema, seriesListSchema } from '#lib/server/zod/schema.ts';
 import { superValidate, fail, message } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
 

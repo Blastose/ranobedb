@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { PageProps } from '../../../routes/$types';
-	import BookImage from '$lib/components/book/BookImage.svelte';
-	import BookCarousel from '$lib/components/book/BookCarousel.svelte';
+	import BookImage from '#lib/components/book/BookImage.svelte';
+	import BookCarousel from '#lib/components/book/BookCarousel.svelte';
 
 	let { data }: { data: PageProps['data'] } = $props();
 </script>

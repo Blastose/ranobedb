@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { seriesFiltersObjSchema } from '$lib/server/zod/schema';
+	import type { seriesFiltersObjSchema } from '#lib/server/zod/schema.ts';
 	import { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
 	import {
 		languageNames,
@@ -10,13 +10,13 @@
 		seriesStatusArray,
 		seriesUserListSortArray,
 		userListStatus,
-	} from '$lib/db/dbConsts';
+	} from '#lib/db/dbConsts.ts';
 	import Keyed from '../../Keyed.svelte';
 	import SelectField from '../../SelectField.svelte';
 	import MultiSelectField from '../../MultiSelectField.svelte';
 	import TagsFilters from './tags/TagsFilters.svelte';
-	import type { TagType } from '$lib/server/db/dbTypes';
-	import FiltersWrapper from '$lib/components/form/filters/FiltersWrapper.svelte';
+	import type { TagType } from '#lib/server/db/dbTypes.ts';
+	import FiltersWrapper from '#lib/components/form/filters/FiltersWrapper.svelte';
 	import StaffPublisherFilters from '../../filters/StaffPublisherFilters.svelte';
 	import TextField from '../../TextField.svelte';
 

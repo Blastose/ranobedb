@@ -1,14 +1,14 @@
 <script lang="ts">
-	import type { profilePictureSchema } from '$lib/server/zod/schema';
+	import type { profilePictureSchema } from '#lib/server/zod/schema.ts';
 	import SuperDebug, {
 		fileProxy,
 		superForm,
 		type Infer,
 		type SuperValidated,
 	} from 'sveltekit-superforms';
-	import SubmitButton from '$lib/components/form/SubmitButton.svelte';
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
-	import { buildAvatarImageUrl } from '$lib/components/book/book';
+	import SubmitButton from '#lib/components/form/SubmitButton.svelte';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
+	import { buildAvatarImageUrl } from '#lib/components/book/book.ts';
 
 	interface Props {
 		profilePictureForm: SuperValidated<Infer<typeof profilePictureSchema>>;

@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { releaseTypeArray } from '$lib/db/dbConsts';
-	import type { releaseSchema } from '$lib/server/zod/schema';
+	import { releaseTypeArray } from '#lib/db/dbConsts.ts';
+	import type { releaseSchema } from '#lib/server/zod/schema.ts';
 	import { type SuperForm, arrayProxy, type Infer } from 'sveltekit-superforms';
 	import ComboboxInput from '../ComboboxInput.svelte';
 	import type { ApiBook } from '../../../../routes/api/i/book/+server';
-	import TitleDisplay from '$lib/components/display/TitleDisplay.svelte';
+	import TitleDisplay from '#lib/components/display/TitleDisplay.svelte';
 
 	interface Props {
 		form: SuperForm<Infer<typeof releaseSchema>, App.Superforms.Message>;

@@ -1,16 +1,16 @@
-import { forgotPasswordSchema } from '$lib/server/zod/schema';
+import { forgotPasswordSchema } from '#lib/server/zod/schema.ts';
 import { fail, redirect } from '@sveltejs/kit';
 import { superValidate, message } from 'sveltekit-superforms';
-import { db } from '$lib/server/db/db.js';
-import { DBUsers } from '$lib/server/db/user/user.js';
-import { validateTurnstile } from '$lib/server/cf.js';
+import { db } from '#lib/server/db/db.ts';
+import { DBUsers } from '#lib/server/db/user/user.ts';
+import { validateTurnstile } from '#lib/server/cf.ts';
 import { zod4 } from 'sveltekit-superforms/adapters';
 import { redirect as flashRedirect } from 'sveltekit-flash-message/server';
-import { createPasswordResetToken } from '$lib/server/password/password.js';
-import { ORIGIN } from '$env/static/private';
-import { EmailBuilder, EmailSender } from '$lib/server/email/sender.js';
-import { getMode } from '$lib/mode/mode.js';
-import { forgotPasswordLimiter, isLimited } from '$lib/server/rate-limiter/rate-limiter.js';
+import { createPasswordResetToken } from '#lib/server/password/password.ts';
+import { ORIGIN } from '$app/env/private';
+import { EmailBuilder, EmailSender } from '#lib/server/email/sender.ts';
+import { getMode } from '#lib/mode/mode.ts';
+import { forgotPasswordLimiter, isLimited } from '#lib/server/rate-limiter/rate-limiter.ts';
 
 export const load = async ({ locals }) => {
 	if (locals.user) {

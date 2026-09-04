@@ -1,4 +1,4 @@
-import type { Nullish } from '$lib/server/zod/schema';
+import type { Nullish } from '#lib/server/zod/schema.ts';
 
 export function escapeLike(str: Nullish<string>) {
 	if (!str) {

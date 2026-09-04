@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Drawer from './drawer/Drawer.svelte';
-	import type { User } from '$lib/server/lucia/lucia';
+	import type { User } from '#lib/server/lucia/lucia.ts';
 
 	interface Props {
 		user: User | null;

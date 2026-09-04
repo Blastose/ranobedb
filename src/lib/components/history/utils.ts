@@ -1,6 +1,6 @@
-import { ORIGIN } from '$env/static/private';
-import { languagesArray } from '$lib/db/dbConsts';
-import { getNameDisplay, getTitleDisplay, type TitleDisplay } from '$lib/display/prefs';
+import { ORIGIN } from '$app/env/private';
+import { languagesArray } from '#lib/db/dbConsts.ts';
+import { getNameDisplay, getTitleDisplay, type TitleDisplay } from '#lib/display/prefs.ts';
 import type {
 	Language,
 	PublisherRelType,
@@ -9,8 +9,8 @@ import type {
 	SeriesBookType,
 	SeriesRelType,
 	StaffRole,
-} from '$lib/server/db/dbTypes';
-import type { DisplayPrefs, Nullish } from '$lib/server/zod/schema';
+} from '#lib/server/db/dbTypes.ts';
+import type { DisplayPrefs, Nullish } from '#lib/server/zod/schema.ts';
 import { diffChars, diffLines, diffWords, type Change } from 'diff';
 import xss from 'xss';
 
@@ -380,12 +380,7 @@ export function getDiffTitle(params: {
 		}
 	}
 	if (changes.length > 0) {
-		return {
-			changes: changes,
-			name: 'Title(s)',
-			textType: 'text',
-			type: 'title',
-		};
+		return { changes, name: 'Title(s)', textType: 'text', type: 'title' };
 	}
 	return undefined;
 }

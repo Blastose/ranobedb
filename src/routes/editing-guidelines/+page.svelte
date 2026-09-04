@@ -1,6 +1,6 @@
 <script lang="ts">
-	import Hr from '$lib/components/layout/Hr.svelte';
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
+	import Hr from '#lib/components/layout/Hr.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
 </script>
 
 <PageTitle title="Editing guidelines" />

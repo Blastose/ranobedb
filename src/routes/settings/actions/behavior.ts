@@ -1,8 +1,8 @@
 import { fail, message, superValidate } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
-import { db } from '$lib/server/db/db.js';
-import { DBUsers } from '$lib/server/db/user/user.js';
-import { behaviorSettingsSchema } from '$lib/server/zod/schema.js';
+import { db } from '#lib/server/db/db.ts';
+import { DBUsers } from '#lib/server/db/user/user.ts';
+import { behaviorSettingsSchema } from '#lib/server/zod/schema.ts';
 import type { RequestEvent } from '../$types';
 
 export const behaviorprefs = async ({ request, locals }: RequestEvent) => {

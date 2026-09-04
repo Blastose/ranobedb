@@ -7,8 +7,8 @@ import {
 	pushIfNotUndefined,
 	type BookStaff,
 	type Diff,
-} from '$lib/components/history/utils.js';
-import type { DisplayPrefs } from '$lib/server/zod/schema';
+} from '#lib/components/history/utils.ts';
+import type { DisplayPrefs } from '#lib/server/zod/schema.ts';
 import type { BookEdit } from './books';
 
 export function getBookDiffs(params: {

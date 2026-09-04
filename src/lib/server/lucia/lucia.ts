@@ -1,10 +1,10 @@
 import type { Kysely } from 'kysely';
-import type { DB, UserRole } from '$lib/server/db/dbTypes';
+import type { DB, UserRole } from '#lib/server/db/dbTypes.ts';
 import { encodeBase32LowerCaseNoPadding, encodeHexLowerCase } from '@oslojs/encoding';
 import { sha256 } from '@oslojs/crypto/sha2';
 import type { RequestEvent } from '@sveltejs/kit';
 import type { BehaviorSettings, DisplayPrefs } from '../zod/schema';
-import { getMode } from '$lib/mode/mode';
+import { getMode } from '#lib/mode/mode.ts';
 import { generateRandomString } from '@oslojs/crypto/random';
 
 export function generateIdFromEntropySize(size: number): string {

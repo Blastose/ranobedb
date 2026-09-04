@@ -4,7 +4,7 @@
 		getNameDisplay,
 		getNameDisplaySub,
 		type NameDisplay,
-	} from '$lib/display/prefs';
+	} from '#lib/display/prefs.ts';
 
 	interface Props {
 		obj: NameDisplay;

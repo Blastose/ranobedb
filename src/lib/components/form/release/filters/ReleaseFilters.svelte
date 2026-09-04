@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { releaseFiltersObjSchema } from '$lib/server/zod/schema';
+	import type { releaseFiltersObjSchema } from '#lib/server/zod/schema.ts';
 	import { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
 	import {
 		languageNames,
@@ -9,11 +9,11 @@
 		releaseSortArray,
 		userListReleaseStatus,
 		userListStatus,
-	} from '$lib/db/dbConsts';
+	} from '#lib/db/dbConsts.ts';
 	import Keyed from '../../Keyed.svelte';
 	import SelectField from '../../SelectField.svelte';
 	import MultiSelectField from '../../MultiSelectField.svelte';
-	import FiltersWrapper from '$lib/components/form/filters/FiltersWrapper.svelte';
+	import FiltersWrapper from '#lib/components/form/filters/FiltersWrapper.svelte';
 	import PublisherFilters from '../../filters/publisher/PublisherFilters.svelte';
 	import CheckboxField from '../../CheckboxField.svelte';
 	import TextField from '../../TextField.svelte';

@@ -1,12 +1,12 @@
 <script lang="ts">
-	import TitleDisplay from '$lib/components/display/TitleDisplay.svelte';
-	import Cover from '$lib/components/image/Cover.svelte';
-	import { getDisplayPrefsContext, getTitleDisplay } from '$lib/display/prefs';
+	import TitleDisplay from '#lib/components/display/TitleDisplay.svelte';
+	import Cover from '#lib/components/image/Cover.svelte';
+	import { getDisplayPrefsContext, getTitleDisplay } from '#lib/display/prefs.ts';
 	import type {
 		BookReviewWithBookObj,
 		SeriesReviewWithSeriesObj,
-	} from '$lib/server/db/reviews/reviews';
-	import { relativeTime } from '$lib/utils/relative-time';
+	} from '#lib/server/db/reviews/reviews.ts';
+	import { relativeTime } from '#lib/utils/relative-time.ts';
 	import Icon from '../icon/Icon.svelte';
 	import Spoilers from './Spoilers.svelte';
 

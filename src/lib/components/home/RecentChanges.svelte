@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { buildRevisionLink, dbItemMap, getHistoryEntryTitle } from '$lib/db/revision';
-	import { getDisplayPrefsContext } from '$lib/display/prefs';
-	import { relativeTime } from '$lib/utils/relative-time';
+	import { buildRevisionLink, dbItemMap, getHistoryEntryTitle } from '#lib/db/revision.ts';
+	import { getDisplayPrefsContext } from '#lib/display/prefs.ts';
+	import { relativeTime } from '#lib/utils/relative-time.ts';
 	import type { PageProps } from '../../../routes/$types';
 
 	let { data }: { data: PageProps['data'] } = $props();

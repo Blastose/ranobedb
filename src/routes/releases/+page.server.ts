@@ -1,11 +1,11 @@
-import { db } from '$lib/server/db/db.js';
-import { getReleases } from '$lib/server/db/releases/query.js';
-import { listFiltersSchema } from '$lib/server/zod/schema.js';
-import { pageSchema, qSchema, releaseFiltersSchema } from '$lib/server/zod/schema.js';
+import { db } from '#lib/server/db/db.ts';
+import { getReleases } from '#lib/server/db/releases/query.ts';
+import { listFiltersSchema } from '#lib/server/zod/schema.ts';
+import { pageSchema, qSchema, releaseFiltersSchema } from '#lib/server/zod/schema.ts';
 import { redirect } from '@sveltejs/kit';
 import { superValidate } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
-import { getSavedFilters, getDefaultSavedFilter } from '$lib/server/db/user/saved-filters';
+import { getSavedFilters, getDefaultSavedFilter } from '#lib/server/db/user/saved-filters.ts';
 
 export const load = async ({ url, locals }) => {
 	const page = await superValidate(url, zod4(pageSchema));

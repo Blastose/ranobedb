@@ -1,14 +1,14 @@
-import { DBChanges } from '$lib/server/db/change/change.js';
-import { hasVisibilityPerms } from '$lib/db/permissions';
+import { DBChanges } from '#lib/server/db/change/change.ts';
+import { hasVisibilityPerms } from '#lib/db/permissions.ts';
 import { error, redirect } from '@sveltejs/kit';
-import { getCurrentVisibilityStatus } from '$lib/server/db/dbHelpers.js';
-import { DBStaff } from '$lib/server/db/staff/staff.js';
-import { db } from '$lib/server/db/db.js';
+import { getCurrentVisibilityStatus } from '#lib/server/db/dbHelpers.ts';
+import { DBStaff } from '#lib/server/db/staff/staff.ts';
+import { db } from '#lib/server/db/db.ts';
 import { superValidate } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
-import { pageSchema, staffTabsSchema } from '$lib/server/zod/schema.js';
-import { type Diff } from '$lib/components/history/utils.js';
-import { getStaffDiffs } from '$lib/server/db/staff/diff.js';
+import { pageSchema, staffTabsSchema } from '#lib/server/zod/schema.ts';
+import { type Diff } from '#lib/components/history/utils.ts';
+import { getStaffDiffs } from '#lib/server/db/staff/diff.ts';
 
 export const load = async ({ params, locals, url }) => {
 	const page = await superValidate(url, zod4(pageSchema));

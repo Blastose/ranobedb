@@ -1,18 +1,18 @@
 <script lang="ts">
-	import Cover from '$lib/components/image/Cover.svelte';
+	import Cover from '#lib/components/image/Cover.svelte';
 	import { Dialog } from 'bits-ui';
-	import Icon from '$lib/components/icon/Icon.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
 	import { fade, fly } from 'svelte/transition';
-	import type { userListBookBatchSchema } from '$lib/server/zod/schema';
+	import type { userListBookBatchSchema } from '#lib/server/zod/schema.ts';
 	import type { Infer, SuperValidated } from 'sveltekit-superforms';
 	import { superForm } from 'sveltekit-superforms';
-	import SubmitButton from '$lib/components/form/SubmitButton.svelte';
+	import SubmitButton from '#lib/components/form/SubmitButton.svelte';
 	import { tick } from 'svelte';
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
-	import { defaultUserListLabelsArrayAndRemove } from '$lib/db/dbConsts';
-	import TitleDisplay from '$lib/components/display/TitleDisplay.svelte';
-	import type { Series } from '$lib/server/db/series/series';
-	import SelectField from '$lib/components/form/SelectField.svelte';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
+	import { defaultUserListLabelsArrayAndRemove } from '#lib/db/dbConsts.ts';
+	import TitleDisplay from '#lib/components/display/TitleDisplay.svelte';
+	import type { Series } from '#lib/server/db/series/series.ts';
+	import SelectField from '#lib/components/form/SelectField.svelte';
 
 	interface Props {
 		series: Series;

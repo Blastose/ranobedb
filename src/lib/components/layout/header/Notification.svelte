@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { DropdownMenu } from 'bits-ui';
 	import { fade, fly } from 'svelte/transition';
-	import Icon from '$lib/components/icon/Icon.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
 	import Hr from '../Hr.svelte';
 	import { onMount } from 'svelte';
-	import type { Notification } from '$lib/server/db/notifications/notifications';
-	import { relativeTime } from '$lib/utils/relative-time';
-	import MarkdownToHtml from '$lib/components/markdown/MarkdownToHtml.svelte';
-	import Cover from '$lib/components/image/Cover.svelte';
+	import type { Notification } from '#lib/server/db/notifications/notifications.ts';
+	import { relativeTime } from '#lib/utils/relative-time.ts';
+	import MarkdownToHtml from '#lib/components/markdown/MarkdownToHtml.svelte';
+	import Cover from '#lib/components/image/Cover.svelte';
 
 	let hasNotifs = $state(false);
 	let notifications = $state<Notification[] | undefined>(undefined);
@@ -102,9 +102,7 @@
 													{#if notification.image}
 														{#key notification.image.filename}
 															<div class="w-[48px]">
-																<Cover
-																	image={notification.image}
-																/>
+																<Cover image={notification.image} />
 															</div>
 														{/key}
 													{:else}

@@ -1,4 +1,4 @@
-import { fullToHalf } from '$lib/server/scraper/char-conversion';
+import { fullToHalf } from '#lib/server/scraper/char-conversion.ts';
 import { describe, it, expect } from 'vitest';
 
 describe('fullToHalf', () => {

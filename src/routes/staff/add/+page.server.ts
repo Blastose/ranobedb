@@ -1,16 +1,16 @@
-import { staffSchema } from '$lib/server/zod/schema.js';
+import { staffSchema } from '#lib/server/zod/schema.ts';
 import { error, fail, redirect } from '@sveltejs/kit';
 import { redirect as flashRedirect } from 'sveltekit-flash-message/server';
 import pkg from 'pg';
 const { DatabaseError } = pkg;
 import { message, superValidate } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
-import { hasAddPerms } from '$lib/db/permissions';
-import { ChangePermissionError } from '$lib/server/db/errors/errors.js';
-import { DBStaffActions } from '$lib/server/db/staff/actions.js';
-import { db } from '$lib/server/db/db.js';
-import { buildRedirectUrl } from '$lib/utils/url.js';
-import { dbItemActionsLimiter, isLimited } from '$lib/server/rate-limiter/rate-limiter.js';
+import { hasAddPerms } from '#lib/db/permissions.ts';
+import { ChangePermissionError } from '#lib/server/db/errors/errors.ts';
+import { DBStaffActions } from '#lib/server/db/staff/actions.ts';
+import { db } from '#lib/server/db/db.ts';
+import { buildRedirectUrl } from '#lib/utils/url.ts';
+import { dbItemActionsLimiter, isLimited } from '#lib/server/rate-limiter/rate-limiter.ts';
 
 export const load = async ({ locals, url }) => {
 	if (!locals.user) {
@@ -18,7 +18,7 @@ export const load = async ({ locals, url }) => {
 	}
 
 	if (!hasAddPerms(locals.user)) {
-		error(403, { missingPerm: 'add' });
+		error(403, 'Forbidden', { missingPerm: 'add' });
 	}
 
 	const form = await superValidate(

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import SignupForm from '$lib/components/form/auth/SignupForm.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
+	import SignupForm from '#lib/components/form/auth/SignupForm.svelte';
 
 	let { data } = $props();
 </script>
