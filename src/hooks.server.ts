@@ -4,7 +4,11 @@ import type { Theme } from '#lib/stores/themeStore.ts';
 import { getMode } from '#lib/mode/mode.ts';
 import schedule from 'node-schedule';
 import { sendRecentlyReleasedNotifications } from '#lib/server/db/cron/release.ts';
-import { updateBookReleaseDate, updateBookReleaseDates } from '#lib/server/db/cron/book.ts';
+import {
+	updateBookImageCacheAll,
+	updateBookReleaseDate,
+	updateBookReleaseDates,
+} from '#lib/server/db/cron/book.ts';
 import {
 	updateNewlyLicensedEnglishSeries,
 	updateSeriesAverage,
@@ -21,6 +25,7 @@ schedule.scheduleJob('0 0 * * *', async function () {
 	await sendRecentlyReleasedNotifications();
 	await updateBookReleaseDate();
 	await updateBookReleaseDates();
+	await updateBookImageCacheAll();
 	await updateSeriesStartEndDates();
 	await updateSeriesPopularity();
 	await updateSeriesAverage();
