@@ -55,16 +55,9 @@ self.addEventListener('fetch', (event) => {
 			}
 		}
 
-		// for everything else, try the network first...
+		// Try the network without caching potentially user-specific responses.
 		try {
-			const response = await fetch(event.request);
-
-			if (response.status === 200 && !response.headers.get('cache-control')?.includes('no-store')) {
-				// ...and cache responses in the background for next time....
-				void cache.put(event.request, response.clone());
-			}
-
-			return response;
+			return await fetch(event.request);
 		} catch (error) {
 			// ...otherwise fall back to previously cached data if it exists...
 			const response = await cache.match(event.request);
