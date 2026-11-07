@@ -1,46 +1,21 @@
 import { json, type RequestHandler } from '@sveltejs/kit';
 import { db } from '$lib/server/db/db';
-import type { Expression, SqlBool } from 'kysely';
 import { superValidate } from 'sveltekit-superforms';
 import { searchNameSchema } from '$lib/server/zod/schema';
 import { zod4 } from 'sveltekit-superforms/adapters';
 import { withSeriesTitleCte } from '$lib/server/db/series/series';
 import type { User } from '$lib/server/lucia/lucia';
-import { sql } from 'kysely';
 import { escapeRegex } from '$lib/db/match';
+import { seriesSearch } from '$lib/server/db/series/search';
 
 async function getSeriesByTitle(title: string, titleAsNumber: number, user: User | null) {
 	return await db
 		.with('cte_series', () =>
-			withSeriesTitleCte(user?.display_prefs.title_prefs).where((eb) => {
-				const ors: Expression<SqlBool>[] = [];
-				ors.push(
-					eb(
-						'series.id',
-						'in',
-						eb
-							.selectFrom('series_title as st2')
-							.select('st2.series_id')
-							.where((eb) =>
-								eb.or([
-									eb(eb.val(title), sql.raw('<%'), eb.ref('st2.title')).$castTo<boolean>(),
-									eb(eb.val(title), sql.raw('<%'), eb.ref('st2.romaji')).$castTo<boolean>(),
-								]),
-							),
-					),
-				);
-				ors.push(
-					eb.fn<boolean>('regexp_like', [
-						'series.aliases',
-						eb.val(`^${escapeRegex(title)}$`),
-						eb.val('im'),
-					]),
-				);
-				if (!isNaN(titleAsNumber)) {
-					ors.push(eb('series.id', '=', titleAsNumber));
-				}
-				return eb.or(ors);
-			}),
+			withSeriesTitleCte(user?.display_prefs.title_prefs).where(
+				'series.id',
+				'in',
+				seriesSearch(title, titleAsNumber),
+			),
 		)
 		.selectFrom('cte_series')
 		.select(['cte_series.title as name', 'cte_series.id', 'cte_series.romaji', 'cte_series.lang'])

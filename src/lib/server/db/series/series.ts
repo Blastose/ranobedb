@@ -1,12 +1,5 @@
 import { jsonArrayFrom, jsonObjectFrom } from 'kysely/helpers/postgres';
-import {
-	type InferResult,
-	type ExpressionBuilder,
-	expressionBuilder,
-	Kysely,
-	sql,
-	type SqlBool,
-} from 'kysely';
+import { type InferResult, type ExpressionBuilder, expressionBuilder, Kysely } from 'kysely';
 import { titleSelection } from '../titleSelection';
 import { RanobeDB } from '$lib/server/db/db';
 import type { DB } from '$lib/server/db/dbTypes';
@@ -14,7 +7,7 @@ import { type LanguagePriority } from '$lib/server/zod/schema';
 import { defaultLangPrio, type UserListStatus } from '$lib/db/dbConsts';
 import { withBookTitleCte } from '../books/books';
 import type { User } from '$lib/server/lucia/lucia';
-import { escapeRegex } from '$lib/db/match';
+import { seriesSearch } from './search';
 
 function titleCaseBuilder(
 	eb: ExpressionBuilder<DB, 'series_title' | 'series'>,
@@ -184,36 +177,7 @@ export class DBSeries {
 			.with('cte_series', () =>
 				withSeriesTitleCte(this.ranobeDB.user?.display_prefs.title_prefs)
 					.$if(typeof params?.q === 'string', (qb) =>
-						qb.where((eb) =>
-							eb.or([
-								eb(
-									'series.id',
-									'in',
-									eb
-										.selectFrom('series_title as st2')
-										.select('st2.series_id')
-										.where((eb) =>
-											eb.or([
-												eb(
-													eb.val(params?.q),
-													sql.raw('<%'),
-													eb.ref('st2.title'),
-												).$castTo<boolean>(),
-												eb(
-													eb.val(params?.q),
-													sql.raw('<%'),
-													eb.ref('st2.romaji'),
-												).$castTo<boolean>(),
-											]),
-										),
-								),
-								eb.fn<SqlBool>('regexp_like', [
-									'series.aliases',
-									eb.val(`^${escapeRegex(params?.q)}$`),
-									eb.val('im'),
-								]),
-							]),
-						),
+						qb.where('series.id', 'in', seriesSearch(params?.q ?? '')),
 					)
 					.$if(Boolean(labels) && params?.listStatus === 'Not in my list', (qb) =>
 						qb.where((eb) => eb(eb.val(1), '=', eb.val(2))),
