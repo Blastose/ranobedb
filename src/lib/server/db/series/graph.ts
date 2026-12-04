@@ -82,6 +82,15 @@ export function getSeriesGraphData(
 			'publication_status',
 		])
 		.select((eb) => [
+			jsonObjectFrom(
+				eb
+					.selectFrom('graph_books')
+					.leftJoin('image', 'image.id', 'graph_books.c_image_id')
+					.select(['image.filename', 'image.nsfw'])
+					.orderBy('graph_books.sort_order')
+					.orderBy('graph_books.id')
+					.limit(1),
+			).as('cover'),
 			jsonArrayFrom(eb.selectFrom('graph_releases').select('lang').distinct()).as(
 				'releaseLanguages',
 			),
