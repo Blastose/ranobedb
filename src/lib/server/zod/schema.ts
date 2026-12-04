@@ -1146,6 +1146,17 @@ export const readingLogSchema = z.object({
 	date: zYearMonth,
 });
 
+export const seriesGraphFiltersSchema = z.object({
+	lang: z.array(z.enum(languagesArray)).catch([]),
+	bookType: z.array(z.enum(seriesBookTypeArray)).catch([]),
+	format: z.array(z.enum(releaseFormatArray)).catch([]),
+	publisher: z.array(z.number().min(1).max(maxNumberValue).multipleOf(1)).catch([]),
+	upcoming: z.boolean().default(true),
+	prediction: z.boolean().default(false),
+});
+
+export type SeriesGraphFilters = z.infer<typeof seriesGraphFiltersSchema>;
+
 export const statsFiltersSchema = z.object({
 	reading_status: z.array(z.number().max(maxNumberValue)).max(10),
 	has_score: z.boolean().optional(),
