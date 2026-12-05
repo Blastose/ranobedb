@@ -12,7 +12,7 @@ import { zod4 } from 'sveltekit-superforms/adapters';
 
 export const load = async ({ params, locals, url }) => {
 	if (!url.search) {
-		redirect(307, `${url.pathname}?lang=ja&lang=en&upcoming=on`);
+		redirect(307, `${url.pathname}?lang=ja&lang=en&upcoming=on&bookType=main&bookType=sub`);
 	}
 
 	const id = Number(params.id);
