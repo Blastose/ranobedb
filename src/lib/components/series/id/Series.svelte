@@ -27,6 +27,7 @@
 	import type { userListBookBatchSchema, userListSeriesSchema } from '$lib/server/zod/schema';
 	import { buildRedirectUrl } from '$lib/utils/url';
 	import { page } from '$app/state';
+	import { resolve } from '$app/paths';
 	import Tags from '../Tags.svelte';
 	import MarkdownToHtml from '$lib/components/markdown/MarkdownToHtml.svelte';
 	import BookImageBadge from '$lib/components/book/BookImageBadge.svelte';
@@ -34,6 +35,7 @@
 	import Rating from '$lib/components/shared/Rating.svelte';
 	import SeriesBatchBookModal from './SeriesBatchBookModal.svelte';
 	import { defaultUserListLabelsCssClass } from '$lib/utils/colors';
+	import Icon from '$lib/components/icon/Icon.svelte';
 
 	interface Props {
 		series: Series;
@@ -245,7 +247,18 @@
 	<PublishersSection publishers={series.publishers} olang={series.olang} onlyOpenOlang={false} />
 
 	<section class="flex flex-col gap-2">
-		<h2 class="text-lg font-bold">Books in series</h2>
+		<div class="flex flex-wrap items-center gap-2">
+			<h2 class="text-lg font-bold">Books in series</h2>
+			{#if series.books.length > 0}
+				•
+				<div class="flex items-center gap-1">
+					<a class="link" href={resolve('/series/[id=integer]/graph', { id: String(series.id) })}
+						>View release graph</a
+					>
+					<Icon name="chartLine" width="20" height="20" />
+				</div>
+			{/if}
+		</div>
 
 		{#if series.books.length > 0}
 			<BookImageContainer moreColumns={true}>
