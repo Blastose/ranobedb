@@ -27,6 +27,7 @@
 	let tooltipElement: HTMLDivElement | undefined = $state();
 	let activeTooltip = $state<ReleaseGraphPopupData | null>(null);
 	let tooltipHovered = false;
+	let showScrollableChart = $state(false);
 	let hideTooltipTimeout: ReturnType<typeof setTimeout> | undefined;
 	let chart: Chart<'line', GraphChartPoint[]> | null = null;
 	const theme = getThemeContext();
@@ -250,6 +251,30 @@
 		return chart;
 	}
 
+	// On mobile devices, the user can drag their pointer on the chart points, but it will scroll as they move through the points
+	// This function prevents that behaviour
+	function handlePointDrag(element: HTMLCanvasElement) {
+		let startedOnPoint = false;
+
+		function handleTouchStart(event: TouchEvent) {
+			const points = chart?.getElementsAtEventForMode(event, 'nearest', { intersect: true }, false);
+			startedOnPoint = event.touches.length === 1 && Boolean(points?.length);
+		}
+
+		function handleTouchMove(event: TouchEvent) {
+			if (startedOnPoint && event.touches.length === 1 && event.cancelable) {
+				event.preventDefault();
+			}
+		}
+
+		element.addEventListener('touchstart', handleTouchStart, { passive: true });
+		element.addEventListener('touchmove', handleTouchMove, { passive: false });
+		return () => {
+			element.removeEventListener('touchstart', handleTouchStart);
+			element.removeEventListener('touchmove', handleTouchMove);
+		};
+	}
+
 	onMount(() => {
 		const unsubscribe = theme.subscribe((value) => {
 			hideTooltip();
@@ -278,31 +303,45 @@
 />
 
 <div class="flex flex-col">
-	<div class="relative h-[420px] w-full">
-		<canvas
-			bind:this={canvas}
-			aria-label="Release graph by language. Hover over or tap a point for details."
-		>
-			Release graph by language.
-		</canvas>
-		{#if activeTooltip && canvas}
-			<ReleaseGraphPopup
-				{canvas}
-				tooltip={activeTooltip}
-				bind:element={tooltipElement}
-				onClose={dismissTooltip}
-				onHoverChange={handleTooltipHoverChange}
-				onFocusChange={handleTooltipInteraction}
-			/>
-		{/if}
+	<div
+		class="overflow-x-auto @md:overflow-visible"
+		onscroll={() => {
+			if (activeTooltip) dismissTooltip();
+		}}
+	>
+		<div class="relative h-[420px] w-full {showScrollableChart ? 'min-w-[48rem] @md:min-w-0' : ''}">
+			<canvas
+				bind:this={canvas}
+				{@attach handlePointDrag}
+				aria-label="Release graph by language. Hover over or tap a point for details."
+			>
+				Release graph by language.
+			</canvas>
+		</div>
 	</div>
-	<label class="flex w-fit items-center gap-2 self-end">
-		<input
-			type="checkbox"
-			class="checkbox"
-			checked={showBookPositionLabels}
-			onchange={(event) => setShowBookPositionLabels(event.currentTarget.checked)}
+	{#if activeTooltip && canvas}
+		<ReleaseGraphPopup
+			{canvas}
+			tooltip={activeTooltip}
+			bind:element={tooltipElement}
+			onClose={dismissTooltip}
+			onHoverChange={handleTooltipHoverChange}
+			onFocusChange={handleTooltipInteraction}
 		/>
-		<span>Show book position labels</span>
-	</label>
+	{/if}
+	<div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs @sm:text-base">
+		<label class="flex items-center gap-2 @md:hidden">
+			<input type="checkbox" class="checkbox" bind:checked={showScrollableChart} />
+			<span>Scrollable chart</span>
+		</label>
+		<label class="ml-auto flex items-center gap-2">
+			<input
+				type="checkbox"
+				class="checkbox"
+				checked={showBookPositionLabels}
+				onchange={(event) => setShowBookPositionLabels(event.currentTarget.checked)}
+			/>
+			<span>Show book position labels</span>
+		</label>
+	</div>
 </div>
