@@ -68,8 +68,8 @@ function languageColor(lang: Language, dark: boolean) {
 
 function pointStyle(point: GraphChartPoint): PointStyle {
 	if (point.status === 'predicted') return 'star';
-	if (point.approximate) return 'rectRot';
-	return point.status === 'upcoming' ? 'triangle' : 'circle';
+	if (point.status !== 'released') return 'triangle';
+	return point.approximate ? 'rectRot' : 'circle';
 }
 
 function pointFillColor(point: GraphChartPoint, color: string, dark: boolean) {
@@ -88,10 +88,8 @@ export function releaseGraphPointDetails(point: GraphChartPoint) {
 	if (point.approximate) {
 		details.push('Approximate date');
 	}
-	if (point.status === 'upcoming') {
+	if (point.status !== 'released') {
 		details.push('Upcoming release');
-	} else if (point.status === 'uncertain') {
-		details.push('Release date uncertain');
 	}
 	return details;
 }
@@ -118,6 +116,7 @@ export function buildReleaseGraphDatasets(
 			borderColor: color,
 			backgroundColor: color,
 			borderWidth: 2,
+			clip: { top: 0, right: 0, bottom: 6, left: 0 },
 			tension: 0,
 			pointRadius: graph.pointCount > 100 ? 3 : 4,
 			pointHoverRadius: 7,

@@ -185,7 +185,7 @@
 						grid: { color: gridColor },
 					},
 					y: {
-						min: 0,
+						min: 1,
 						max: getYAxisMax(),
 						title: { display: true, text: 'Book position', color: textColor },
 						ticks: { color: textColor, precision: 0, maxTicksLimit: 11 },
@@ -302,7 +302,7 @@
 	}}
 />
 
-<div class="flex flex-col">
+<div class="flex flex-col gap-2">
 	<div
 		class="overflow-x-auto @md:overflow-visible"
 		onscroll={() => {
@@ -332,7 +332,7 @@
 	<div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs @sm:text-base">
 		<label class="flex items-center gap-2 @md:hidden">
 			<input type="checkbox" class="checkbox" bind:checked={showScrollableChart} />
-			<span>Scrollable chart</span>
+			<span>Scrollable graph</span>
 		</label>
 		<label class="ml-auto flex items-center gap-2">
 			<input
@@ -344,4 +344,45 @@
 			<span>Show book position labels</span>
 		</label>
 	</div>
+	<details class="flex flex-col gap-2 text-sm">
+		<summary class="w-fit cursor-pointer font-semibold">Graph legend</summary>
+		<div class="flex flex-col gap-2">
+			<ul class="flex flex-wrap gap-x-4 gap-y-1" aria-label="Markers">
+				<li><span aria-hidden="true">●</span> Exact release date</li>
+				<li><span aria-hidden="true">◆</span> Approximate release date</li>
+				<li><span aria-hidden="true">△</span> Upcoming release date</li>
+				<li><span aria-hidden="true">✳︎</span> Predicted release date</li>
+			</ul>
+			<ul class="flex flex-wrap gap-x-4 gap-y-1" aria-label="Lines">
+				<li class="flex items-center gap-2">
+					<span class="w-8 border-t-2 border-current" aria-hidden="true"></span>
+					Exact release date
+				</li>
+				<li class="flex items-center gap-2">
+					<span class="w-8 border-t-2 border-dotted border-current" aria-hidden="true"></span>
+					Approximate release date
+				</li>
+				<li class="flex items-center gap-2">
+					<span class="w-8 border-t-2 border-dashed border-current" aria-hidden="true"></span>
+					Upcoming release date
+				</li>
+				<li class="flex items-center gap-2">
+					<span class="dash-dot h-0.5 w-8" aria-hidden="true"></span>
+					Predicted release date
+				</li>
+			</ul>
+		</div>
+	</details>
 </div>
+
+<style>
+	.dash-dot {
+		background-image: repeating-linear-gradient(
+			to right,
+			currentColor 0 6px,
+			transparent 6px 9px,
+			currentColor 9px 10px,
+			transparent 10px 13px
+		);
+	}
+</style>

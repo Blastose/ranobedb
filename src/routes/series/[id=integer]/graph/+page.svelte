@@ -6,10 +6,13 @@
 	import PageTitle from '$lib/components/layout/PageTitle.svelte';
 	import DbRouteShell from '$lib/components/layout/db/DBRouteShell.svelte';
 	import ReleaseGraph from '$lib/components/series/ReleaseGraph.svelte';
+	import ReleaseGraphTable from '$lib/components/series/ReleaseGraphTable.svelte';
+	import ViewSwitcher from '$lib/components/shared/ViewSwitcher.svelte';
 	import { languageNames } from '$lib/db/dbConsts';
 	import { getDisplayPrefsContext, getTitleDisplay } from '$lib/display/prefs';
 	import type { GraphAverage } from '$lib/components/series/release-graph';
 	import { getBgImageStyle, getThemeContext } from '$lib/stores/themeStore';
+	import type { Snapshot } from '@sveltejs/kit';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -24,6 +27,20 @@
 	);
 	let bgImageStyle = $derived(getBgImageStyle($theme, coverUrl));
 	let showBookPositionLabels = $state(false);
+	const views = [
+		{ value: 'chart', label: 'Graph', icon: 'chartLine' },
+		{ value: 'table', label: 'Table', icon: 'table' },
+	] as const;
+	type View = (typeof views)[number]['value'];
+	let view = $state<View>('chart');
+
+	// TODO Switch to normal snapshots when Sveltekit is updated to v3
+	export const snapshot: Snapshot<View> = {
+		capture: () => view,
+		restore: (savedView) => {
+			view = savedView;
+		},
+	};
 
 	function duration(days: number) {
 		return Math.abs(days) >= 365.25
@@ -86,9 +103,14 @@
 
 		<section class="flex min-w-0 flex-col gap-2" aria-label="Release timeline">
 			{#if data.graph.pointCount > 0}
-				{#key data.graph}
-					<ReleaseGraph graph={data.graph} bind:showBookPositionLabels />
-				{/key}
+				<ViewSwitcher label="Release view" options={views} bind:view class="self-end" />
+				{#if view === 'table'}
+					<ReleaseGraphTable graph={data.graph} />
+				{:else}
+					{#key data.graph}
+						<ReleaseGraph graph={data.graph} bind:showBookPositionLabels />
+					{/key}
+				{/if}
 			{:else}
 				<p>
 					No releases match these filters. Adjust the languages, book types, formats, or publishers.
@@ -99,7 +121,7 @@
 		<section class="flex flex-col gap-2">
 			<h2 class="text-lg font-bold">Publication statistics</h2>
 			<div class="text-sm sm:text-base">
-				<table class="statistics-table w-full text-left [overflow-wrap:normal]">
+				<table class="w-full text-left [overflow-wrap:normal]">
 					<thead>
 						<tr>
 							<th scope="col" class="p-2">Language</th>
@@ -110,7 +132,7 @@
 					</thead>
 					<tbody>
 						{#each data.graph.lines as line (line.lang)}
-							<tr>
+							<tr class="border-t border-[var(--primary-200)] dark:border-[var(--dark-400)]">
 								<th scope="row" class="whitespace-nowrap p-2">{languageNames[line.lang]}</th>
 								<td class="p-2">{@render average(line.interval, 'interval')}</td>
 								<td class="p-2">{@render translationDelay(line.translationDelay)}</td>
@@ -125,13 +147,3 @@
 		</section>
 	</div>
 </DbRouteShell>
-
-<style>
-	.statistics-table tbody tr {
-		border-top: 1px solid var(--primary-200);
-	}
-
-	:global(.dark) .statistics-table tbody tr {
-		border-top-color: var(--dark-400);
-	}
-</style>
