@@ -1,19 +1,13 @@
 import { jsonArrayFrom, jsonObjectFrom } from 'kysely/helpers/postgres';
-import {
-	type InferResult,
-	type ExpressionBuilder,
-	expressionBuilder,
-	Kysely,
-	sql,
-	type SqlBool,
-} from 'kysely';
+import { type InferResult, type ExpressionBuilder, expressionBuilder, Kysely } from 'kysely';
+import { titleSelection } from '../titleSelection';
 import { RanobeDB } from '#lib/server/db/db.ts';
 import type { DB } from '#lib/server/db/dbTypes.ts';
 import { type LanguagePriority } from '#lib/server/zod/schema.ts';
 import { defaultLangPrio, type UserListStatus } from '#lib/db/dbConsts.ts';
 import { withBookTitleCte } from '../books/books';
 import type { User } from '#lib/server/lucia/lucia.ts';
-import { escapeRegex } from '#lib/db/match.ts';
+import { seriesSearch } from './search';
 
 function titleCaseBuilder(
 	eb: ExpressionBuilder<DB, 'series_title' | 'series'>,
@@ -76,14 +70,7 @@ function titleHistCaseBuilder(
 export function withSeriesTitleCte(langPrios?: LanguagePriority[]) {
 	const eb = expressionBuilder<DB, never>();
 	return eb
-		.selectFrom('series')
-		.innerJoin('series_title', 'series_title.series_id', 'series.id')
-		.leftJoin('series_title as series_title_orig', (join) =>
-			join
-				.onRef('series_title_orig.series_id', '=', 'series.id')
-				.onRef('series_title_orig.lang', '=', 'series.olang'),
-		)
-		.distinctOn('series.id')
+		.selectFrom(titleSelection('series', langPrios ?? defaultLangPrio).as('series'))
 		.select([
 			'series.id',
 			'series.hidden',
@@ -108,11 +95,13 @@ export function withSeriesTitleCte(langPrios?: LanguagePriority[]) {
 			'series.mal_id',
 			'series.olang',
 			'series.c_num_books',
-		])
-		.select(['series_title.lang', 'series_title.romaji', 'series_title.title'])
-		.select(['series_title_orig.title as title_orig', 'series_title_orig.romaji as romaji_orig'])
-		.orderBy('series.id')
-		.orderBy((eb) => titleCaseBuilder(eb, langPrios ?? defaultLangPrio));
+			'series.lang',
+			'series.romaji',
+			'series.title',
+			'series.title_orig',
+			'series.romaji_orig',
+			'series.sort_key',
+		]);
 }
 
 export function withSeriesHistTitleCte(langPrios?: LanguagePriority[]) {
@@ -188,36 +177,7 @@ export class DBSeries {
 			.with('cte_series', () =>
 				withSeriesTitleCte(this.ranobeDB.user?.display_prefs.title_prefs)
 					.$if(typeof params?.q === 'string', (qb) =>
-						qb.where((eb) =>
-							eb.or([
-								eb(
-									'series.id',
-									'in',
-									eb
-										.selectFrom('series_title as st2')
-										.select('st2.series_id')
-										.where((eb) =>
-											eb.or([
-												eb(
-													eb.val(params?.q),
-													sql.raw('<%'),
-													eb.ref('st2.title'),
-												).$castTo<boolean>(),
-												eb(
-													eb.val(params?.q),
-													sql.raw('<%'),
-													eb.ref('st2.romaji'),
-												).$castTo<boolean>(),
-											]),
-										),
-								),
-								eb.fn<SqlBool>('regexp_like', [
-									'series.aliases',
-									eb.val(`^${escapeRegex(params?.q)}$`),
-									eb.val('im'),
-								]),
-							]),
-						),
+						qb.where('series.id', 'in', seriesSearch(params?.q ?? '')),
 					)
 					.$if(Boolean(labels) && params?.listStatus === 'Not in my list', (qb) =>
 						qb.where((eb) => eb(eb.val(1), '=', eb.val(2))),
@@ -239,7 +199,8 @@ export class DBSeries {
 									.onRef('user_list_label.user_id', '=', 'user_list_series.user_id')
 									.onRef('user_list_label.id', '=', 'user_list_series_label.label_id'),
 							)
-							.where('user_list_label.id', 'in', labels!),
+							.where('user_list_label.id', 'in', labels!)
+							.distinct(),
 					)
 					.$if(params?.listStatus === 'In my list' && !labels && Boolean(userId), (qb) =>
 						qb.innerJoin('user_list_series', (join) =>

@@ -686,7 +686,13 @@ export const seriesSchema = z.object({
 	c_start_date: zReleaseDate.nullish(),
 	c_end_date: zReleaseDate.nullish(),
 	c_latest_release_date: zReleaseDate.nullish(),
-	web_novel: zLink(['kakuyomu.jp', 'ncode.syosetu.com', 'www.alphapolis.co.jp', 'www.pixiv.net']),
+	web_novel: zLink([
+		'kakuyomu.jp',
+		'ncode.syosetu.com',
+		'noc.syosetu.com',
+		'www.alphapolis.co.jp',
+		'www.pixiv.net',
+	]),
 	website: zLink([]),
 	wikidata_id: z.number().max(maxNumberValue).nullish(),
 	mal_id: z.number().max(maxNumberValue).nullish(),
@@ -1139,6 +1145,17 @@ export const staffFiltersObjSchema = z.object({
 export const readingLogSchema = z.object({
 	date: zYearMonth,
 });
+
+export const seriesGraphFiltersSchema = z.object({
+	lang: z.array(z.enum(languagesArray)).catch([]),
+	bookType: z.array(z.enum(seriesBookTypeArray)).catch([]),
+	format: z.array(z.enum(releaseFormatArray)).catch([]),
+	publisher: z.array(z.number().min(1).max(maxNumberValue).multipleOf(1)).catch([]),
+	upcoming: z.boolean().default(true),
+	prediction: z.boolean().default(false),
+});
+
+export type SeriesGraphFilters = z.infer<typeof seriesGraphFiltersSchema>;
 
 export const statsFiltersSchema = z.object({
 	reading_status: z.array(z.number().max(maxNumberValue)).max(10),
