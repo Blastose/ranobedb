@@ -78,7 +78,7 @@
 		>
 
 		{#each Object.entries(data.groupedReleases) as [release_date, releases]}
-			{@const [month, year] = release_date.split('|')}
+			{const [month, year] = $derived(release_date.split('|'))}
 			<section class="flex flex-col gap-2">
 				{#if month !== '99'}
 					<h2 class="flex justify-center font-bold">
@@ -106,7 +106,9 @@
 				{:else}
 					<BookImageContainer moreColumns={true}>
 						{#each releases as release}
-							{@const releaseDate = new DateNumber(release.release_date).getDateFormatted()}
+							{const releaseDate = $derived(
+								new DateNumber(release.release_date).getDateFormatted(),
+							)}
 							<a href="/release/{release.id}" class="flex flex-col gap-1">
 								<Cover image={release.image} useDefaultCoverAspectRatio={true}>
 									<BookImageBadge badges={[releaseDate]} />

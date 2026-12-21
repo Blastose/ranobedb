@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromAction } from 'svelte/attachments';
 	import type { removeProfilePictureSchema } from '#lib/server/zod/schema.ts';
 	import { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
 	import SubmitButton from '#lib/components/form/SubmitButton.svelte';
@@ -82,7 +83,7 @@
 									<form
 										action="?/removeprofilepicture"
 										method="post"
-										use:enhance
+										{@attach fromAction(enhance)}
 										class="mt-6 flex justify-end gap-2"
 									>
 										<Dialog.Close type="button" class="btn btn-pad">Cancel</Dialog.Close>

@@ -122,14 +122,12 @@
 <svelte:window onresize={updateSearchPosition} />
 
 <div
-	class="search-input-slot"
+	class={['search-input-slot', { expanded: isSearchOpen }]}
 	bind:this={searchSlot}
-	class:expanded={isSearchOpen}
 	style:--search-left="{searchLeft}px"
-	use:clickOutside
+	{@attach clickOutside(closeSearch)}
 	onfocusin={openSearch}
 	onfocusout={handleFocusOut}
-	onoutclick={closeSearch}
 >
 	<div class="search-input-container">
 		<input
@@ -147,9 +145,9 @@
 			<Icon name="search" />
 		</div>
 		{#if inputValue}
-			<button class="absolute right-0 top-0 p-2" aria-label="Clear input" onclick={clearInput}>
-				<Icon name="close"></Icon>
-			</button>
+			<button class="absolute right-0 top-0 p-2" aria-label="Clear input" onclick={clearInput}
+				><Icon name="close" /></button
+			>
 		{/if}
 	</div>
 	{#if isSearchOpen && inputValue}
@@ -199,10 +197,11 @@
 										{/key}
 									{/if}
 									<div class="flex flex-col text-sm sm:text-base">
-										<p class="line-clamp-2 font-bold">
-											<TitleDisplay obj={book} />
+										<p class="line-clamp-2 font-bold"><TitleDisplay obj={book} /></p>
+
+										<p>
+											{new DateNumber(book.c_release_date).getDateFormatted()}
 										</p>
-										<p>{new DateNumber(book.c_release_date).getDateFormatted()}</p>
 									</div>
 								</a>
 							{/each}
@@ -224,10 +223,11 @@
 										{/key}
 									{/if}
 									<div class="flex flex-col text-sm sm:text-base">
-										<p class="line-clamp-2 font-bold">
-											<NameDisplay obj={release} />
+										<p class="line-clamp-2 font-bold"><NameDisplay obj={release} /></p>
+
+										<p>
+											{new DateNumber(release.release_date).getDateFormatted()}
 										</p>
-										<p>{new DateNumber(release.release_date).getDateFormatted()}</p>
 									</div>
 								</a>
 							{/each}

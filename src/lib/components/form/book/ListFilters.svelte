@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromAction } from 'svelte/attachments';
 	import { addToast } from '#lib/components/toast/Toaster.svelte';
 	import { superForm, type Infer, type SuperValidated, formFieldProxy } from 'sveltekit-superforms';
 	import SubmitButton from '#lib/components/form/SubmitButton.svelte';
@@ -188,7 +189,7 @@
 								<form
 									action="/api/i/user/filters"
 									method="post"
-									use:enhance
+									{@attach fromAction(enhance)}
 									class="flex flex-col gap-2"
 								>
 									<HiddenInput name="filters" value={searchParams.data.filters} />

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromAction } from 'svelte/attachments';
 	import { Dialog } from 'bits-ui';
 	import Icon from '#lib/components/icon/Icon.svelte';
 	import { fade, fly } from 'svelte/transition';
@@ -136,7 +137,7 @@
 										action="/api/i/user/series/{series.id}"
 										method="post"
 										class="flex flex-col gap-4"
-										use:enhance
+										{@attach fromAction(enhance)}
 									>
 										<div class="flex flex-wrap gap-x-4 gap-y-2">
 											<SelectField
@@ -317,7 +318,7 @@
 															<form
 																action="/api/i/user/series/{series.id}"
 																method="post"
-																use:enhance
+																{@attach fromAction(enhance)}
 																class="mt-6 flex justify-end gap-2"
 															>
 																<Dialog.Close type="button" class="btn btn-pad">Cancel</Dialog.Close

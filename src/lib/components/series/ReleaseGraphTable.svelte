@@ -43,10 +43,7 @@
 						{#if point.bookId === null}
 							{point.title}
 						{:else}
-							<a
-								class="link"
-								href={resolve('/book/[id=integer]', { id: String(point.bookId) })}
-							>
+							<a class="link" href={resolve('/book/[id=integer]', { id: String(point.bookId) })}>
 								{point.title}
 							</a>
 						{/if}

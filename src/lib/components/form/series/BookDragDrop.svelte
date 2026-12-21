@@ -61,16 +61,14 @@
 
 		node.addEventListener('dragend', reorderItem);
 
-		return {
-			destroy: () => {
-				node.removeEventListener('dragend', reorderItem);
-			},
+		return () => {
+			node.removeEventListener('dragend', reorderItem);
 		};
 	}
 	let bookList: HTMLDivElement | undefined = $state();
 </script>
 
-<div use:dragList class="flex flex-col gap-2" bind:this={bookList}>
+<div {@attach dragList} class="flex flex-col gap-2" bind:this={bookList}>
 	{#each $values as item, index (item.id)}
 		<div animate:flip={{ duration: 500, easing: quintOut }}>
 			<DndItem
@@ -81,8 +79,10 @@
 				bind:dragging
 			>
 				<div
-					class="h-[1px] w-full rounded-full duration-75"
-					class:divider={dragging && currentHoverIndex === index}
+					class={[
+						'h-[1px] w-full rounded-full duration-75',
+						{ divider: dragging && currentHoverIndex === index },
+					]}
 				></div>
 				<div class="grid grid-cols-[min-content_1fr_min-content] gap-2 rounded-md">
 					<div class="flex cursor-grab" aria-label="drag">
@@ -145,8 +145,10 @@
 		</div>
 	{/each}
 	<div
-		class="h-[1px] w-full rounded-full duration-75"
-		class:divider={dragging && currentHoverIndex === $values.length}
+		class={[
+			'h-[1px] w-full rounded-full duration-75',
+			{ divider: dragging && currentHoverIndex === $values.length },
+		]}
 	></div>
 	{#if $errors}
 		<p class="error-text-color">{$errors}</p>

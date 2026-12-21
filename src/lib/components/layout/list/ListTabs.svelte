@@ -54,7 +54,7 @@
 	<div class="grid overflow-x-auto overflow-y-hidden whitespace-nowrap">
 		<nav class="flex gap-4">
 			{#each tabs as tab}
-				{@const active = tab.url.split('?').at(0) === currentTab}
+				{const active = $derived(tab.url.split('?').at(0) === currentTab)}
 				<div class="flex flex-col gap-2">
 					<a
 						class="{active

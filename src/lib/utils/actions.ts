@@ -1,19 +1,14 @@
-import type { Action } from 'svelte/action';
+import type { Attachment } from 'svelte/attachments';
 
-export const clickOutside: Action<Node, Node | undefined, { onoutclick: () => void }> = (
-	node: Node,
-	toggleButton?: Node,
-) => {
-	const handleClick = (event: Event) => {
-		if (!node.contains(event.target as Node) && !toggleButton?.contains(event.target as Node)) {
-			node.dispatchEvent(new CustomEvent('outclick'));
+export function clickOutside(onOutside: () => void): Attachment {
+	return (node) => {
+		function handleClick(event: MouseEvent) {
+			if (event.target instanceof Node && !node.contains(event.target)) {
+				onOutside();
+			}
 		}
-	};
-	document.addEventListener('click', handleClick, true);
 
-	return {
-		destroy() {
-			document.removeEventListener('click', handleClick, true);
-		},
+		document.addEventListener('click', handleClick, true);
+		return () => document.removeEventListener('click', handleClick, true);
 	};
-};
+}

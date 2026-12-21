@@ -57,8 +57,10 @@
 						</div>
 						<div class="sub-text-alt px-1 text-xs">
 							{#if items.type === 'series'}
-								{@const vols_read = Number(
-									items.items[idx].vols_read?.volumes_read ?? items.items[idx].c_vols_read?.count,
+								{const vols_read = $derived(
+									Number(
+										items.items[idx].vols_read?.volumes_read ?? items.items[idx].c_vols_read?.count,
+									),
 								)}
 								{#if vols_read > 0}
 									<p>

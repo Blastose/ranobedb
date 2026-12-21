@@ -9,7 +9,7 @@
 	let { display = undefined, wrap = false, href, children }: Props = $props();
 </script>
 
-<div class="link-box" class:round={true}>
+<div class="link-box round">
 	<a class={wrap ? '' : 'single-line'} {href}
 		>{#if display}{display}{:else}{@render children?.()}{/if}</a
 	>

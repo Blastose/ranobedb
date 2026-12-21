@@ -21,25 +21,24 @@
 			setTimeout(() => (copied = false), 2000);
 		}
 	}
+
+	function refreshToken(form: HTMLFormElement) {
+		return enhance(form, () => {
+			submitting = true;
+			return async ({ result }) => {
+				submitting = false;
+				if (result.type === 'success' && result.data && 'token' in result.data) {
+					token = result.data.token as string;
+					addToast({ data: { title: 'Token refreshed successfully!', type: 'success' } });
+				} else {
+					addToast({ data: { title: 'Failed to refresh token.', type: 'error' } });
+				}
+			};
+		}).destroy;
+	}
 </script>
 
-<form
-	method="POST"
-	action="?/refreshpat"
-	use:enhance={() => {
-		submitting = true;
-		return async ({ result }) => {
-			submitting = false;
-			if (result.type === 'success' && result.data && 'token' in result.data) {
-				token = result.data.token as string;
-				addToast({ data: { title: 'Token refreshed successfully!', type: 'success' } });
-			} else {
-				addToast({ data: { title: 'Failed to refresh token.', type: 'error' } });
-			}
-		};
-	}}
-	class="flex flex-col gap-2"
->
+<form method="POST" action="?/refreshpat" {@attach refreshToken} class="flex flex-col gap-2">
 	<div class="flex flex-col gap-1">
 		<div>
 			<h2 class="text-lg font-bold">Personal Access Token</h2>

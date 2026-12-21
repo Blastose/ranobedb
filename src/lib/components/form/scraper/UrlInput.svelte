@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromAction } from 'svelte/attachments';
 	import TextField from '#lib/components/form/TextField.svelte';
 	import { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
 	import { addToast } from '#lib/components/toast/Toaster.svelte';
@@ -22,7 +23,7 @@
 	const { enhance, message, delayed, submitting } = form;
 </script>
 
-<form method="POST" action="/add/get-data" use:enhance>
+<form method="POST" action="/add/get-data" {@attach fromAction(enhance)}>
 	<div class="flex flex-col gap-2">
 		<div class="w-full @md:w-3/4">
 			<TextField {form} field={'url'} placeholder="" label="BookWalker JP URL" />

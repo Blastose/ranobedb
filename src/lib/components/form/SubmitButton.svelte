@@ -27,8 +27,7 @@
 	{value}
 	disabled={disabled || submitting}
 	type="submit"
-	class="primary-btn {wFull ? 'w-full' : ''}"
-	class:loading={delayed}
+	class={['primary-btn', { 'w-full': wFull, loading: delayed }]}
 >
 	{#if !delayed}
 		{text}

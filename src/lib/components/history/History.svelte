@@ -33,7 +33,9 @@
 
 			<tbody>
 				{#each changes as change (change.id)}
-					{@const link = buildRevisionLink(change.item_name, change.item_id, change.revision)}
+					{const link = $derived(
+						buildRevisionLink(change.item_name, change.item_id, change.revision),
+					)}
 					<tr>
 						<td><a class="link" href={link.href}>{link.text}</a></td>
 						<td class="table-date">{new Date(change.added).toLocaleString()}</td>

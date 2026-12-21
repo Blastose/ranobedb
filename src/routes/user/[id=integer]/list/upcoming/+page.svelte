@@ -42,7 +42,7 @@
 		{/if}
 
 		{#each Object.entries(data.groupedReleases) as [release_date, releases]}
-			{@const [month, year] = release_date.split('|')}
+			{const [month, year] = $derived(release_date.split('|'))}
 			<section>
 				{#if month !== '99'}
 					<h2 class="flex justify-center font-bold">

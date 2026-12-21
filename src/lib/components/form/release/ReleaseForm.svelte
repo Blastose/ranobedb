@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromAction } from 'svelte/attachments';
 	import type { releaseSchema } from '#lib/server/zod/schema.ts';
 	import { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
 	import TextField from '../TextField.svelte';
@@ -73,7 +74,7 @@
 	class="flex flex-col gap-4"
 	enctype="multipart/form-data"
 	action={actionUrl}
-	use:enhance
+	{@attach fromAction(enhance)}
 >
 	{#if release && type === 'edit'}
 		<h1 class="text-xl font-bold">Editing <NameDisplay obj={release} /></h1>

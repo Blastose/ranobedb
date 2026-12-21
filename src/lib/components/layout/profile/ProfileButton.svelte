@@ -18,7 +18,11 @@
 <DropdownMenu.Root>
 	<DropdownMenu.Trigger>
 		{#snippet child({ props })}
-			<button {...props} class="profile-button" class:logged-in={user} aria-label="Open profile">
+			<button
+				{...props}
+				class={['profile-button', { 'logged-in': user }]}
+				aria-label="Open profile"
+			>
 				{#if user}
 					{#if user.profile_image_filename}
 						{#key user.profile_image_filename}
@@ -50,7 +54,7 @@
 								<DropdownMenu.Item>
 									{#snippet child({ props: itemProps })}
 										<a href="/user/{user.id_numeric}" class="flex items-center px-2" {...itemProps}>
-											<div class="profile-button" class:logged-in={user}>
+											<div class={['profile-button', { 'logged-in': user }]}>
 												{#if user.profile_image_filename}
 													{#key user.profile_image_filename}
 														<img src={buildAvatarImageUrl(user.profile_image_filename)} alt="" />

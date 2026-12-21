@@ -18,7 +18,7 @@
 <div class="flex flex-col gap-2">
 	<div class="grid grid-cols-[min-content_1fr] gap-x-2 text-sm">
 		{#each user_stats_score as user_stat_score}
-			{@const pct = (Number(user_stat_score.count) / scoreCount) * 100}
+			{const pct = $derived((Number(user_stat_score.count) / scoreCount) * 100)}
 			<div class="whitespace-nowrap text-right">
 				{user_stat_score.gs}
 			</div>

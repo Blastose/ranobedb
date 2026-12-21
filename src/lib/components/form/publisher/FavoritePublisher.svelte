@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromAction } from 'svelte/attachments';
 	import type { userListPublisherSchema } from '#lib/server/zod/schema.ts';
 	import type { Infer, SuperValidated } from 'sveltekit-superforms';
 	import { superForm } from 'sveltekit-superforms';
@@ -41,7 +42,7 @@
 	action="/api/i/user/publisher/{publisher.id}"
 	method="post"
 	class="flex flex-col gap-4"
-	use:enhance
+	{@attach fromAction(enhance)}
 >
 	<HiddenInput name="type" value={$form.type}></HiddenInput>
 	<div class="max-w-[10rem]">

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromAction } from 'svelte/attachments';
 	import type { bookSchema } from '#lib/server/zod/schema.ts';
 	import { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
 	import SubmitButton from '#lib/components/form/SubmitButton.svelte';
@@ -38,7 +39,7 @@
 	let submitButtonText = $derived(type === 'add' ? 'Submit' : 'Submit edit');
 </script>
 
-<form method="post" class="flex flex-col gap-4" action={actionUrl} use:enhance>
+<form method="post" class="flex flex-col gap-4" action={actionUrl} {@attach fromAction(enhance)}>
 	{#if book && type === 'edit'}
 		<h1 class="text-xl font-bold">Editing {book.title ?? book.title_orig ?? 'book'}</h1>
 	{:else}

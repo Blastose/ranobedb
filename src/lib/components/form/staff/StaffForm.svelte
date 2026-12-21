@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromAction } from 'svelte/attachments';
 	import type { staffSchema } from '#lib/server/zod/schema.ts';
 	import SuperDebug, { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
 	import SubmitButton from '#lib/components/form/SubmitButton.svelte';
@@ -52,7 +53,7 @@
 
 <!-- <SuperDebug data={$form} /> -->
 
-<form method="post" class="flex flex-col gap-4" action={actionUrl} use:enhance>
+<form method="post" class="flex flex-col gap-4" action={actionUrl} {@attach fromAction(enhance)}>
 	{#if staff && type === 'edit'}
 		<h1 class="text-xl font-bold">
 			Editing <NameDisplay obj={staff} fallback="staff" />

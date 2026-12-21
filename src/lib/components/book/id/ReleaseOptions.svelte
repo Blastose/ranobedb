@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromAction } from 'svelte/attachments';
 	import { addToast } from '#lib/components/toast/Toaster.svelte';
 	import type { BookOne } from '#lib/server/db/books/books.ts';
 	import { superForm } from 'sveltekit-superforms';
@@ -84,7 +85,7 @@
 								class="flex flex-col"
 								action="/api/i/user/release/{release.id}"
 								method="POST"
-								use:enhance
+								{@attach fromAction(enhance)}
 							>
 								{#each userListReleaseStatus as status}
 									<DropdownMenu.Item
@@ -100,9 +101,10 @@
 										{#snippet child({ props: itemProps })}
 											<button
 												{...itemProps}
-												class="sidebar-item capitalize"
-												class:active={release.user_list_release?.release_status === status}
-												>{status}</button
+												class={[
+													'sidebar-item capitalize',
+													{ active: release.user_list_release?.release_status === status },
+												]}>{status}</button
 											>
 										{/snippet}
 									</DropdownMenu.Item>

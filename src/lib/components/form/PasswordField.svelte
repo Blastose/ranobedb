@@ -59,9 +59,7 @@
 			name={field}
 			{placeholder}
 			{disabled}
-			class="input"
-			class:reset-padding={resetPadding}
-			class:error={$errors}
+			class={['input', { 'reset-padding': resetPadding, error: $errors }]}
 			aria-invalid={$errors ? 'true' : undefined}
 			bind:value={$value}
 			{...$constraints}

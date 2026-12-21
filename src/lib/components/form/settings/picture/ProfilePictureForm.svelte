@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromAction } from 'svelte/attachments';
 	import type { profilePictureSchema } from '#lib/server/zod/schema.ts';
 	import SuperDebug, {
 		fileProxy,
@@ -49,7 +50,7 @@
 		class="flex flex-col gap-4"
 		enctype="multipart/form-data"
 		action="?/profilepicture"
-		use:enhance
+		{@attach fromAction(enhance)}
 	>
 		<div class="flex flex-col gap-2">
 			{#if profilePictureForm.data.current_filename}

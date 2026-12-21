@@ -346,9 +346,8 @@
 				{#if data.scoreDistributionBook.some((d) => Number(d.count) > 0) || data.scoreDistributionSeries.some((d) => Number(d.count) > 0)}
 					<div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
 						{#if data.scoreDistributionBook.some((d) => Number(d.count) > 0)}
-							{@const totalBookScores = data.scoreDistributionBook.reduce(
-								(a, c) => a + Number(c.count),
-								0,
+							{const totalBookScores = $derived(
+								data.scoreDistributionBook.reduce((a, c) => a + Number(c.count), 0),
 							)}
 							<section>
 								<h2 class="mb-2 text-lg font-bold">Book score distribution</h2>
@@ -359,9 +358,8 @@
 							</section>
 						{/if}
 						{#if data.scoreDistributionSeries.some((d) => Number(d.count) > 0)}
-							{@const totalSeriesScores = data.scoreDistributionSeries.reduce(
-								(a, c) => a + Number(c.count),
-								0,
+							{const totalSeriesScores = $derived(
+								data.scoreDistributionSeries.reduce((a, c) => a + Number(c.count), 0),
 							)}
 							<section>
 								<h2 class="mb-2 text-lg font-bold">Series score distribution</h2>

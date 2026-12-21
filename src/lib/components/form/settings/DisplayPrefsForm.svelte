@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromAction } from 'svelte/attachments';
 	import { addToast } from '#lib/components/toast/Toaster.svelte';
 	import type { displayPrefsSchema } from '#lib/server/zod/schema.ts';
 	import { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
@@ -31,7 +32,12 @@
 	const { form, enhance, delayed, submitting, message } = sForm;
 </script>
 
-<form method="post" action="?/displayprefs" class="flex flex-col gap-4" use:enhance>
+<form
+	method="post"
+	action="?/displayprefs"
+	class="flex flex-col gap-4"
+	{@attach fromAction(enhance)}
+>
 	<div>
 		<TitlePrefsInput form={sForm} />
 	</div>

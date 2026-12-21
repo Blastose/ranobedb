@@ -8,7 +8,10 @@ import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
 import { DBReviews } from '#lib/server/db/reviews/reviews.ts';
 import { DBSeries } from '#lib/server/db/series/series.ts';
-import { seasonalAnimeSeriesIds, seasonalAnimeSeason } from '#lib/server/db/series/seasonal-anime.ts';
+import {
+	seasonalAnimeSeriesIds,
+	seasonalAnimeSeason,
+} from '#lib/server/db/series/seasonal-anime.ts';
 import { getReleases } from '#lib/server/db/releases/query.ts';
 import { z } from 'zod/v4';
 

@@ -37,10 +37,8 @@
 
 		node.addEventListener('click', handleAClick);
 
-		return {
-			destroy() {
-				node.removeEventListener('click', handleAClick);
-			},
+		return () => {
+			node.removeEventListener('click', handleAClick);
 		};
 	}
 
@@ -50,7 +48,7 @@
 	}
 </script>
 
-<aside use:watchNavigation class="sidebar thin-scrollbar" class:drawer={isDrawer}>
+<aside {@attach watchNavigation} class={['sidebar thin-scrollbar', { drawer: isDrawer }]}>
 	<div class="flex items-center justify-between">
 		<RanobeDb {user} hideTextWhenWidthSmall={false} />
 		{#if !isDrawer}

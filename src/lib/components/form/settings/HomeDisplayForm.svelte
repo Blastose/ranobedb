@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromAction } from 'svelte/attachments';
 	import { addToast } from '#lib/components/toast/Toaster.svelte';
 	import type { homeDisplaySettingsSchema } from '#lib/server/zod/schema.ts';
 	import { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
@@ -27,7 +28,12 @@
 	const { form, enhance, delayed, submitting, message } = sForm;
 </script>
 
-<form method="post" action="?/homedisplaysettings" class="flex flex-col gap-2" use:enhance>
+<form
+	method="post"
+	action="?/homedisplaysettings"
+	class="flex flex-col gap-2"
+	{@attach fromAction(enhance)}
+>
 	<h3 class="text-lg font-bold">Home display preferences</h3>
 	<div>
 		<CheckboxField

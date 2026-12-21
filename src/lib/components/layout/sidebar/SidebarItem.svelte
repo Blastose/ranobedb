@@ -10,7 +10,7 @@
 </script>
 
 <a {href}>
-	<span class:active class="sidebar-item">
+	<span class={['sidebar-item', { active }]}>
 		{@render children?.()}
 		{text}
 	</span>

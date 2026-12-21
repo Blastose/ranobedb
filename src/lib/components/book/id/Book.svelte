@@ -217,7 +217,7 @@
 							{/snippet}
 							{#snippet items()}
 								{#each book_series.books as other_book, index (other_book.id)}
-									{@const isCurrent = other_book.id === book.id}
+									{const isCurrent = $derived(other_book.id === book.id)}
 									<div class="carousel-item">
 										<BookImage
 											book={other_book}

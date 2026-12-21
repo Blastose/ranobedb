@@ -17,7 +17,7 @@
 </script>
 
 {#if open}
-	<div class="alert" class:success={type === 'success'} class:error={type === 'error'}>
+	<div class={['alert', { success: type === 'success', error: type === 'error' }]}>
 		<button type="button" class="close-button" onclick={hideAlert} aria-label="Hide alert"
 			><Icon name="close" /></button
 		>

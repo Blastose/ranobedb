@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromAction } from 'svelte/attachments';
 	import BookEditionStaffInput from '#lib/components/form/book/BookEditionStaffInput.svelte';
 	import CheckboxField from '#lib/components/form/CheckboxField.svelte';
 	import LinkInput from '#lib/components/form/LinkInput.svelte';
@@ -52,7 +53,12 @@
 
 <!-- <SuperDebug data={$form} /> -->
 
-<form method="POST" class="flex flex-col gap-4" action="?/add_from_data" use:enhance>
+<form
+	method="POST"
+	class="flex flex-col gap-4"
+	action="?/add_from_data"
+	{@attach fromAction(enhance)}
+>
 	<p>
 		Adding from <a href={$form.scraped_website_url} class="link" target="_blank"
 			>{$form.scraped_website_url}</a

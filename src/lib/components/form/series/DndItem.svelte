@@ -40,16 +40,14 @@
 		node.addEventListener('dragend', dragEnd);
 		node.addEventListener('dragover', dragOver);
 
-		return {
-			destroy() {
-				node.removeEventListener('dragstart', dragStart);
-				node.removeEventListener('dragend', dragEnd);
-				node.removeEventListener('dragover', dragOver);
-			},
+		return () => {
+			node.removeEventListener('dragstart', dragStart);
+			node.removeEventListener('dragend', dragEnd);
+			node.removeEventListener('dragover', dragOver);
 		};
 	}
 </script>
 
-<div use:drag draggable="true" class="flex flex-col">
+<div {@attach drag} draggable="true" class="flex flex-col">
 	{@render children?.()}
 </div>

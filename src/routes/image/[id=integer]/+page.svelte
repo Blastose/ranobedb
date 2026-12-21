@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromAction } from 'svelte/attachments';
 	import { buildImageUrl } from '#lib/components/book/book.ts';
 	import { hasEditPerms } from '#lib/db/permissions.ts';
 	import PageTitle from '#lib/components/layout/PageTitle.svelte';
@@ -83,7 +84,7 @@
 			{#if canEdit}
 				<section>
 					<h2 class="text-lg font-bold">Content settings</h2>
-					<form method="post" use:enhance class="flex flex-col gap-3">
+					<form method="post" {@attach fromAction(enhance)} class="flex flex-col gap-3">
 						<CheckboxField
 							form={sForm}
 							field="nsfw"

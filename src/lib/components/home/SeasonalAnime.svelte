@@ -25,7 +25,7 @@
 						title_orig: series.title_orig,
 					}}
 					urlPrefix="/series/"
-				></BookImage>
+				/>
 			</div>
 		{/each}
 	{/snippet}

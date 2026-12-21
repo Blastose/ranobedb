@@ -20,7 +20,7 @@
 <Toaster />
 
 <div class="layout-container">
-	<div class="sidebar-wrapper sidebar-animation" class:sidebar-open={$sidebarStore === 'open'}>
+	<div class={['sidebar-wrapper sidebar-animation', { 'sidebar-open': $sidebarStore === 'open' }]}>
 		<Sidebar {user} />
 	</div>
 

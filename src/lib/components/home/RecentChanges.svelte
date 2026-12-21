@@ -15,10 +15,8 @@
 	</div>
 	<div class="flex flex-col gap-1">
 		{#each data.recentChanges as recentChange}
-			{@const link = buildRevisionLink(
-				recentChange.item_name,
-				recentChange.item_id,
-				recentChange.revision,
+			{const link = $derived(
+				buildRevisionLink(recentChange.item_name, recentChange.item_id, recentChange.revision),
 			)}
 			<div>
 				<p>

@@ -57,7 +57,7 @@
 	{#snippet display()}
 		<BookImageContainer moreColumns={true}>
 			{#each data.user_list_series as series (series.id)}
-				{@const volumes_read = series.vols_read?.volumes_read ?? series.c_vols_read?.count}
+				{const volumes_read = $derived(series.vols_read?.volumes_read ?? series.c_vols_read?.count)}
 				{#if series.book}
 					<BookImage
 						book={{

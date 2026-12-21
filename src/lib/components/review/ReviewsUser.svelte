@@ -29,7 +29,9 @@
 		<div class="grid max-w-4xl grid-cols-1 gap-4 @sm:gap-6">
 			{#each reviews as review (review.review_id)}
 				{#if review.obj}
-					{@const title = getTitleDisplay({ obj: review.obj, prefs: $displayPrefs.title_prefs })}
+					{const title = $derived(
+						getTitleDisplay({ obj: review.obj, prefs: $displayPrefs.title_prefs }),
+					)}
 					<Review {review} {itemType} itemTitle={title} image={review.obj.image} />
 				{/if}
 			{/each}

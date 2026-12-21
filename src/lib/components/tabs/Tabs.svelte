@@ -27,7 +27,7 @@
 <div class="grid overflow-x-auto overflow-y-hidden whitespace-nowrap">
 	<nav class="flex gap-4">
 		{#each tabs as tab (tab)}
-			{@const active = tab === currentTab}
+			{const active = $derived(tab === currentTab)}
 			<div class="flex flex-col gap-2">
 				<a
 					data-sveltekit-reset="false"

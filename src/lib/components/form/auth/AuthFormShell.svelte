@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromAction } from 'svelte/attachments';
 	import { PUBLIC_CF_TURNSTILE_SITE_KEY } from '$app/env/public';
 	import SubmitButton from '../SubmitButton.svelte';
 	import Turnstile from '../cf/Turnstile.svelte';
@@ -39,7 +40,7 @@
 
 	{@render alert?.()}
 
-	<form class="auth-form" method="post" use:enhance>
+	<form class="auth-form" method="post" {@attach fromAction(enhance)}>
 		<section class="flex flex-col gap-2">
 			{@render form_shell?.()}
 		</section>

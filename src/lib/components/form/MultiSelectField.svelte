@@ -294,7 +294,7 @@
 				transition:fly={{ duration: 150, y: -5 }}
 			>
 				{#each dropdownOptions as dropdownOption, i (i)}
-					{@const selected = selectedValues.includes(String(dropdownOption.value))}
+					{const selected = $derived(selectedValues.includes(String(dropdownOption.value)))}
 					<!-- svelte-ignore a11y_click_events_have_key_events a11y_no_noninteractive_element_interactions -->
 					<div
 						id={`${menuId}-opt-${i}`}

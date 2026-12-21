@@ -101,7 +101,7 @@
 							<div class="flex flex-col">
 								{#if notifications}
 									{#each notifications as notification}
-										{@const date = new Date(notification.sent * 1000)}
+										{const date = $derived(new Date(notification.sent * 1000))}
 										<DropdownMenu.Item>
 											{#snippet child({ props })}
 												<a {...props} class="notif" href={notification.url}>

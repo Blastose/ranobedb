@@ -142,12 +142,10 @@
 			{#if !hideDay}
 				<select onchange={handleDayChange} class="input reset-padding" name="" id="">
 					{#each days as day, index (day)}
-						{@const currentDateNumber = new DateNumber(Number($proxy))}
-						{@const maxNumberOfDays = new Date(
-							currentDateNumber.getYear(),
-							currentDateNumber.getMonth(),
-							0,
-						).getDate()}
+						{const currentDateNumber = $derived(new DateNumber(Number($proxy)))}
+						{const maxNumberOfDays = $derived(
+							new Date(currentDateNumber.getYear(), currentDateNumber.getMonth(), 0).getDate(),
+						)}
 						{#if index - 1 < maxNumberOfDays}
 							<option
 								class="day-option"
