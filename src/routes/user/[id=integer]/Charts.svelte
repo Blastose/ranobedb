@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
-	import DbItemShellUser from '$lib/components/layout/db/DBItemShellUser.svelte';
-	import DbRouteShell from '$lib/components/layout/db/DBRouteShell.svelte';
-	import LinkBox from '$lib/components/layout/db/LinkBox.svelte';
-	import ScoresChart from '$lib/components/shared/ScoresChart.svelte';
+	import { browser } from '$app/env';
+	import DbItemShellUser from '#lib/components/layout/db/DBItemShellUser.svelte';
+	import DbRouteShell from '#lib/components/layout/db/DBRouteShell.svelte';
+	import LinkBox from '#lib/components/layout/db/LinkBox.svelte';
+	import ScoresChart from '#lib/components/shared/ScoresChart.svelte';
 	import RecentListUpdates from './RecentListUpdates.svelte';
-	import { defaultUserListLabelsColorMap } from '$lib/db/dbConsts';
-	import type { UserLabel } from '$lib/server/db/user/list.js';
-	import { getThemeContext } from '$lib/stores/themeStore';
+	import { defaultUserListLabelsColorMap } from '#lib/db/dbConsts.ts';
+	import type { UserLabel } from '#lib/server/db/user/list.ts';
+	import { getThemeContext } from '#lib/stores/themeStore.ts';
 	import {
 		Chart,
 		LineController,
@@ -83,7 +83,7 @@
 				labels: data.map((v) => v.label),
 				datasets: [
 					{
-						label: label,
+						label,
 						data: data.map((v) => v.count),
 						backgroundColor: Object.values(defaultUserListLabelsColorMap),
 					},
@@ -187,7 +187,9 @@
 			<div class="flex flex-col gap-2">
 				<div class="flex w-fit flex-wrap gap-4">
 					<LinkBox display="Reading list" href="/user/{data.listUser.id_numeric}/list" />
+
 					<LinkBox display="Edit history" href="/user/{data.listUser.id_numeric}/history" />
+
 					<LinkBox
 						display="Upcoming releases"
 						href="/user/{data.listUser.id_numeric}/list/upcoming"
@@ -196,6 +198,7 @@
 				</div>
 				<div class="flex w-fit flex-wrap gap-4">
 					<LinkBox display="Book reviews" href="/user/{data.listUser.id_numeric}/reviews/books" />
+
 					<LinkBox
 						display="Series reviews"
 						href="/user/{data.listUser.id_numeric}/reviews/series"
@@ -343,9 +346,8 @@
 				{#if data.scoreDistributionBook.some((d) => Number(d.count) > 0) || data.scoreDistributionSeries.some((d) => Number(d.count) > 0)}
 					<div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
 						{#if data.scoreDistributionBook.some((d) => Number(d.count) > 0)}
-							{@const totalBookScores = data.scoreDistributionBook.reduce(
-								(a, c) => a + Number(c.count),
-								0,
+							{const totalBookScores = $derived(
+								data.scoreDistributionBook.reduce((a, c) => a + Number(c.count), 0),
 							)}
 							<section>
 								<h2 class="mb-2 text-lg font-bold">Book score distribution</h2>
@@ -356,9 +358,8 @@
 							</section>
 						{/if}
 						{#if data.scoreDistributionSeries.some((d) => Number(d.count) > 0)}
-							{@const totalSeriesScores = data.scoreDistributionSeries.reduce(
-								(a, c) => a + Number(c.count),
-								0,
+							{const totalSeriesScores = $derived(
+								data.scoreDistributionSeries.reduce((a, c) => a + Number(c.count), 0),
 							)}
 							<section>
 								<h2 class="mb-2 text-lg font-bold">Series score distribution</h2>

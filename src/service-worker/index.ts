@@ -1,12 +1,19 @@
-/// <reference types="@sveltejs/kit" />
-import { build, files, version } from '$service-worker';
+import { self } from '$app/service-worker';
+import { version } from '$app/env';
+import { immutable, assets } from '$app/manifest';
+import { resolve } from '$app/paths';
 
 // Create a unique cache name for this deployment
 const CACHE = `cache-${version}`;
 
+// `immutable`/`assets` paths from `$app/manifest` are relative to the
+// base path, so resolve them to absolute pathnames that can be matched
+// against `url.pathname` in the `fetch` handler
 const ASSETS = [
-	...build, // the app itself
-	...files, // everything in `static`
+	// @ts-expect-error
+	...immutable.map((asset) => resolve(asset.path)), // the Vite output
+	// @ts-expect-error
+	...assets.map((asset) => resolve(asset.path)), // everything in `static`
 ];
 
 self.addEventListener('install', (event) => {
@@ -33,11 +40,13 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
 	// ignore POST requests etc
 	if (event.request.method !== 'GET') return;
+
 	async function respond() {
 		const url = new URL(event.request.url);
 		const cache = await caches.open(CACHE);
 
-		// `build`/`files` can always be served from the cache
+		// `immutable`/`assets` can always be served from the cache
+		// @ts-expect-error
 		if (ASSETS.includes(url.pathname)) {
 			const response = await cache.match(url.pathname);
 
@@ -46,32 +55,19 @@ self.addEventListener('fetch', (event) => {
 			}
 		}
 
-		// for everything else, try the network first, but
-		// fall back to the cache if we're offline
+		// Try the network without caching potentially user-specific responses.
 		try {
-			const response = await fetch(event.request);
-
-			// if we're offline, fetch can return a value that is not a Response
-			// instead of throwing - and we can't pass this non-Response to respondWith
-			if (!(response instanceof Response)) {
-				throw new Error('invalid response from fetch');
-			}
-
-			// if (response.status === 200) {
-			// 	cache.put(event.request, response.clone());
-			// }
-
-			return response;
-		} catch (err) {
+			return await fetch(event.request);
+		} catch (error) {
+			// ...otherwise fall back to previously cached data if it exists...
 			const response = await cache.match(event.request);
 
 			if (response) {
 				return response;
 			}
 
-			// if there's no cache, then just error out
-			// as there is nothing we can do to respond to this request
-			throw err;
+			// ...or throw the error
+			throw error;
 		}
 	}
 

@@ -1,10 +1,10 @@
 <script lang="ts">
-	import MetaTags from '$lib/components/layout/MetaTags.svelte';
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import DbRouteShell from '$lib/components/layout/db/DBRouteShell.svelte';
-	import Staff from '$lib/components/staff/id/Staff.svelte';
-	import { getDisplayPrefsContext, getNameDisplay } from '$lib/display/prefs.js';
-	import { getThemeContext } from '$lib/stores/themeStore.js';
+	import MetaTags from '#lib/components/layout/MetaTags.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
+	import DbRouteShell from '#lib/components/layout/db/DBRouteShell.svelte';
+	import Staff from '#lib/components/staff/id/Staff.svelte';
+	import { getDisplayPrefsContext, getNameDisplay } from '#lib/display/prefs.ts';
+	import { getThemeContext } from '#lib/stores/themeStore.ts';
 
 	let { data } = $props();
 

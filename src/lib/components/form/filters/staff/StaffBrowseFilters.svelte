@@ -1,11 +1,11 @@
 <script lang="ts">
-	import type { staffFiltersObjSchema } from '$lib/server/zod/schema';
+	import type { staffFiltersObjSchema } from '#lib/server/zod/schema.ts';
 	import { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
-	import { languageNames, languagesArray, staffSortArray } from '$lib/db/dbConsts';
+	import { languageNames, languagesArray, staffSortArray } from '#lib/db/dbConsts.ts';
 	import Keyed from '../../Keyed.svelte';
 	import SelectField from '../../SelectField.svelte';
 	import MultiSelectField from '../../MultiSelectField.svelte';
-	import FiltersWrapper from '$lib/components/form/filters/FiltersWrapper.svelte';
+	import FiltersWrapper from '#lib/components/form/filters/FiltersWrapper.svelte';
 
 	interface Props {
 		filtersForm: SuperValidated<Infer<typeof staffFiltersObjSchema>>;

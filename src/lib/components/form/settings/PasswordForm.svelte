@@ -1,7 +1,8 @@
 <script lang="ts">
-	import type { passwordSchema } from '$lib/server/zod/schema';
+	import { fromAction } from 'svelte/attachments';
+	import type { passwordSchema } from '#lib/server/zod/schema.ts';
 	import SuperDebug, { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
 	import SubmitButton from '../SubmitButton.svelte';
 	import PasswordField from '../PasswordField.svelte';
 
@@ -28,7 +29,12 @@
 
 <!-- <SuperDebug data={$form} /> -->
 
-<form method="post" action="?/password" class="flex max-w-lg flex-col gap-2" use:enhance>
+<form
+	method="post"
+	action="?/password"
+	class="flex max-w-lg flex-col gap-2"
+	{@attach fromAction(enhance)}
+>
 	<div>
 		<h2 class="text-lg font-bold">Update password</h2>
 		<p class="text-sm">Changing your password will log you out of all other sessions</p>

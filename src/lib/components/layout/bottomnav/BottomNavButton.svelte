@@ -9,7 +9,7 @@
 	let { text, href, active = false, children }: Props = $props();
 </script>
 
-<a {href} class:active class="bottom-nav-button">
+<a {href} class={['bottom-nav-button', { active }]}>
 	{@render children?.()}
 	<span class="text-xs font-bold">{text}</span>
 </a>

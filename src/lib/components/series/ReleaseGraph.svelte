@@ -1,8 +1,8 @@
 <script lang="ts">
-	import type { Language } from '$lib/server/db/dbTypes';
+	import type { Language } from '#lib/server/db/dbTypes.ts';
 	import type { GraphChartPoint, GraphData } from './release-graph';
 	import { buildReleaseGraphDatasets, toggleReleaseGraphLanguage } from './release-graph-chart';
-	import { getThemeContext } from '$lib/stores/themeStore';
+	import { getThemeContext } from '#lib/stores/themeStore.ts';
 	import { onMount } from 'svelte';
 	import {
 		Chart,

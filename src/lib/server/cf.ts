@@ -1,5 +1,5 @@
-import { CF_TURNSTILE_SECRET_KEY } from '$env/static/private';
-import { getMode } from '$lib/mode/mode';
+import { CF_TURNSTILE_SECRET_KEY } from '$app/env/private';
+import { getMode } from '#lib/mode/mode.ts';
 
 type TurnStileErrorCode =
 	| 'missing-input-secret'
@@ -39,10 +39,7 @@ export async function validateTurnstile(params: { request: Request; body: FormDa
 	formData.append('remoteip', ip);
 
 	const url = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
-	const result = await fetch(url, {
-		body: formData,
-		method: 'POST',
-	});
+	const result = await fetch(url, { body: formData, method: 'POST' });
 	const outcome = (await result.json()) as TurnstileResponse;
 
 	return outcome.success;

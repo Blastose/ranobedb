@@ -1,5 +1,5 @@
-import { db } from '$lib/server/db/db.js';
-import { error, json } from '@sveltejs/kit';
+import { db } from '#lib/server/db/db.ts';
+import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ params }) => {
@@ -16,5 +16,5 @@ export const GET: RequestHandler = async ({ params }) => {
 
 	if (!image) error(404, 'Image not found');
 
-	return json(image);
+	return Response.json(image);
 };

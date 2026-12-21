@@ -1,8 +1,8 @@
 <script lang="ts">
-	import DbRouteShell from '$lib/components/layout/db/DBRouteShell.svelte';
-	import DbItemShellUser from '$lib/components/layout/db/DBItemShellUser.svelte';
-	import LinkBox from '$lib/components/layout/db/LinkBox.svelte';
-	import { getThemeContext } from '$lib/stores/themeStore';
+	import DbRouteShell from '#lib/components/layout/db/DBRouteShell.svelte';
+	import DbItemShellUser from '#lib/components/layout/db/DBItemShellUser.svelte';
+	import LinkBox from '#lib/components/layout/db/LinkBox.svelte';
+	import { getThemeContext } from '#lib/stores/themeStore.ts';
 
 	interface Props {
 		user: { username: string; id_numeric: number };

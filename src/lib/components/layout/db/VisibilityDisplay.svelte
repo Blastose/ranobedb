@@ -5,10 +5,10 @@
 
 <script lang="ts" generics="T extends Rec">
 	import VisibilityDisplayOverflow from './VisibilityDisplayOverflow.svelte';
-	import Icon from '$lib/components/icon/Icon.svelte';
-	import type { DbItem, Language } from '$lib/server/db/dbTypes';
-	import { hasVisibilityPerms } from '$lib/db/permissions';
-	import type { User } from '$lib/server/lucia/lucia';
+	import Icon from '#lib/components/icon/Icon.svelte';
+	import type { DbItem, Language } from '#lib/server/db/dbTypes.ts';
+	import { hasVisibilityPerms } from '#lib/db/permissions.ts';
+	import type { User } from '#lib/server/lucia/lucia.ts';
 
 	interface Props {
 		item: T;

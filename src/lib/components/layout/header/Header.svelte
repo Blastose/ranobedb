@@ -1,10 +1,10 @@
 <script lang="ts">
-	import type { User } from '$lib/server/lucia/lucia';
-	import ProfileButton from '$lib/components/layout/profile/ProfileButton.svelte';
+	import type { User } from '#lib/server/lucia/lucia.ts';
+	import ProfileButton from '#lib/components/layout/profile/ProfileButton.svelte';
 	import RanobeDb from '../RanobeDB.svelte';
 	import { page } from '$app/state';
-	import { getSidebarStoreContext } from '$lib/stores/sidebarStore';
-	import SearchExpand from '$lib/components/layout/header/SearchExpand.svelte';
+	import { getSidebarStoreContext } from '#lib/stores/sidebarStore.ts';
+	import SearchExpand from '#lib/components/layout/header/SearchExpand.svelte';
 	import Notification from './Notification.svelte';
 
 	interface Props {
@@ -38,13 +38,17 @@
 <svelte:window bind:scrollY />
 
 <header
-	class="header"
-	class:on-book-route={isOnBookRoute}
-	class:scrolled={scrollY && scrollY > 0}
-	class:hide-bg-color={isOnBookRoute}
+	class={[
+		'header',
+		{
+			'on-book-route': isOnBookRoute,
+			scrolled: scrollY && scrollY > 0,
+			'hide-bg-color': isOnBookRoute,
+		},
+	]}
 >
 	<div class="header-items container-rndb">
-		<div class="ranobedb-logo" class:sidebar-open={$sidebarStore === 'open'}>
+		<div class={['ranobedb-logo', { 'sidebar-open': $sidebarStore === 'open' }]}>
 			<RanobeDb {user} hideTextWhenWidthSmall={true} showOpenDrawerButton={true} />
 		</div>
 

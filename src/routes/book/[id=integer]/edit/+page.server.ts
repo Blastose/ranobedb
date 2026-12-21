@@ -1,19 +1,19 @@
-import { DBBookActions } from '$lib/server/db/books/actions.js';
-import { DBBooks } from '$lib/server/db/books/books';
-import { bookSchema, revisionSchema } from '$lib/server/zod/schema.js';
+import { DBBookActions } from '#lib/server/db/books/actions.ts';
+import { DBBooks } from '#lib/server/db/books/books.ts';
+import { bookSchema, revisionSchema } from '#lib/server/zod/schema.ts';
 import { error, redirect } from '@sveltejs/kit';
 import { redirect as flashRedirect } from 'sveltekit-flash-message/server';
 import pkg from 'pg';
 const { DatabaseError } = pkg;
 import { fail, message, setError, superValidate } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
-import { hasEditPerms, hasVisibilityPerms } from '$lib/db/permissions';
-import { ChangePermissionError } from '$lib/server/db/errors/errors.js';
-import { getCurrentVisibilityStatus } from '$lib/server/db/dbHelpers';
-import { revertedRevisionMarkdown } from '$lib/db/revision.js';
-import { db } from '$lib/server/db/db.js';
-import { buildRedirectUrl } from '$lib/utils/url.js';
-import { dbItemActionsLimiter, isLimited } from '$lib/server/rate-limiter/rate-limiter.js';
+import { hasEditPerms, hasVisibilityPerms } from '#lib/db/permissions.ts';
+import { ChangePermissionError } from '#lib/server/db/errors/errors.ts';
+import { getCurrentVisibilityStatus } from '#lib/server/db/dbHelpers.ts';
+import { revertedRevisionMarkdown } from '#lib/db/revision.ts';
+import { db } from '#lib/server/db/db.ts';
+import { buildRedirectUrl } from '#lib/utils/url.ts';
+import { dbItemActionsLimiter, isLimited } from '#lib/server/rate-limiter/rate-limiter.ts';
 
 export const load = async ({ params, locals, url }) => {
 	if (!locals.user) {

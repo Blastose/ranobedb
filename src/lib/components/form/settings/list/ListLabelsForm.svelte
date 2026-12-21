@@ -1,12 +1,13 @@
 <script lang="ts">
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
-	import type { userListLabelsSchema } from '$lib/server/zod/schema';
+	import { fromAction } from 'svelte/attachments';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
+	import type { userListLabelsSchema } from '#lib/server/zod/schema.ts';
 	import { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
 	import SubmitButton from '../../SubmitButton.svelte';
-	import Hr from '$lib/components/layout/Hr.svelte';
-	import TextField from '$lib/components/form/TextField.svelte';
+	import Hr from '#lib/components/layout/Hr.svelte';
+	import TextField from '#lib/components/form/TextField.svelte';
 	import SelectField from '../../SelectField.svelte';
-	import Icon from '$lib/components/icon/Icon.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
 	import { Dialog } from 'bits-ui';
 	import { fade, fly } from 'svelte/transition';
 	import { tick } from 'svelte';
@@ -68,7 +69,12 @@
 </script>
 
 <Dialog.Root bind:open>
-	<form method="post" action="?/listlabels" class="flex flex-col gap-4" use:enhance>
+	<form
+		method="post"
+		action="?/listlabels"
+		class="flex flex-col gap-4"
+		{@attach fromAction(enhance)}
+	>
 		<div class="flex flex-col gap-2">
 			<div>
 				<h3 class="text-lg font-bold">Custom labels</h3>
@@ -171,7 +177,7 @@
 							<form
 								action="?/listlabels"
 								method="post"
-								use:enhance
+								{@attach fromAction(enhance)}
 								class="mt-6 flex justify-end gap-2"
 							>
 								<Dialog.Close type="button" class="btn btn-pad">Cancel</Dialog.Close>

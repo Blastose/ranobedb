@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import PrivateProfile from '$lib/components/forbidden/PrivateProfile.svelte';
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
+	import PrivateProfile from '#lib/components/forbidden/PrivateProfile.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
 
 	let error = $derived(page.error);
 	let status = $derived(page.status);

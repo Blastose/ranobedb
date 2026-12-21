@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
-	import type { behaviorSettingsSchema } from '$lib/server/zod/schema';
+	import { fromAction } from 'svelte/attachments';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
+	import type { behaviorSettingsSchema } from '#lib/server/zod/schema.ts';
 	import { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
 	import SubmitButton from '../SubmitButton.svelte';
 	import CheckboxField from '../CheckboxField.svelte';
@@ -45,7 +46,12 @@
 	}
 </script>
 
-<form method="post" action="?/behaviorprefs" class="flex flex-col gap-4" use:enhance>
+<form
+	method="post"
+	action="?/behaviorprefs"
+	class="flex flex-col gap-4"
+	{@attach fromAction(enhance)}
+>
 	<section class="flex flex-col gap-2">
 		<div>
 			<h3 class="text-lg font-bold">Reading dates</h3>

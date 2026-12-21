@@ -1,19 +1,19 @@
 <script lang="ts">
-	import BookRelease from '$lib/components/book/id/BookRelease.svelte';
-	import HiddenInput from '$lib/components/form/HiddenInput.svelte';
-	import SubmitButton from '$lib/components/form/SubmitButton.svelte';
-	import ReleaseFilters from '$lib/components/form/release/filters/ReleaseFilters.svelte';
-	import Hr from '$lib/components/layout/Hr.svelte';
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
+	import BookRelease from '#lib/components/book/id/BookRelease.svelte';
+	import HiddenInput from '#lib/components/form/HiddenInput.svelte';
+	import SubmitButton from '#lib/components/form/SubmitButton.svelte';
+	import ReleaseFilters from '#lib/components/form/release/filters/ReleaseFilters.svelte';
+	import Hr from '#lib/components/layout/Hr.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
 	import { page } from '$app/state';
 	import DateInput from './DateInput.svelte';
-	import Cover from '$lib/components/image/Cover.svelte';
-	import BookImageBadge from '$lib/components/book/BookImageBadge.svelte';
-	import { DateNumber } from '$lib/components/form/release/releaseDate';
-	import BookImageContainer from '$lib/components/layout/container/BookImageContainer.svelte';
-	import ReleaseTitleDisplay from '$lib/components/display/ReleaseTitleDisplay.svelte';
-	import { getRelCalStoreContext } from '$lib/stores/releaseCalendarViewStore';
-	import { getDisplayPrefsContext, getNameDisplay } from '$lib/display/prefs';
+	import Cover from '#lib/components/image/Cover.svelte';
+	import BookImageBadge from '#lib/components/book/BookImageBadge.svelte';
+	import { DateNumber } from '#lib/components/form/release/releaseDate.ts';
+	import BookImageContainer from '#lib/components/layout/container/BookImageContainer.svelte';
+	import ReleaseTitleDisplay from '#lib/components/display/ReleaseTitleDisplay.svelte';
+	import { getRelCalStoreContext } from '#lib/stores/releaseCalendarViewStore.ts';
+	import { getDisplayPrefsContext, getNameDisplay } from '#lib/display/prefs.ts';
 
 	let { data = $bindable() } = $props();
 
@@ -36,9 +36,13 @@
 
 	<div class="flex justify-between">
 		<div>
-			<a class="link" href={buildLink(data.prevMonth, page.url)}>{'<-'} Previous month</a>
+			<a class="link" href={buildLink(data.prevMonth, new URL(page.url.href))}
+				>{'<-'} Previous month</a
+			>
 		</div>
-		<div><a class="link" href={buildLink(data.nextMonth, page.url)}>Next month {'->'}</a></div>
+		<div>
+			<a class="link" href={buildLink(data.nextMonth, new URL(page.url.href))}>Next month {'->'}</a>
+		</div>
 	</div>
 
 	<div class="flex flex-col gap-2">
@@ -74,7 +78,7 @@
 		>
 
 		{#each Object.entries(data.groupedReleases) as [release_date, releases]}
-			{@const [month, year] = release_date.split('|')}
+			{const [month, year] = $derived(release_date.split('|'))}
 			<section class="flex flex-col gap-2">
 				{#if month !== '99'}
 					<h2 class="flex justify-center font-bold">
@@ -102,7 +106,9 @@
 				{:else}
 					<BookImageContainer moreColumns={true}>
 						{#each releases as release}
-							{@const releaseDate = new DateNumber(release.release_date).getDateFormatted()}
+							{const releaseDate = $derived(
+								new DateNumber(release.release_date).getDateFormatted(),
+							)}
 							<a href="/release/{release.id}" class="flex flex-col gap-1">
 								<Cover image={release.image} useDefaultCoverAspectRatio={true}>
 									<BookImageBadge badges={[releaseDate]} />

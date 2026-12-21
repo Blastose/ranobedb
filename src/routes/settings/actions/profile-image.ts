@@ -3,14 +3,14 @@ import sharp from 'sharp';
 import type { Transaction } from 'kysely';
 import { fail, message, superValidate } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
-import { db } from '$lib/server/db/db.js';
-import type { DB } from '$lib/server/db/dbTypes';
+import { db } from '#lib/server/db/db.ts';
+import type { DB } from '#lib/server/db/dbTypes.ts';
 import {
 	generateNanoid,
 	removeProfileImagesFromUser,
 	saveProfileImageToR2,
-} from '$lib/server/db/images/upload.js';
-import { profilePictureSchema, removeProfilePictureSchema } from '$lib/server/zod/schema.js';
+} from '#lib/server/db/images/upload.ts';
+import { profilePictureSchema, removeProfilePictureSchema } from '#lib/server/zod/schema.ts';
 import type { RequestEvent } from '../$types';
 
 async function removeCurrentProfileImage(trx: Transaction<DB>, userId: string) {

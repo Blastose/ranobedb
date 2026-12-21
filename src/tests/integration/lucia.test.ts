@@ -1,6 +1,6 @@
 import { describe, test, expect, beforeAll } from 'vitest';
-import { clearDatabase, db, initDatabase, ranobeBot } from './test-setup';
-import { Lucia, type Session } from '$lib/server/lucia/lucia';
+import { clearDatabase, db, initDatabase, ranobeBot } from './test-setup.ts';
+import { Lucia, type Session } from '#lib/server/lucia/lucia.ts';
 
 beforeAll(async () => {
 	await clearDatabase(db);

@@ -1,10 +1,9 @@
-import { db } from '$lib/server/db/db.js';
-import { pageSchema, qSchema, releaseFiltersSchema } from '$lib/server/zod/schema.js';
+import { db } from '#lib/server/db/db.ts';
+import { pageSchema, qSchema, releaseFiltersSchema } from '#lib/server/zod/schema.ts';
 import { superValidate } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
 import type { RequestHandler } from './$types';
-import { json } from '@sveltejs/kit';
-import { getReleases } from '$lib/server/db/releases/query';
+import { getReleases } from '#lib/server/db/releases/query.ts';
 
 async function get(params: { url: URL; locals: App.Locals }) {
 	const { url, locals } = params;
@@ -37,5 +36,5 @@ async function get(params: { url: URL; locals: App.Locals }) {
 export type ReleasesApi = Awaited<ReturnType<typeof get>>;
 
 export const GET: RequestHandler = async ({ url, locals }) => {
-	return json(await get({ url, locals }));
+	return Response.json(await get({ url, locals }));
 };

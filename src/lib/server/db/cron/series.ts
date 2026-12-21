@@ -1,7 +1,7 @@
-import { db } from '$lib/server/db/db';
+import { db } from '#lib/server/db/db.ts';
 import { sql } from 'kysely';
 import type { Language } from '../dbTypes';
-import { getTodayAsDateNumber } from '$lib/components/form/release/releaseDate';
+import { getTodayAsDateNumber } from '#lib/components/form/release/releaseDate.ts';
 
 export async function updateSeriesStartEndDates() {
 	// Run after updateBookReleaseDate()

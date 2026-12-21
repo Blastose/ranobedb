@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
-	import type { userListSeriesSettingsSchema } from '$lib/server/zod/schema';
+	import { fromAction } from 'svelte/attachments';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
+	import type { userListSeriesSettingsSchema } from '#lib/server/zod/schema.ts';
 	import { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
 	import SelectField from '../../SelectField.svelte';
 	import SubmitButton from '../../SubmitButton.svelte';
@@ -10,11 +11,11 @@
 		languageNames,
 		languagesArray,
 		releaseFormatArray,
-	} from '$lib/db/dbConsts';
+	} from '#lib/db/dbConsts.ts';
 	import MultiSelectField from '../../MultiSelectField.svelte';
 	import CheckboxField from '../../CheckboxField.svelte';
 	import { Dialog } from 'bits-ui';
-	import Icon from '$lib/components/icon/Icon.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
 	import { fade, fly } from 'svelte/transition';
 	import { tick } from 'svelte';
 
@@ -51,7 +52,12 @@
 </script>
 
 <Dialog.Root bind:open>
-	<form method="post" action="?/serieslistsettings" class="flex flex-col gap-4" use:enhance>
+	<form
+		method="post"
+		action="?/serieslistsettings"
+		class="flex flex-col gap-4"
+		{@attach fromAction(enhance)}
+	>
 		<div class="flex flex-col gap-2">
 			<div>
 				<h3 class="text-lg font-bold">Default series list preferences</h3>
@@ -169,7 +175,7 @@
 							<form
 								action="?/serieslistsettingsapplyall"
 								method="post"
-								use:enhance
+								{@attach fromAction(enhance)}
 								class="mt-6 flex justify-end gap-2"
 							>
 								<Dialog.Close type="button" class="btn btn-pad">Cancel</Dialog.Close>

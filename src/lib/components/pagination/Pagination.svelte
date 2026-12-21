@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Icon from '$lib/components/icon/Icon.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
 
 	interface Props {
 		hideTotalPages?: boolean;
@@ -92,8 +92,7 @@
 				<button
 					aria-label="Previous"
 					disabled
-					class:disabled={isPreviousDisabled}
-					class="arrow-button"
+					class={['arrow-button', { disabled: isPreviousDisabled }]}
 				>
 					<Icon name="chevronLeft" />
 				</button>
@@ -112,15 +111,14 @@
 				{:else if page.value !== 0}
 					{#if !hideTotalPages || (hideTotalPages && page.value && page.value - currentPage < 4)}
 						<a
-							class:active={currentPage === page.value}
-							class="pagination-button"
+							class={['pagination-button', { active: currentPage === page.value }]}
 							href={createPaginationUrl(page.value, url)}>{page.value}</a
 						>
 					{/if}
 				{/if}
 			{/each}
 			{#if isNextDisabled}
-				<button aria-label="Next" disabled class:disabled={isNextDisabled} class="arrow-button">
+				<button aria-label="Next" disabled class={['arrow-button', { disabled: isNextDisabled }]}>
 					<Icon name="chevronRight" />
 				</button>
 			{:else}

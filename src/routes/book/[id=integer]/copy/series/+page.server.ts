@@ -1,12 +1,12 @@
-import { DBBooks } from '$lib/server/db/books/books';
-import { revisionSchema, seriesSchema } from '$lib/server/zod/schema.js';
+import { DBBooks } from '#lib/server/db/books/books.ts';
+import { revisionSchema, seriesSchema } from '#lib/server/zod/schema.ts';
 import { error, redirect } from '@sveltejs/kit';
 import { superValidate } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
-import { hasAddPerms, hasVisibilityPerms } from '$lib/db/permissions';
-import { getCurrentVisibilityStatus } from '$lib/server/db/dbHelpers';
-import { db } from '$lib/server/db/db.js';
-import { buildRedirectUrl } from '$lib/utils/url.js';
+import { hasAddPerms, hasVisibilityPerms } from '#lib/db/permissions.ts';
+import { getCurrentVisibilityStatus } from '#lib/server/db/dbHelpers.ts';
+import { db } from '#lib/server/db/db.ts';
+import { buildRedirectUrl } from '#lib/utils/url.ts';
 
 export const load = async ({ params, locals, url }) => {
 	if (!locals.user) {
@@ -40,7 +40,7 @@ export const load = async ({ params, locals, url }) => {
 		}
 	}
 	if (!hasAddPerms(user)) {
-		error(403, { missingPerm: 'add' });
+		error(403, 'Forbidden', { missingPerm: 'add' });
 	}
 
 	const form = await superValidate(

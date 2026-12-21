@@ -19,8 +19,7 @@
 
 {#if nsfw}
 	<div
-		class="group relative overflow-hidden"
-		class:nsfw-active={showBlur}
+		class={['group relative overflow-hidden', { 'nsfw-active': showBlur }]}
 		style={`aspect-ratio: ${aspectRatio};`}
 	>
 		{@render children?.()}

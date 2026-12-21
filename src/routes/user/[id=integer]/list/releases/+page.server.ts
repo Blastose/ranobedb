@@ -1,17 +1,17 @@
-import { DBBooks } from '$lib/server/db/books/books.js';
-import { db } from '$lib/server/db/db';
-import { paginationBuilderExecuteWithCount } from '$lib/server/db/dbHelpers.js';
-import { getUserListCounts } from '$lib/server/db/user/list.js';
-import { profilePrivateError } from '$lib/server/db/user/profile-private-error.js';
-import { DBUsers } from '$lib/server/db/user/user.js';
+import { DBBooks } from '#lib/server/db/books/books.ts';
+import { db } from '#lib/server/db/db.ts';
+import { paginationBuilderExecuteWithCount } from '#lib/server/db/dbHelpers.ts';
+import { getUserListCounts } from '#lib/server/db/user/list.ts';
+import { profilePrivateError } from '#lib/server/db/user/profile-private-error.ts';
+import { DBUsers } from '#lib/server/db/user/user.ts';
 import {
 	pageSchema,
 	qSchema,
 	releaseFiltersObjSchema,
 	releaseFiltersSchema,
 	userListReleaseSchema,
-} from '$lib/server/zod/schema.js';
-import { normalizeTitle } from '$lib/utils/title.js';
+} from '#lib/server/zod/schema.ts';
+import { normalizeTitle } from '#lib/utils/title.ts';
 import { error } from '@sveltejs/kit';
 import { sql, type Expression, type SqlBool } from 'kysely';
 import { jsonArrayFrom, jsonObjectFrom } from 'kysely/helpers/postgres';

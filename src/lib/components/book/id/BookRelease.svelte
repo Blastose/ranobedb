@@ -1,14 +1,14 @@
 <script lang="ts">
-	import ReleaseTitleDisplay from '$lib/components/display/ReleaseTitleDisplay.svelte';
-	import { DateNumber } from '$lib/components/form/release/releaseDate';
-	import Icon from '$lib/components/icon/Icon.svelte';
-	import type { BookOne } from '$lib/server/db/books/books';
+	import ReleaseTitleDisplay from '#lib/components/display/ReleaseTitleDisplay.svelte';
+	import { DateNumber } from '#lib/components/form/release/releaseDate.ts';
+	import Icon from '#lib/components/icon/Icon.svelte';
+	import type { BookOne } from '#lib/server/db/books/books.ts';
 	import ReleaseOptions from './ReleaseOptions.svelte';
 	import ReleaseLinks from './ReleaseLinks.svelte';
 	import type { SuperValidated } from 'sveltekit-superforms';
 	import type { Infer } from 'sveltekit-superforms/server';
-	import type { userListReleaseSchema } from '$lib/server/zod/schema';
-	import { getTodayContext } from '$lib/stores/todayContext';
+	import type { userListReleaseSchema } from '#lib/server/zod/schema.ts';
+	import { getTodayContext } from '#lib/stores/todayContext.ts';
 
 	interface Props {
 		release: BookOne['releases'][number];

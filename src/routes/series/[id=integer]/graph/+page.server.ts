@@ -1,12 +1,12 @@
 import { error, redirect } from '@sveltejs/kit';
-import { getDisplayPrefsUser, getTitleDisplay } from '$lib/display/prefs';
-import { groupBy, sortByLangObjEntries } from '$lib/db/array';
-import { languagesArray } from '$lib/db/dbConsts';
-import { buildReleaseGraph, type GraphPublisher } from '$lib/components/series/release-graph';
-import { DBChanges } from '$lib/server/db/change/change';
-import { db } from '$lib/server/db/db';
-import { getSeriesGraphData } from '$lib/server/db/series/graph';
-import { seriesGraphFiltersSchema } from '$lib/server/zod/schema';
+import { getDisplayPrefsUser, getTitleDisplay } from '#lib/display/prefs.ts';
+import { groupBy, sortByLangObjEntries } from '#lib/db/array.ts';
+import { languagesArray } from '#lib/db/dbConsts.ts';
+import { buildReleaseGraph, type GraphPublisher } from '#lib/components/series/release-graph.ts';
+import { DBChanges } from '#lib/server/db/change/change.ts';
+import { db } from '#lib/server/db/db.ts';
+import { getSeriesGraphData } from '#lib/server/db/series/graph.ts';
+import { seriesGraphFiltersSchema } from '#lib/server/zod/schema.ts';
 import { superValidate } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
 

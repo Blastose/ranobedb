@@ -1,5 +1,5 @@
 <script lang="ts" generics="T extends string">
-	import Icon, { type IconType } from '$lib/components/icon/Icon.svelte';
+	import Icon, { type IconType } from '#lib/components/icon/Icon.svelte';
 
 	interface Props {
 		label: string;

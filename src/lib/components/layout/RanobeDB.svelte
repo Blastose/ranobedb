@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Drawer from './drawer/Drawer.svelte';
-	import type { User } from '$lib/server/lucia/lucia';
+	import type { User } from '#lib/server/lucia/lucia.ts';
 
 	interface Props {
 		user: User | null;
@@ -18,7 +18,7 @@
 	<h2 class="text-2xl font-bold">
 		<a aria-label="Home" class="logo-link" href="/">
 			<img class="logo" height="48" width="48" src="/rndb_logo.png" alt="" />
-			<span class:logo-text={hideTextWhenWidthSmall}>RanobeDB</span>
+			<span class={{ 'logo-text': hideTextWhenWidthSmall }}>RanobeDB</span>
 		</a>
 	</h2>
 </div>

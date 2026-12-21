@@ -1,4 +1,4 @@
-import { arrayDiff, arrayIntersection } from '$lib/db/array';
+import { arrayDiff, arrayIntersection } from '#lib/db/array.ts';
 import { describe, it, expect } from 'vitest';
 
 describe('array', () => {

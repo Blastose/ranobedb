@@ -1,8 +1,8 @@
-import { error, json, type RequestEvent, type RequestHandler } from '@sveltejs/kit';
-import { db } from '$lib/server/db/db';
-import { userListReleaseSchema } from '$lib/server/zod/schema';
+import { error, type RequestEvent, type RequestHandler } from '@sveltejs/kit';
+import { db } from '#lib/server/db/db.ts';
+import { userListReleaseSchema } from '#lib/server/zod/schema.ts';
 import * as z from 'zod';
-import { DBReleaseListActions } from '$lib/server/db/user/release-list';
+import { DBReleaseListActions } from '#lib/server/db/user/release-list.ts';
 
 const apiUserListReleaseSchema = userListReleaseSchema.omit({
 	type: true,
@@ -37,7 +37,7 @@ async function addOrEditUserListRelease(event: RequestEvent) {
 	const validatedBody = apiUserListReleaseSchema.safeParse(body);
 	if (!validatedBody.success) {
 		// cant use error() here because treeifyError doesnt satisfy Error
-		return json(z.treeifyError(validatedBody.error), { status: 400 });
+		return Response.json(z.treeifyError(validatedBody.error), { status: 400 });
 	}
 
 	const { user, release_id } = await validateRequest(event);
@@ -75,7 +75,7 @@ async function addOrEditUserListRelease(event: RequestEvent) {
 		});
 	}
 
-	return json({ success: true, action: existingUserRelease ? 'edit' : 'add' });
+	return Response.json({ success: true, action: existingUserRelease ? 'edit' : 'add' });
 }
 
 async function deleteUserListRelease(event: RequestEvent) {
@@ -97,7 +97,7 @@ async function deleteUserListRelease(event: RequestEvent) {
 		user_id: user.id,
 	});
 
-	return json({ success: true });
+	return Response.json({ success: true });
 }
 
 export const PUT: RequestHandler = addOrEditUserListRelease;

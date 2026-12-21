@@ -1,4 +1,4 @@
-import { defaultUserListLabelsArray, defaultUserListLabelsCssClassMap } from '$lib/db/dbConsts';
+import { defaultUserListLabelsArray, defaultUserListLabelsCssClassMap } from '#lib/db/dbConsts.ts';
 
 export function defaultUserListLabelsCssClass(label: string | undefined): string {
 	if (!label) {

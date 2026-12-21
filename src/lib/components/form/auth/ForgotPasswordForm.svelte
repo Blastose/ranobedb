@@ -1,9 +1,9 @@
 <script lang="ts">
-	import TextField from '$lib/components/form/TextField.svelte';
-	import AuthFormShell from '$lib/components/form/auth/AuthFormShell.svelte';
+	import TextField from '#lib/components/form/TextField.svelte';
+	import AuthFormShell from '#lib/components/form/auth/AuthFormShell.svelte';
 	import { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
-	import type { forgotPasswordSchema } from '$lib/server/zod/schema';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
+	import type { forgotPasswordSchema } from '#lib/server/zod/schema.ts';
 
 	interface Props {
 		forgotPasswordForm: SuperValidated<Infer<typeof forgotPasswordSchema>>;

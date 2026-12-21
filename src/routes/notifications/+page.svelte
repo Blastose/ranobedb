@@ -1,10 +1,10 @@
 <script lang="ts">
-	import Cover from '$lib/components/image/Cover.svelte';
-	import Icon from '$lib/components/icon/Icon.svelte';
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import MarkdownToHtml from '$lib/components/markdown/MarkdownToHtml.svelte';
-	import PaginationContainer from '$lib/components/pagination/PaginationContainer.svelte';
-	import { relativeTime } from '$lib/utils/relative-time';
+	import Cover from '#lib/components/image/Cover.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
+	import MarkdownToHtml from '#lib/components/markdown/MarkdownToHtml.svelte';
+	import PaginationContainer from '#lib/components/pagination/PaginationContainer.svelte';
+	import { relativeTime } from '#lib/utils/relative-time.ts';
 
 	let { data } = $props();
 </script>
@@ -23,7 +23,7 @@
 		>
 			<div class="flex flex-col gap-4">
 				{#each data.notifications as notification}
-					{@const date = new Date(notification.sent * 1000)}
+					{const date = $derived(new Date(notification.sent * 1000))}
 					<a class="notif" href={notification.url}>
 						{#if notification.image}
 							{#key notification.image.filename}

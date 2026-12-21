@@ -1,20 +1,21 @@
 <script lang="ts">
-	import type { seriesSchema } from '$lib/server/zod/schema';
+	import { fromAction } from 'svelte/attachments';
+	import type { seriesSchema } from '#lib/server/zod/schema.ts';
 	import { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
 	import TextField from '../TextField.svelte';
-	import SubmitButton from '$lib/components/form/SubmitButton.svelte';
-	import Hr from '$lib/components/layout/Hr.svelte';
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
+	import SubmitButton from '#lib/components/form/SubmitButton.svelte';
+	import Hr from '#lib/components/layout/Hr.svelte';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
 	import VisibilityInputs from '../all/VisibilityInputs.svelte';
-	import { hasVisibilityPerms } from '$lib/db/permissions';
-	import type { User } from '$lib/server/lucia/lucia';
-	import type { SeriesEdit } from '$lib/server/db/series/series';
+	import { hasVisibilityPerms } from '#lib/db/permissions.ts';
+	import type { User } from '#lib/server/lucia/lucia.ts';
+	import type { SeriesEdit } from '#lib/server/db/series/series.ts';
 	import TitlesInput from '../book/TitlesInput.svelte';
 	import SeriesBookInput from './SeriesBookInput.svelte';
 	import SeriesRelInput from './SeriesRelInput.svelte';
 	import SelectField from '../SelectField.svelte';
-	import { seriesStatusArray } from '$lib/db/dbConsts';
-	import TitleDisplay from '$lib/components/display/TitleDisplay.svelte';
+	import { seriesStatusArray } from '#lib/db/dbConsts.ts';
+	import TitleDisplay from '#lib/components/display/TitleDisplay.svelte';
 	import TextareaFieldMarkdown from '../TextareaFieldMarkdown.svelte';
 	import TextFieldLink from '../TextFieldLink.svelte';
 	import LinkInput from '../LinkInput.svelte';
@@ -25,7 +26,7 @@
 		bookwalkerSeriesLink,
 		malLink,
 		wikidataLink,
-	} from '$lib/components/db-links/db-ext-links';
+	} from '#lib/components/db-links/db-ext-links.ts';
 	import SeriesTagInput from './SeriesTagInput.svelte';
 
 	interface Props {
@@ -63,7 +64,7 @@
 
 <!-- <SuperDebug data={$form} /> -->
 
-<form method="post" class="flex flex-col gap-4" action={actionUrl} use:enhance>
+<form method="post" class="flex flex-col gap-4" action={actionUrl} {@attach fromAction(enhance)}>
 	{#if series && type === 'edit'}
 		<h1 class="text-xl font-bold">Editing <TitleDisplay obj={series} /></h1>
 	{:else}

@@ -1,5 +1,8 @@
 import { rules, rulesSingleLine } from './markdownRules';
-import SimpleMarkdown, { type Output, type Parser } from '$lib/components/markdown/simple-markdown';
+import SimpleMarkdown, {
+	type Output,
+	type Parser,
+} from '#lib/components/markdown/simple-markdown.ts';
 
 export const htmlOutput: Output<string> = SimpleMarkdown.outputFor(rules, 'html');
 

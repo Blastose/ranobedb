@@ -1,12 +1,13 @@
 <script lang="ts">
-	import type { changeEmailSchema } from '$lib/server/zod/schema';
+	import { fromAction } from 'svelte/attachments';
+	import type { changeEmailSchema } from '#lib/server/zod/schema.ts';
 	import SuperDebug, { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
-	import TextField from '$lib/components/form/TextField.svelte';
-	import SubmitButton from '$lib/components/form/SubmitButton.svelte';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
+	import TextField from '#lib/components/form/TextField.svelte';
+	import SubmitButton from '#lib/components/form/SubmitButton.svelte';
 	import Turnstile from '../../cf/Turnstile.svelte';
 	import PasswordField from '../../PasswordField.svelte';
-	import { PUBLIC_CF_TURNSTILE_SITE_KEY } from '$env/static/public';
+	import { PUBLIC_CF_TURNSTILE_SITE_KEY } from '$app/env/public';
 
 	interface Props {
 		changeEmailForm: SuperValidated<Infer<typeof changeEmailSchema>>;
@@ -37,7 +38,12 @@
 
 <!-- <SuperDebug data={$form} /> -->
 
-<form method="post" action="?/changeemail" class="flex max-w-lg flex-col gap-2" use:enhance>
+<form
+	method="post"
+	action="?/changeemail"
+	class="flex max-w-lg flex-col gap-2"
+	{@attach fromAction(enhance)}
+>
 	<div>
 		<h2 class="text-lg font-bold">Change email</h2>
 		{#if !email_verified}

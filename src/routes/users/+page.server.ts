@@ -1,6 +1,6 @@
-import { db } from '$lib/server/db/db.js';
-import { paginationBuilderExecuteWithCount } from '$lib/server/db/dbHelpers.js';
-import { pageSchema, qSchema } from '$lib/server/zod/schema.js';
+import { db } from '#lib/server/db/db.ts';
+import { paginationBuilderExecuteWithCount } from '#lib/server/db/dbHelpers.ts';
+import { pageSchema, qSchema } from '#lib/server/zod/schema.ts';
 import { superValidate } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
 

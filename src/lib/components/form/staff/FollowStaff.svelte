@@ -1,19 +1,20 @@
 <script lang="ts">
+	import { fromAction } from 'svelte/attachments';
 	import { Dialog } from 'bits-ui';
-	import Icon from '$lib/components/icon/Icon.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
 	import { fade, fly } from 'svelte/transition';
-	import type { userListStaffSchema } from '$lib/server/zod/schema';
+	import type { userListStaffSchema } from '#lib/server/zod/schema.ts';
 	import type { Infer, SuperValidated } from 'sveltekit-superforms';
 	import { superForm } from 'sveltekit-superforms';
-	import SubmitButton from '$lib/components/form/SubmitButton.svelte';
+	import SubmitButton from '#lib/components/form/SubmitButton.svelte';
 	import { tick } from 'svelte';
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
-	import { languageNames, languagesArray, releaseFormatArray } from '$lib/db/dbConsts';
-	import MultiSelectField from '$lib/components/form/MultiSelectField.svelte';
-	import Keyed from '$lib/components/form/Keyed.svelte';
-	import CheckboxField from '$lib/components/form/CheckboxField.svelte';
-	import type { Staff } from '$lib/server/db/staff/staff';
-	import NameDisplay from '$lib/components/display/NameDisplay.svelte';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
+	import { languageNames, languagesArray, releaseFormatArray } from '#lib/db/dbConsts.ts';
+	import MultiSelectField from '#lib/components/form/MultiSelectField.svelte';
+	import Keyed from '#lib/components/form/Keyed.svelte';
+	import CheckboxField from '#lib/components/form/CheckboxField.svelte';
+	import type { Staff } from '#lib/server/db/staff/staff.ts';
+	import NameDisplay from '#lib/components/display/NameDisplay.svelte';
 
 	interface Props {
 		staff: Staff;
@@ -86,7 +87,7 @@
 										action="/api/i/user/staff/{staff.id}"
 										method="post"
 										class="flex flex-col gap-4"
-										use:enhance
+										{@attach fromAction(enhance)}
 									>
 										<div>
 											<p>Notify me when a new release is added when:</p>
@@ -177,7 +178,7 @@
 															<form
 																action="/api/i/user/staff/{staff.id}"
 																method="post"
-																use:enhance
+																{@attach fromAction(enhance)}
 																class="mt-6 flex justify-end gap-2"
 															>
 																<Dialog.Close type="button" class="btn btn-pad">Cancel</Dialog.Close

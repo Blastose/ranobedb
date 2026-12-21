@@ -1,7 +1,10 @@
-import { db } from '$lib/server/db/db.js';
-import { getSeries } from '$lib/server/db/series/query.js';
-import { seasonalAnimeSeriesIds, seasonalAnimeSeason } from '$lib/server/db/series/seasonal-anime';
-import { seriesFiltersSchema } from '$lib/server/zod/schema.js';
+import { db } from '#lib/server/db/db.ts';
+import { getSeries } from '#lib/server/db/series/query.ts';
+import {
+	seasonalAnimeSeriesIds,
+	seasonalAnimeSeason,
+} from '#lib/server/db/series/seasonal-anime.ts';
+import { seriesFiltersSchema } from '#lib/server/zod/schema.ts';
 import { superValidate } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
 import type { PageServerLoad } from './$types';

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
 	import NoIndex from '../layout/NoIndex.svelte';
 	import MarkdownToHtml from '../markdown/MarkdownToHtml.svelte';
 

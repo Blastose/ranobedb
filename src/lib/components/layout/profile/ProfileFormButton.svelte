@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromAction } from 'svelte/attachments';
 	import { DropdownMenu } from 'bits-ui';
 	import { enhance } from '$app/forms';
 	import type { Snippet } from 'svelte';
@@ -14,7 +15,7 @@
 
 <DropdownMenu.Item>
 	{#snippet child({ props })}
-		<form method="post" {action} use:enhance>
+		<form method="post" {action} {@attach fromAction(enhance)}>
 			<button type="submit" class="sidebar-item" {...props}>
 				{@render children?.()}
 				{text}

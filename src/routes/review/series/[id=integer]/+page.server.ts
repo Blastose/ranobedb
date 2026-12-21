@@ -1,8 +1,8 @@
-import { getDisplayPrefsUser, getTitleDisplay } from '$lib/display/prefs.js';
-import { DBChanges } from '$lib/server/db/change/change.js';
-import { db } from '$lib/server/db/db.js';
-import { DBReviews } from '$lib/server/db/reviews/reviews.js';
-import { DBSeries } from '$lib/server/db/series/series.js';
+import { getDisplayPrefsUser, getTitleDisplay } from '#lib/display/prefs.ts';
+import { DBChanges } from '#lib/server/db/change/change.ts';
+import { db } from '#lib/server/db/db.ts';
+import { DBReviews } from '#lib/server/db/reviews/reviews.ts';
+import { DBSeries } from '#lib/server/db/series/series.ts';
 import { error } from '@sveltejs/kit';
 import { jsonObjectFrom } from 'kysely/helpers/postgres';
 

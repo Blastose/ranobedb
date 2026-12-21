@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Change } from '$lib/server/db/change/change';
+	import type { Change } from '#lib/server/db/change/change.ts';
 	import PaginationContainer from '../pagination/PaginationContainer.svelte';
 	import History from './History.svelte';
 

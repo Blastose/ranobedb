@@ -1,12 +1,12 @@
-import { DBBooks } from '$lib/server/db/books/books.js';
-import { DBChanges } from '$lib/server/db/change/change.js';
-import { hasVisibilityPerms } from '$lib/db/permissions';
+import { DBBooks } from '#lib/server/db/books/books.ts';
+import { DBChanges } from '#lib/server/db/change/change.ts';
+import { hasVisibilityPerms } from '#lib/db/permissions.ts';
 import { error, redirect } from '@sveltejs/kit';
-import { getCurrentVisibilityStatus } from '$lib/server/db/dbHelpers.js';
-import { db } from '$lib/server/db/db.js';
-import { type Diff } from '$lib/components/history/utils.js';
-import { getDisplayPrefsUser } from '$lib/display/prefs.js';
-import { getBookDiffs } from '$lib/server/db/books/diff.js';
+import { getCurrentVisibilityStatus } from '#lib/server/db/dbHelpers.ts';
+import { db } from '#lib/server/db/db.ts';
+import { type Diff } from '#lib/components/history/utils.ts';
+import { getDisplayPrefsUser } from '#lib/display/prefs.ts';
+import { getBookDiffs } from '#lib/server/db/books/diff.ts';
 
 export const load = async ({ params, locals }) => {
 	const id = params.id;

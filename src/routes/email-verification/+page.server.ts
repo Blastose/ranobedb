@@ -1,7 +1,7 @@
-import { db } from '$lib/server/db/db.js';
-import { EmailVerification } from '$lib/server/email/email.js';
-import { isLimited, verifyEmailLimiter } from '$lib/server/rate-limiter/rate-limiter.js';
-import { tokenSchema } from '$lib/server/zod/schema.js';
+import { db } from '#lib/server/db/db.ts';
+import { EmailVerification } from '#lib/server/email/email.ts';
+import { isLimited, verifyEmailLimiter } from '#lib/server/rate-limiter/rate-limiter.ts';
+import { tokenSchema } from '#lib/server/zod/schema.ts';
 import { error } from '@sveltejs/kit';
 import { superValidate } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
@@ -21,9 +21,7 @@ export const load = async (event) => {
 	});
 
 	if (await isLimited(verifyEmailLimiter, event)) {
-		return error(429, {
-			message: 'Too many attempts; try again later',
-		});
+		return error(429, 'Too many attempts; try again later');
 	}
 
 	const token = await db.transaction().execute(async (trx) => {

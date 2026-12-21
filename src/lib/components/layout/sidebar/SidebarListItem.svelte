@@ -1,6 +1,6 @@
 <script lang="ts">
 	import SidebarItem from './SidebarItem.svelte';
-	import Icon from '$lib/components/icon/Icon.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
 
 	interface Props {
 		active: boolean;

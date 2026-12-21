@@ -1,15 +1,15 @@
 <script lang="ts">
-	import BookImage from '$lib/components/book/BookImage.svelte';
-	import BookImageBadge from '$lib/components/book/BookImageBadge.svelte';
-	import ListFilters from '$lib/components/form/book/ListFilters.svelte';
-	import SeriesFilters from '$lib/components/form/series/filters/SeriesFilters.svelte';
-	import BookImageContainer from '$lib/components/layout/container/BookImageContainer.svelte';
-	import DbShell from '$lib/components/layout/db/DBShell.svelte';
-	import LinkBox from '$lib/components/layout/db/LinkBox.svelte';
-	import ListTabs from '$lib/components/layout/list/ListTabs.svelte';
-	import NoIndex from '$lib/components/layout/NoIndex.svelte';
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import LabelContainer from '$lib/components/readinglist/LabelContainer.svelte';
+	import BookImage from '#lib/components/book/BookImage.svelte';
+	import BookImageBadge from '#lib/components/book/BookImageBadge.svelte';
+	import ListFilters from '#lib/components/form/book/ListFilters.svelte';
+	import SeriesFilters from '#lib/components/form/series/filters/SeriesFilters.svelte';
+	import BookImageContainer from '#lib/components/layout/container/BookImageContainer.svelte';
+	import DbShell from '#lib/components/layout/db/DBShell.svelte';
+	import LinkBox from '#lib/components/layout/db/LinkBox.svelte';
+	import ListTabs from '#lib/components/layout/list/ListTabs.svelte';
+	import NoIndex from '#lib/components/layout/NoIndex.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
+	import LabelContainer from '#lib/components/readinglist/LabelContainer.svelte';
 
 	let { data } = $props();
 
@@ -57,7 +57,7 @@
 	{#snippet display()}
 		<BookImageContainer moreColumns={true}>
 			{#each data.user_list_series as series (series.id)}
-				{@const volumes_read = series.vols_read?.volumes_read ?? series.c_vols_read?.count}
+				{const volumes_read = $derived(series.vols_read?.volumes_read ?? series.c_vols_read?.count)}
 				{#if series.book}
 					<BookImage
 						book={{

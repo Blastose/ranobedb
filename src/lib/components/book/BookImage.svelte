@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { Language } from '$lib/server/db/dbTypes';
-	import type { Nullish } from '$lib/server/zod/schema';
+	import type { Language } from '#lib/server/db/dbTypes.ts';
+	import type { Nullish } from '#lib/server/zod/schema.ts';
 	import TitleDisplay from '../display/TitleDisplay.svelte';
 	import Cover from '../image/Cover.svelte';
 

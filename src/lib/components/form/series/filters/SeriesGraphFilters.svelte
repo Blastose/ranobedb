@@ -1,15 +1,15 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import CheckboxField from '$lib/components/form/CheckboxField.svelte';
-	import Keyed from '$lib/components/form/Keyed.svelte';
-	import MultiSelectField from '$lib/components/form/MultiSelectField.svelte';
-	import SubmitButton from '$lib/components/form/SubmitButton.svelte';
-	import FiltersWrapper from '$lib/components/form/filters/FiltersWrapper.svelte';
-	import { languageNames, releaseFormatArray, seriesBookTypeArray } from '$lib/db/dbConsts';
-	import type { Language } from '$lib/server/db/dbTypes';
-	import type { GraphPublisher } from '$lib/components/series/release-graph';
-	import { getDisplayPrefsContext, getNameDisplay } from '$lib/display/prefs';
-	import type { seriesGraphFiltersSchema } from '$lib/server/zod/schema';
+	import CheckboxField from '#lib/components/form/CheckboxField.svelte';
+	import Keyed from '#lib/components/form/Keyed.svelte';
+	import MultiSelectField from '#lib/components/form/MultiSelectField.svelte';
+	import SubmitButton from '#lib/components/form/SubmitButton.svelte';
+	import FiltersWrapper from '#lib/components/form/filters/FiltersWrapper.svelte';
+	import { languageNames, releaseFormatArray, seriesBookTypeArray } from '#lib/db/dbConsts.ts';
+	import type { Language } from '#lib/server/db/dbTypes.ts';
+	import type { GraphPublisher } from '#lib/components/series/release-graph.ts';
+	import { getDisplayPrefsContext, getNameDisplay } from '#lib/display/prefs.ts';
+	import type { seriesGraphFiltersSchema } from '#lib/server/zod/schema.ts';
 	import { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
 
 	interface Props {

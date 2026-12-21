@@ -1,6 +1,6 @@
 <script lang="ts" module>
 	import type { ToastData } from './toast';
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 
 	type ToastItem = {
 		id: string;

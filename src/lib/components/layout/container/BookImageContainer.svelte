@@ -8,7 +8,7 @@
 </script>
 
 <div class="books-container">
-	<div class="book-image-container" class:more-columns={moreColumns}>
+	<div class={['book-image-container', { 'more-columns': moreColumns }]}>
 		{@render children?.()}
 	</div>
 </div>

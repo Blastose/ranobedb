@@ -1,5 +1,5 @@
-import { error, json, type RequestEvent, type RequestHandler } from '@sveltejs/kit';
-import { db } from '$lib/server/db/db';
+import { error, type RequestEvent, type RequestHandler } from '@sveltejs/kit';
+import { db } from '#lib/server/db/db.ts';
 
 async function validateRequest(event: RequestEvent) {
 	const { params, locals } = event;
@@ -40,7 +40,7 @@ async function favoriteUserPublisher(event: RequestEvent) {
 		.onConflict((oc) => oc.doNothing())
 		.execute();
 
-	return json({ success: true });
+	return Response.json({ success: true });
 }
 
 async function unfavoriteUserPublisher(event: RequestEvent) {
@@ -62,7 +62,7 @@ async function unfavoriteUserPublisher(event: RequestEvent) {
 		.where('user_id', '=', user.id)
 		.execute();
 
-	return json({ success: true });
+	return Response.json({ success: true });
 }
 
 export const PUT: RequestHandler = favoriteUserPublisher;

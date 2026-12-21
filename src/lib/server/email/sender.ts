@@ -1,5 +1,5 @@
 import Mailgun from 'mailgun.js';
-import { MAILGUN_API_KEY, MAILGUN_DOMAIN } from '$env/static/private';
+import { MAILGUN_API_KEY, MAILGUN_DOMAIN } from '$app/env/private';
 
 export type Email = {
 	from: string;
@@ -27,12 +27,8 @@ export class EmailBuilder {
 <p>From <a href="https://ranobedb.org" target="_blank">RanobeDB</a></p>
   `;
 		const subject = 'Verify your RanobeDB email address';
-		return {
-			subject,
-			body: body,
-			from: this.from,
-			to: this.to,
-		};
+
+		return { subject, body, from: this.from, to: this.to };
 	}
 
 	createVerificationCodeEmail(name: string, code: string): Email {
@@ -44,12 +40,8 @@ export class EmailBuilder {
 <p>From <a href="https://ranobedb.org" target="_blank">RanobeDB</a></p>
   `;
 		const subject = 'Verify your RanobeDB email address';
-		return {
-			subject,
-			body: body,
-			from: this.from,
-			to: this.to,
-		};
+
+		return { subject, body, from: this.from, to: this.to };
 	}
 
 	createPasswordResetEmail(name: string, link: string): Email {
@@ -61,12 +53,8 @@ export class EmailBuilder {
 <p>From <a href="https://ranobedb.org" target="_blank">RanobeDB</a></p>
   `;
 		const subject = 'Reset your RanobeDB password';
-		return {
-			subject,
-			body: body,
-			from: this.from,
-			to: this.to,
-		};
+
+		return { subject, body, from: this.from, to: this.to };
 	}
 }
 

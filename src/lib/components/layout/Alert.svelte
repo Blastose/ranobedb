@@ -1,6 +1,6 @@
 <script lang="ts">
-	import Icon from '$lib/components/icon/Icon.svelte';
-	import type { ToastData } from '$lib/components/toast/toast';
+	import Icon from '#lib/components/icon/Icon.svelte';
+	import type { ToastData } from '#lib/components/toast/toast.ts';
 
 	interface Props {
 		type: ToastData['type'];
@@ -17,7 +17,7 @@
 </script>
 
 {#if open}
-	<div class="alert" class:success={type === 'success'} class:error={type === 'error'}>
+	<div class={['alert', { success: type === 'success', error: type === 'error' }]}>
 		<button type="button" class="close-button" onclick={hideAlert} aria-label="Hide alert"
 			><Icon name="close" /></button
 		>

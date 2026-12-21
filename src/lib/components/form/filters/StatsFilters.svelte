@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { statsFiltersSchema } from '$lib/server/zod/schema';
+	import type { statsFiltersSchema } from '#lib/server/zod/schema.ts';
 	import { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
-	import { defaultUserListLabels, statsFiltersSortArray } from '$lib/db/dbConsts';
+	import { defaultUserListLabels, statsFiltersSortArray } from '#lib/db/dbConsts.ts';
 	import FiltersWrapper from './FiltersWrapper.svelte';
 	import Keyed from '../Keyed.svelte';
 	import MultiSelectField from '../MultiSelectField.svelte';

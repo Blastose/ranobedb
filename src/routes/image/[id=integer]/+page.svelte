@@ -1,15 +1,16 @@
 <script lang="ts">
-	import { buildImageUrl } from '$lib/components/book/book.js';
-	import { hasEditPerms } from '$lib/db/permissions.js';
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import DbRouteShell from '$lib/components/layout/db/DBRouteShell.svelte';
-	import Cover from '$lib/components/image/Cover.svelte';
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
-	import SubmitButton from '$lib/components/form/SubmitButton.svelte';
-	import CheckboxField from '$lib/components/form/CheckboxField.svelte';
+	import { fromAction } from 'svelte/attachments';
+	import { buildImageUrl } from '#lib/components/book/book.ts';
+	import { hasEditPerms } from '#lib/db/permissions.ts';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
+	import DbRouteShell from '#lib/components/layout/db/DBRouteShell.svelte';
+	import Cover from '#lib/components/image/Cover.svelte';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
+	import SubmitButton from '#lib/components/form/SubmitButton.svelte';
+	import CheckboxField from '#lib/components/form/CheckboxField.svelte';
 	import { superForm } from 'sveltekit-superforms';
-	import { getThemeContext, getBgImageStyle } from '$lib/stores/themeStore.js';
-	import NoIndex from '$lib/components/layout/NoIndex.svelte';
+	import { getThemeContext, getBgImageStyle } from '#lib/stores/themeStore.ts';
+	import NoIndex from '#lib/components/layout/NoIndex.svelte';
 
 	let { data } = $props();
 
@@ -83,7 +84,7 @@
 			{#if canEdit}
 				<section>
 					<h2 class="text-lg font-bold">Content settings</h2>
-					<form method="post" use:enhance class="flex flex-col gap-3">
+					<form method="post" {@attach fromAction(enhance)} class="flex flex-col gap-3">
 						<CheckboxField
 							form={sForm}
 							field="nsfw"

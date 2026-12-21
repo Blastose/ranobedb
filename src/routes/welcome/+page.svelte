@@ -1,6 +1,6 @@
 <script lang="ts">
-	import NoIndex from '$lib/components/layout/NoIndex.svelte';
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
+	import NoIndex from '#lib/components/layout/NoIndex.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
 
 	let { data } = $props();
 </script>

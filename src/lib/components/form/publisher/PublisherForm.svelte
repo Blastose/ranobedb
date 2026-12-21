@@ -1,22 +1,23 @@
 <script lang="ts">
-	import type { publisherSchema } from '$lib/server/zod/schema';
+	import { fromAction } from 'svelte/attachments';
+	import type { publisherSchema } from '#lib/server/zod/schema.ts';
 	import SuperDebug, { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
 	import TextField from '../TextField.svelte';
-	import SubmitButton from '$lib/components/form/SubmitButton.svelte';
-	import Hr from '$lib/components/layout/Hr.svelte';
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
+	import SubmitButton from '#lib/components/form/SubmitButton.svelte';
+	import Hr from '#lib/components/layout/Hr.svelte';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
 	import VisibilityInputs from '../all/VisibilityInputs.svelte';
-	import { hasVisibilityPerms } from '$lib/db/permissions';
-	import type { User } from '$lib/server/lucia/lucia';
-	import type { PublisherEdit } from '$lib/server/db/publishers/publishers';
+	import { hasVisibilityPerms } from '#lib/db/permissions.ts';
+	import type { User } from '#lib/server/lucia/lucia.ts';
+	import type { PublisherEdit } from '#lib/server/db/publishers/publishers.ts';
 	import PublisherRelInput from './PublisherRelInput.svelte';
-	import NameDisplay from '$lib/components/display/NameDisplay.svelte';
+	import NameDisplay from '#lib/components/display/NameDisplay.svelte';
 	import TextareaFieldMarkdown from '../TextareaFieldMarkdown.svelte';
 	import TextFieldLink from '../TextFieldLink.svelte';
 	import LinkInput from '../LinkInput.svelte';
 	import SelectField from '../SelectField.svelte';
-	import { languageNames, languagesArray } from '$lib/db/dbConsts';
-	import { twitterLink, wikidataLink } from '$lib/components/db-links/db-ext-links';
+	import { languageNames, languagesArray } from '#lib/db/dbConsts.ts';
+	import { twitterLink, wikidataLink } from '#lib/components/db-links/db-ext-links.ts';
 
 	interface Props {
 		publisher: PublisherEdit | undefined;
@@ -45,7 +46,7 @@
 
 <!-- <SuperDebug data={$form} /> -->
 
-<form method="post" class="flex flex-col gap-4" action={actionUrl} use:enhance>
+<form method="post" class="flex flex-col gap-4" action={actionUrl} {@attach fromAction(enhance)}>
 	{#if publisher && type === 'edit'}
 		<h1 class="text-xl font-bold">
 			Editing <NameDisplay obj={publisher} fallback={'publisher'} />

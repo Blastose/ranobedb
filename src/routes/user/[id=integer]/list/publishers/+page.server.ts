@@ -1,9 +1,9 @@
-import { db } from '$lib/server/db/db';
-import { getPublishers } from '$lib/server/db/publishers/query.js';
-import { getUserListCounts } from '$lib/server/db/user/list.js';
-import { profilePrivateError } from '$lib/server/db/user/profile-private-error.js';
-import { DBUsers } from '$lib/server/db/user/user.js';
-import { pageSchema, publishersFiltersSchema, qSchema } from '$lib/server/zod/schema.js';
+import { db } from '#lib/server/db/db.ts';
+import { getPublishers } from '#lib/server/db/publishers/query.ts';
+import { getUserListCounts } from '#lib/server/db/user/list.ts';
+import { profilePrivateError } from '#lib/server/db/user/profile-private-error.ts';
+import { DBUsers } from '#lib/server/db/user/user.ts';
+import { pageSchema, publishersFiltersSchema, qSchema } from '#lib/server/zod/schema.ts';
 import { error } from '@sveltejs/kit';
 import { superValidate } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';

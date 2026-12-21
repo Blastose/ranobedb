@@ -1,8 +1,8 @@
-import { DBChanges, historyItemsPerPage } from '$lib/server/db/change/change.js';
-import { db } from '$lib/server/db/db.js';
-import { paginationBuilderExecuteWithCount } from '$lib/server/db/dbHelpers.js';
-import { DBStaff } from '$lib/server/db/staff/staff.js';
-import { pageSchema } from '$lib/server/zod/schema.js';
+import { DBChanges, historyItemsPerPage } from '#lib/server/db/change/change.ts';
+import { db } from '#lib/server/db/db.ts';
+import { paginationBuilderExecuteWithCount } from '#lib/server/db/dbHelpers.ts';
+import { DBStaff } from '#lib/server/db/staff/staff.ts';
+import { pageSchema } from '#lib/server/zod/schema.ts';
 import { error } from '@sveltejs/kit';
 import { superValidate } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';

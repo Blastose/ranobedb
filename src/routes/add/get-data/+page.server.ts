@@ -1,15 +1,15 @@
-import { hasAddPerms } from '$lib/db/permissions';
+import { hasAddPerms } from '#lib/db/permissions.ts';
 import {
 	BookWalkerScraper,
 	bookWalkerScraperUrlSchema,
-} from '$lib/server/scraper/bookwalker/bookwalker-scraper';
+} from '#lib/server/scraper/bookwalker/bookwalker-scraper.ts';
 import { fail, message, setError, superValidate } from 'sveltekit-superforms';
 import type { Actions } from './$types';
 import { zod4 } from 'sveltekit-superforms/adapters';
-import { scrapedBookDataSchema } from '$lib/server/zod/schema';
-import { isLimited, scraperLimiter } from '$lib/server/rate-limiter/rate-limiter';
-import { db } from '$lib/server/db/db';
-import { ORIGIN } from '$env/static/private';
+import { scrapedBookDataSchema } from '#lib/server/zod/schema.ts';
+import { isLimited, scraperLimiter } from '#lib/server/rate-limiter/rate-limiter.ts';
+import { db } from '#lib/server/db/db.ts';
+import { ORIGIN } from '$app/env/private';
 
 export const actions = {
 	default: async (event) => {

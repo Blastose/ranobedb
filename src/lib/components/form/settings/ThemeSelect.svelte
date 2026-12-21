@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { getThemeContext, themes, type Theme } from '$lib/stores/themeStore.js';
+	import { getThemeContext, themes, type Theme } from '#lib/stores/themeStore.ts';
 
 	const currentTheme = getThemeContext();
 	function handleThemeChange(e: Event & { currentTarget: EventTarget & HTMLSelectElement }) {

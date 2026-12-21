@@ -4,7 +4,7 @@
 		getTitleDisplay,
 		getTitleDisplaySub,
 		type TitleDisplayFull,
-	} from '$lib/display/prefs';
+	} from '#lib/display/prefs.ts';
 
 	interface Props {
 		obj: TitleDisplayFull;

@@ -1,8 +1,8 @@
 <script lang="ts">
-	import MarkdownToHtml from '$lib/components/markdown/MarkdownToHtml.svelte';
-	import { buildRevisionLink, getHistoryEntryTitle } from '$lib/db/revision';
-	import { getDisplayPrefsContext } from '$lib/display/prefs';
-	import type { Change } from '$lib/server/db/change/change';
+	import MarkdownToHtml from '#lib/components/markdown/MarkdownToHtml.svelte';
+	import { buildRevisionLink, getHistoryEntryTitle } from '#lib/db/revision.ts';
+	import { getDisplayPrefsContext } from '#lib/display/prefs.ts';
+	import type { Change } from '#lib/server/db/change/change.ts';
 
 	interface Props {
 		changes: Change[];
@@ -33,7 +33,9 @@
 
 			<tbody>
 				{#each changes as change (change.id)}
-					{@const link = buildRevisionLink(change.item_name, change.item_id, change.revision)}
+					{const link = $derived(
+						buildRevisionLink(change.item_name, change.item_id, change.revision),
+					)}
 					<tr>
 						<td><a class="link" href={link.href}>{link.text}</a></td>
 						<td class="table-date">{new Date(change.added).toLocaleString()}</td>

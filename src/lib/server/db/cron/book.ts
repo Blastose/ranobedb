@@ -1,5 +1,5 @@
-import { db } from '$lib/server/db/db';
-import type { DB } from '$lib/server/db/dbTypes';
+import { db } from '#lib/server/db/db.ts';
+import type { DB } from '#lib/server/db/dbTypes.ts';
 import type { Transaction } from 'kysely';
 import type { Language } from '../dbTypes';
 

@@ -2,10 +2,10 @@
 	import { type SuperForm, arrayProxy, type Infer } from 'sveltekit-superforms';
 	import TextField from '../TextField.svelte';
 	import SelectField from '../SelectField.svelte';
-	import Hr from '$lib/components/layout/Hr.svelte';
+	import Hr from '#lib/components/layout/Hr.svelte';
 	import BookStaffInput from './BookStaffInput.svelte';
-	import type { bookSchema } from '$lib/server/zod/schema';
-	import { languageNames, languagesArray } from '$lib/db/dbConsts';
+	import type { bookSchema } from '#lib/server/zod/schema.ts';
+	import { languageNames, languagesArray } from '#lib/db/dbConsts.ts';
 
 	interface Props {
 		form: SuperForm<Infer<typeof bookSchema>, App.Superforms.Message>;

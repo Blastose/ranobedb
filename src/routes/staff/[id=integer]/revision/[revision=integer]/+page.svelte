@@ -1,11 +1,11 @@
 <script lang="ts">
-	import Revision from '$lib/components/history/Revision.svelte';
-	import RevisionContainer from '$lib/components/history/RevisionContainer.svelte';
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import Staff from '$lib/components/staff/id/Staff.svelte';
-	import { getDisplayPrefsContext, getNameDisplay } from '$lib/display/prefs.js';
-	import MetaTags from '$lib/components/layout/MetaTags.svelte';
-	import NoIndex from '$lib/components/layout/NoIndex.svelte';
+	import Revision from '#lib/components/history/Revision.svelte';
+	import RevisionContainer from '#lib/components/history/RevisionContainer.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
+	import Staff from '#lib/components/staff/id/Staff.svelte';
+	import { getDisplayPrefsContext, getNameDisplay } from '#lib/display/prefs.ts';
+	import MetaTags from '#lib/components/layout/MetaTags.svelte';
+	import NoIndex from '#lib/components/layout/NoIndex.svelte';
 
 	let { data } = $props();
 

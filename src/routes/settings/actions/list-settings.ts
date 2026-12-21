@@ -2,9 +2,9 @@ import pkg from 'pg';
 import { sql } from 'kysely';
 import { fail, message, superValidate } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
-import { db } from '$lib/server/db/db.js';
-import { arrayDiff, arrayIntersection } from '$lib/db/array.js';
-import { userListLabelsSchema, userListSeriesSettingsSchema } from '$lib/server/zod/schema.js';
+import { db } from '#lib/server/db/db.ts';
+import { arrayDiff, arrayIntersection } from '#lib/db/array.ts';
+import { userListLabelsSchema, userListSeriesSettingsSchema } from '#lib/server/zod/schema.ts';
 import type { RequestEvent } from '../$types';
 
 const { DatabaseError } = pkg;

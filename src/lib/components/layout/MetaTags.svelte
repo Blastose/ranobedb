@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Nullish } from '$lib/server/zod/schema';
+	import type { Nullish } from '#lib/server/zod/schema.ts';
 	import { page } from '$app/state';
 
 	interface Props {

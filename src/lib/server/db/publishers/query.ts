@@ -1,10 +1,10 @@
 import { sql, type Kysely } from 'kysely';
 import type { DB } from '../dbTypes';
-import type { User } from '$lib/server/lucia/lucia';
+import type { User } from '#lib/server/lucia/lucia.ts';
 import { paginationBuilderExecuteWithCount } from '../dbHelpers';
 import { DBPublishers } from './publishers';
-import { escapeRegex } from '$lib/db/match';
-import type { publishersFiltersSchema } from '$lib/server/zod/schema';
+import { escapeRegex } from '#lib/db/match.ts';
+import type { publishersFiltersSchema } from '#lib/server/zod/schema.ts';
 import type { Infer, SuperValidated } from 'sveltekit-superforms';
 
 export async function getPublishers(params: {

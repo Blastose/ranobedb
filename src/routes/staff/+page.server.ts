@@ -1,6 +1,6 @@
-import { db } from '$lib/server/db/db.js';
-import { getStaff } from '$lib/server/db/staff/query.js';
-import { pageSchema, qSchema, staffFiltersSchema } from '$lib/server/zod/schema.js';
+import { db } from '#lib/server/db/db.ts';
+import { getStaff } from '#lib/server/db/staff/query.ts';
+import { pageSchema, qSchema, staffFiltersSchema } from '#lib/server/zod/schema.ts';
 import { superValidate } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
 

@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { publisherRelTypeArray } from '$lib/db/dbConsts';
-	import type { publisherSchema } from '$lib/server/zod/schema';
+	import { publisherRelTypeArray } from '#lib/db/dbConsts.ts';
+	import type { publisherSchema } from '#lib/server/zod/schema.ts';
 	import { type SuperForm, arrayProxy, type Infer } from 'sveltekit-superforms';
 	import ComboboxInput from '../ComboboxInput.svelte';
 	import type { ApiPublisher } from '../../../../routes/api/i/publisher/+server';
-	import NameDisplay from '$lib/components/display/NameDisplay.svelte';
+	import NameDisplay from '#lib/components/display/NameDisplay.svelte';
 
 	interface Props {
 		form: SuperForm<Infer<typeof publisherSchema>, App.Superforms.Message>;

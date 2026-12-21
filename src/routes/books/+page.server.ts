@@ -1,15 +1,15 @@
-import { getBooks } from '$lib/server/db/books/query.js';
-import { db } from '$lib/server/db/db.js';
+import { getBooks } from '#lib/server/db/books/query.ts';
+import { db } from '#lib/server/db/db.ts';
 import {
 	bookFiltersSchema,
 	listFiltersSchema,
 	pageSchema,
 	qSchema,
-} from '$lib/server/zod/schema.js';
+} from '#lib/server/zod/schema.ts';
 import { redirect } from '@sveltejs/kit';
 import { superValidate } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
-import { getSavedFilters, getDefaultSavedFilter } from '$lib/server/db/user/saved-filters';
+import { getSavedFilters, getDefaultSavedFilter } from '#lib/server/db/user/saved-filters.ts';
 
 export const load = async ({ url, locals }) => {
 	const page = await superValidate(url, zod4(pageSchema));

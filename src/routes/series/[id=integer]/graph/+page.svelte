@@ -1,18 +1,18 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { buildImageUrl } from '$lib/components/book/book';
-	import SeriesGraphFilters from '$lib/components/form/series/filters/SeriesGraphFilters.svelte';
-	import NoIndex from '$lib/components/layout/NoIndex.svelte';
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import DbRouteShell from '$lib/components/layout/db/DBRouteShell.svelte';
-	import ReleaseGraph from '$lib/components/series/ReleaseGraph.svelte';
-	import ReleaseGraphTable from '$lib/components/series/ReleaseGraphTable.svelte';
-	import ViewSwitcher from '$lib/components/shared/ViewSwitcher.svelte';
-	import { languageNames } from '$lib/db/dbConsts';
-	import { getDisplayPrefsContext, getTitleDisplay } from '$lib/display/prefs';
-	import type { GraphAverage } from '$lib/components/series/release-graph';
-	import { getBgImageStyle, getThemeContext } from '$lib/stores/themeStore';
-	import type { Snapshot } from '@sveltejs/kit';
+	import { buildImageUrl } from '#lib/components/book/book.ts';
+	import SeriesGraphFilters from '#lib/components/form/series/filters/SeriesGraphFilters.svelte';
+	import NoIndex from '#lib/components/layout/NoIndex.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
+	import DbRouteShell from '#lib/components/layout/db/DBRouteShell.svelte';
+	import ReleaseGraph from '#lib/components/series/ReleaseGraph.svelte';
+	import ReleaseGraphTable from '#lib/components/series/ReleaseGraphTable.svelte';
+	import ViewSwitcher from '#lib/components/shared/ViewSwitcher.svelte';
+	import { languageNames } from '#lib/db/dbConsts.ts';
+	import { getDisplayPrefsContext, getTitleDisplay } from '#lib/display/prefs.ts';
+	import type { GraphAverage } from '#lib/components/series/release-graph.ts';
+	import { getBgImageStyle, getThemeContext } from '#lib/stores/themeStore.ts';
+	import { snapshot } from '$app/navigation';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -34,13 +34,12 @@
 	type View = (typeof views)[number]['value'];
 	let view = $state<View>('chart');
 
-	// TODO Switch to normal snapshots when Sveltekit is updated to v3
-	export const snapshot: Snapshot<View> = {
+	snapshot<View>({
 		capture: () => view,
 		restore: (savedView) => {
 			view = savedView;
 		},
-	};
+	});
 
 	function duration(days: number) {
 		return Math.abs(days) >= 365.25

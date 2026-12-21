@@ -1,5 +1,5 @@
-import { languageNames } from '$lib/db/dbConsts';
-import type { Language } from '$lib/server/db/dbTypes';
+import { languageNames } from '#lib/db/dbConsts.ts';
+import type { Language } from '#lib/server/db/dbTypes.ts';
 import type { Chart, ChartDataset, PointStyle } from 'chart.js';
 import type { GraphChartPoint, GraphData } from './release-graph';
 

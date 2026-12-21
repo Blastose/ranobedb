@@ -4,7 +4,7 @@
 		getReleaseTitleDisplay,
 		getReleaseTitleDisplaySub,
 		type ReleaseTitle,
-	} from '$lib/display/prefs';
+	} from '#lib/display/prefs.ts';
 
 	interface Props {
 		obj: ReleaseTitle;

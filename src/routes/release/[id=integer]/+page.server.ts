@@ -1,8 +1,8 @@
-import { getDisplayPrefsUser, getNameDisplay } from '$lib/display/prefs.js';
-import { DBChanges } from '$lib/server/db/change/change.js';
-import { db } from '$lib/server/db/db.js';
-import { DBReleases } from '$lib/server/db/releases/releases.js';
-import { userListReleaseSchema } from '$lib/server/zod/schema.js';
+import { getDisplayPrefsUser, getNameDisplay } from '#lib/display/prefs.ts';
+import { DBChanges } from '#lib/server/db/change/change.ts';
+import { db } from '#lib/server/db/db.ts';
+import { DBReleases } from '#lib/server/db/releases/releases.ts';
+import { userListReleaseSchema } from '#lib/server/zod/schema.ts';
 import { error } from '@sveltejs/kit';
 import { superValidate } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';

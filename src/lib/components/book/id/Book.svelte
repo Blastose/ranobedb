@@ -1,33 +1,33 @@
 <script lang="ts">
-	import type { BookOne, BookSeries } from '$lib/server/db/books/books';
-	import { getBgImageStyle, getThemeContext } from '$lib/stores/themeStore';
-	import type { User } from '$lib/server/lucia/lucia';
+	import type { BookOne, BookSeries } from '#lib/server/db/books/books.ts';
+	import { getBgImageStyle, getThemeContext } from '#lib/stores/themeStore.ts';
+	import type { User } from '#lib/server/lucia/lucia.ts';
 	import BookModal from './BookModal.svelte';
-	import type { userListBookSchema, userListReleaseSchema } from '$lib/server/zod/schema';
+	import type { userListBookSchema, userListReleaseSchema } from '#lib/server/zod/schema.ts';
 	import type { Infer, SuperValidated } from 'sveltekit-superforms';
-	import Description from '$lib/components/book/Description.svelte';
-	import VisibilityDisplay from '$lib/components/layout/db/VisibilityDisplay.svelte';
-	import VisibilityDisplayPerm from '$lib/components/layout/db/VisibilityDisplayPerm.svelte';
+	import Description from '#lib/components/book/Description.svelte';
+	import VisibilityDisplay from '#lib/components/layout/db/VisibilityDisplay.svelte';
+	import VisibilityDisplayPerm from '#lib/components/layout/db/VisibilityDisplayPerm.svelte';
 	import BookImage from '../BookImage.svelte';
 	import BookCarousel from '../BookCarousel.svelte';
-	import { buildRedirectUrl } from '$lib/utils/url';
+	import { buildRedirectUrl } from '#lib/utils/url.ts';
 	import { page } from '$app/state';
-	import { getDisplayPrefsContext } from '$lib/display/prefs';
-	import TitleDisplay from '$lib/components/display/TitleDisplay.svelte';
-	import PublishersSection from '$lib/components/publisher/PublishersSection.svelte';
+	import { getDisplayPrefsContext } from '#lib/display/prefs.ts';
+	import TitleDisplay from '#lib/components/display/TitleDisplay.svelte';
+	import PublishersSection from '#lib/components/publisher/PublishersSection.svelte';
 	import BookReleases from './BookReleases.svelte';
-	import StaffsSectionSnippet from '$lib/components/staff/StaffsSectionSnippet.svelte';
-	import { sortByLang } from '$lib/db/array';
-	import TitlesSection from '$lib/components/titles/TitlesSection.svelte';
+	import StaffsSectionSnippet from '#lib/components/staff/StaffsSectionSnippet.svelte';
+	import { sortByLang } from '#lib/db/array.ts';
+	import TitlesSection from '#lib/components/titles/TitlesSection.svelte';
 	import { buildImageUrl } from '../book';
-	import Tags from '$lib/components/series/Tags.svelte';
-	import LangChip from '$lib/components/titles/LangChip.svelte';
+	import Tags from '#lib/components/series/Tags.svelte';
+	import LangChip from '#lib/components/titles/LangChip.svelte';
 	import BookImageBadge from '../BookImageBadge.svelte';
-	import UserStats from '$lib/components/shared/UserStats.svelte';
-	import Rating from '$lib/components/shared/Rating.svelte';
-	import { defaultUserListLabelsCssClass } from '$lib/utils/colors';
-	import { hasEditPerms } from '$lib/db/permissions';
-	import Cover from '$lib/components/image/Cover.svelte';
+	import UserStats from '#lib/components/shared/UserStats.svelte';
+	import Rating from '#lib/components/shared/Rating.svelte';
+	import { defaultUserListLabelsCssClass } from '#lib/utils/colors.ts';
+	import { hasEditPerms } from '#lib/db/permissions.ts';
+	import Cover from '#lib/components/image/Cover.svelte';
 
 	interface Props {
 		book: BookOne;
@@ -102,8 +102,9 @@
 							{/key}
 						</div>
 					{:else}
-						<a class="primary-btn w-full max-w-xs" href={buildRedirectUrl(page.url, '/login')}
-							>Add to reading list</a
+						<a
+							class="primary-btn w-full max-w-xs"
+							href={buildRedirectUrl(new URL(page.url.href), '/login')}>Add to reading list</a
 						>
 					{/if}
 				{/if}
@@ -216,7 +217,7 @@
 							{/snippet}
 							{#snippet items()}
 								{#each book_series.books as other_book, index (other_book.id)}
-									{@const isCurrent = other_book.id === book.id}
+									{const isCurrent = $derived(other_book.id === book.id)}
 									<div class="carousel-item">
 										<BookImage
 											book={other_book}

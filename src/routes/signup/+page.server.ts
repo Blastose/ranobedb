@@ -1,16 +1,16 @@
-import { DBUsers } from '$lib/server/db/user/user';
-import { signupSchema } from '$lib/server/zod/schema';
+import { DBUsers } from '#lib/server/db/user/user.ts';
+import { signupSchema } from '#lib/server/zod/schema.ts';
 import { redirect } from '@sveltejs/kit';
 import pkg from 'pg';
 const { DatabaseError } = pkg;
 import { message, setError, superValidate } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
-import { db } from '$lib/server/db/db';
-import { validateTurnstile } from '$lib/server/cf.js';
-import { isLimited, signUpLimiter } from '$lib/server/rate-limiter/rate-limiter.js';
+import { db } from '#lib/server/db/db.ts';
+import { validateTurnstile } from '#lib/server/cf.ts';
+import { isLimited, signUpLimiter } from '#lib/server/rate-limiter/rate-limiter.ts';
 import { redirect as flashRedirect } from 'sveltekit-flash-message/server';
-import { EmailVerification } from '$lib/server/email/email';
-import { generateUserId, Lucia } from '$lib/server/lucia/lucia.js';
+import { EmailVerification } from '#lib/server/email/email.ts';
+import { generateUserId, Lucia } from '#lib/server/lucia/lucia.ts';
 
 export const load = async ({ locals }) => {
 	if (locals.user) redirect(302, '/');

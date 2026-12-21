@@ -1,8 +1,8 @@
 <script lang="ts">
-	import SeriesForm from '$lib/components/form/series/SeriesForm.svelte';
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import { getDisplayPrefsContext, getTitleDisplay } from '$lib/display/prefs.js';
-	import NoIndex from '$lib/components/layout/NoIndex.svelte';
+	import SeriesForm from '#lib/components/form/series/SeriesForm.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
+	import { getDisplayPrefsContext, getTitleDisplay } from '#lib/display/prefs.ts';
+	import NoIndex from '#lib/components/layout/NoIndex.svelte';
 
 	let { data } = $props();
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import SidebarListItem from '$lib/components/layout/sidebar/SidebarListItem.svelte';
+	import SidebarListItem from '#lib/components/layout/sidebar/SidebarListItem.svelte';
 	import { page } from '$app/state';
 	import UsernameForm from './UsernameForm.svelte';
 	import type {
@@ -17,15 +17,15 @@
 		verifyEmailSchema,
 		privacySettingsSchema,
 		behaviorSettingsSchema,
-	} from '$lib/server/zod/schema';
+	} from '#lib/server/zod/schema.ts';
 	import type { Infer, SuperValidated } from 'sveltekit-superforms';
 	import PasswordForm from './PasswordForm.svelte';
 	import DisplayPrefsForm from './DisplayPrefsForm.svelte';
 	import ThemeSelect from './ThemeSelect.svelte';
-	import Hr from '$lib/components/layout/Hr.svelte';
+	import Hr from '#lib/components/layout/Hr.svelte';
 	import ChangeEmailForm from './email/ChangeEmailForm.svelte';
 	import VerifyEmailForm from './email/VerifyEmailForm.svelte';
-	import type { SettingsTab } from '$lib/db/dbConsts';
+	import type { SettingsTab } from '#lib/db/dbConsts.ts';
 	import SeriesListSettingsForm from './list/SeriesListSettingsForm.svelte';
 	import ListLabelsForm from './list/ListLabelsForm.svelte';
 	import ProfilePictureForm from './picture/ProfilePictureForm.svelte';

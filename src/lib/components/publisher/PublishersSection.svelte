@@ -1,10 +1,10 @@
 <script lang="ts">
-	import NameDisplay from '$lib/components/display/NameDisplay.svelte';
-	import { groupBy, sortByLangObjEntries } from '$lib/db/array';
-	import { languageNames } from '$lib/db/dbConsts';
-	import { getDisplayPrefsContext } from '$lib/display/prefs';
-	import type { BookOne } from '$lib/server/db/books/books';
-	import type { Language } from '$lib/server/db/dbTypes';
+	import NameDisplay from '#lib/components/display/NameDisplay.svelte';
+	import { groupBy, sortByLangObjEntries } from '#lib/db/array.ts';
+	import { languageNames } from '#lib/db/dbConsts.ts';
+	import { getDisplayPrefsContext } from '#lib/display/prefs.ts';
+	import type { BookOne } from '#lib/server/db/books/books.ts';
+	import type { Language } from '#lib/server/db/dbTypes.ts';
 	import Collapsible from '../display/Collapsible.svelte';
 
 	interface Props {

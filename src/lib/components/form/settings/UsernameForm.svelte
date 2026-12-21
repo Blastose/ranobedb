@@ -1,7 +1,8 @@
 <script lang="ts">
-	import type { usernameSchema } from '$lib/server/zod/schema';
+	import { fromAction } from 'svelte/attachments';
+	import type { usernameSchema } from '#lib/server/zod/schema.ts';
 	import SuperDebug, { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
 	import TextField from '../TextField.svelte';
 	import SubmitButton from '../SubmitButton.svelte';
 	import PasswordField from '../PasswordField.svelte';
@@ -29,7 +30,7 @@
 
 <!-- <SuperDebug data={$form} /> -->
 
-<form method="post" action="?/username" class="flex flex-col gap-2" use:enhance>
+<form method="post" action="?/username" class="flex flex-col gap-2" {@attach fromAction(enhance)}>
 	<h2 class="text-lg font-bold">Update username</h2>
 
 	<div class="flex flex-col gap-1">

@@ -1,4 +1,4 @@
-import type { Nullish } from '$lib/server/zod/schema';
+import type { Nullish } from '#lib/server/zod/schema.ts';
 
 const fillerWords = [
 	'BOOK☆WALKER special edition',

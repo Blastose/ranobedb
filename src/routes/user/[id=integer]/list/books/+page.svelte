@@ -1,14 +1,14 @@
 <script lang="ts">
-	import BookImage from '$lib/components/book/BookImage.svelte';
-	import NoIndex from '$lib/components/layout/NoIndex.svelte';
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import BookImageContainer from '$lib/components/layout/container/BookImageContainer.svelte';
-	import DBShell from '$lib/components/layout/db/DBShell.svelte';
-	import ListTabs from '$lib/components/layout/list/ListTabs.svelte';
-	import LabelContainer from '$lib/components/readinglist/LabelContainer.svelte';
-	import BookFilters from '$lib/components/form/book/filters/BookFilters.svelte';
-	import BookImageBadge from '$lib/components/book/BookImageBadge.svelte';
-	import ListFilters from '$lib/components/form/book/ListFilters.svelte';
+	import BookImage from '#lib/components/book/BookImage.svelte';
+	import NoIndex from '#lib/components/layout/NoIndex.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
+	import BookImageContainer from '#lib/components/layout/container/BookImageContainer.svelte';
+	import DBShell from '#lib/components/layout/db/DBShell.svelte';
+	import ListTabs from '#lib/components/layout/list/ListTabs.svelte';
+	import LabelContainer from '#lib/components/readinglist/LabelContainer.svelte';
+	import BookFilters from '#lib/components/form/book/filters/BookFilters.svelte';
+	import BookImageBadge from '#lib/components/book/BookImageBadge.svelte';
+	import ListFilters from '#lib/components/form/book/ListFilters.svelte';
 
 	let { data } = $props();
 

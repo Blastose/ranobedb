@@ -1,9 +1,9 @@
-import type { seriesSchema } from '$lib/server/zod/schema';
+import type { seriesSchema } from '#lib/server/zod/schema.ts';
 import type { Infer } from 'sveltekit-superforms';
 import { RanobeDB } from '../db';
-import type { User } from '$lib/server/lucia/lucia';
+import type { User } from '#lib/server/lucia/lucia.ts';
 import { addChange } from '../change/change';
-import { hasVisibilityPerms, permissions } from '$lib/db/permissions';
+import { hasVisibilityPerms, permissions } from '#lib/db/permissions.ts';
 import { ChangePermissionError } from '../errors/errors';
 import { jsonArrayFrom } from 'kysely/helpers/postgres';
 import {
@@ -17,11 +17,11 @@ import {
 	type SeriesTitleHist,
 	type SeriesTagHist,
 	type SeriesTag,
-} from '$lib/server/db/dbTypes';
-import { seriesRelTypeReverseMap } from '$lib/db/dbConsts';
+} from '#lib/server/db/dbTypes.ts';
+import { seriesRelTypeReverseMap } from '#lib/db/dbConsts.ts';
 import type { Insertable, Kysely, Transaction } from 'kysely';
-import { arrayDiff, arrayIntersection } from '$lib/db/array';
-import { reverseRelationUpdateMarkdown } from '$lib/db/revision';
+import { arrayDiff, arrayIntersection } from '#lib/db/array.ts';
+import { reverseRelationUpdateMarkdown } from '#lib/db/revision.ts';
 
 async function getSeriesForReverseRelation(params: { trx: Transaction<DB>; series_ids: number[] }) {
 	return await params.trx

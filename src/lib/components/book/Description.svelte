@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { fade } from 'svelte/transition';
-	import Icon from '$lib/components/icon/Icon.svelte';
-	import MarkdownToHtml from '$lib/components/markdown/MarkdownToHtml.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
+	import MarkdownToHtml from '#lib/components/markdown/MarkdownToHtml.svelte';
 
 	let parentDescriptionElement: HTMLDivElement | undefined = $state();
 	let descriptionElement: HTMLParagraphElement | undefined = $state();
@@ -45,7 +45,7 @@
 
 <div class="description-container">
 	<div style:max-height="{maxHeight}px" bind:this={parentDescriptionElement} class="description">
-		<div use:removeHydration bind:this={descriptionElement} class="description">
+		<div {@attach removeHydration} bind:this={descriptionElement} class="description">
 			<MarkdownToHtml markdown={description} type="full" />
 		</div>
 	</div>

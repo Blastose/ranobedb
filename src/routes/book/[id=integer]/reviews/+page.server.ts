@@ -1,10 +1,10 @@
-import { getDisplayPrefsUser, getTitleDisplay } from '$lib/display/prefs.js';
-import { DBBooks } from '$lib/server/db/books/books.js';
-import { DBChanges } from '$lib/server/db/change/change.js';
-import { db } from '$lib/server/db/db.js';
-import { paginationBuilderExecuteWithCount } from '$lib/server/db/dbHelpers.js';
-import { DBReviews } from '$lib/server/db/reviews/reviews.js';
-import { pageSchema, userReviewSchema } from '$lib/server/zod/schema.js';
+import { getDisplayPrefsUser, getTitleDisplay } from '#lib/display/prefs.ts';
+import { DBBooks } from '#lib/server/db/books/books.ts';
+import { DBChanges } from '#lib/server/db/change/change.ts';
+import { db } from '#lib/server/db/db.ts';
+import { paginationBuilderExecuteWithCount } from '#lib/server/db/dbHelpers.ts';
+import { DBReviews } from '#lib/server/db/reviews/reviews.ts';
+import { pageSchema, userReviewSchema } from '#lib/server/zod/schema.ts';
 import { error } from '@sveltejs/kit';
 import { jsonObjectFrom } from 'kysely/helpers/postgres';
 import { superValidate } from 'sveltekit-superforms';

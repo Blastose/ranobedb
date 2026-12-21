@@ -1,14 +1,14 @@
-import { hasAddPerms } from '$lib/db/permissions';
-import { buildRedirectUrl } from '$lib/utils/url';
+import { hasAddPerms } from '#lib/db/permissions.ts';
+import { buildRedirectUrl } from '#lib/utils/url.ts';
 import { fail, message, setError, superValidate } from 'sveltekit-superforms';
 import type { Actions } from './$types';
 import { error, redirect } from '@sveltejs/kit';
 import { zod4 } from 'sveltekit-superforms/adapters';
-import { addFromScrapedBookData } from '$lib/server/scraper/add';
-import { scrapedBookDataSchema } from '$lib/server/zod/schema';
+import { addFromScrapedBookData } from '#lib/server/scraper/add.ts';
+import { scrapedBookDataSchema } from '#lib/server/zod/schema.ts';
 import { redirect as flashRedirect } from 'sveltekit-flash-message/server';
-import { bookWalkerScraperUrlSchema } from '$lib/server/scraper/bookwalker/bookwalker-scraper';
-import { dbItemActionsLimiter, isLimited } from '$lib/server/rate-limiter/rate-limiter.js';
+import { bookWalkerScraperUrlSchema } from '#lib/server/scraper/bookwalker/bookwalker-scraper.ts';
+import { dbItemActionsLimiter, isLimited } from '#lib/server/rate-limiter/rate-limiter.ts';
 import pkg from 'pg';
 const { DatabaseError } = pkg;
 
@@ -18,7 +18,7 @@ export const load = async ({ locals, url }) => {
 	}
 
 	if (!hasAddPerms(locals.user)) {
-		error(403, { missingPerm: 'add' });
+		error(403, 'Forbidden', { missingPerm: 'add' });
 	}
 
 	const urlSchemaForm = await superValidate(zod4(bookWalkerScraperUrlSchema), { errors: false });

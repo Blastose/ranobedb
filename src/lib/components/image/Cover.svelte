@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { PUBLIC_IMAGE_URL } from '$env/static/public';
-	import { getDisplayPrefsContext } from '$lib/display/prefs';
-	import type { Nullish } from '$lib/server/zod/schema';
+	import { PUBLIC_IMAGE_URL } from '$app/env/public';
+	import { getDisplayPrefsContext } from '#lib/display/prefs.ts';
+	import type { Nullish } from '#lib/server/zod/schema.ts';
 	import NsfwOverlay from './NsfwOverlay.svelte';
 
 	const DEFAULT_COVER_ASPECT_RATIO = '0.70381231671554252199413489736072';

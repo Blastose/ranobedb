@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { groupBy } from '$lib/db/array';
-	import type { Series } from '$lib/server/db/series/series';
+	import { groupBy } from '#lib/db/array.ts';
+	import type { Series } from '#lib/server/db/series/series.ts';
 
 	interface Props {
 		tags: Series['tags'];

@@ -1,10 +1,10 @@
 <script lang="ts">
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import DbShell from '$lib/components/layout/db/DBShell.svelte';
-	import DisplayBoxContainer from '$lib/components/layout/db/DisplayBoxContainer.svelte';
-	import LinkBox from '$lib/components/layout/db/LinkBox.svelte';
-	import LangNameDisplay from '$lib/components/display/LangNameDisplay.svelte';
-	import PublishersFilters from '$lib/components/form/filters/publisher/PublishersFilters.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
+	import DbShell from '#lib/components/layout/db/DBShell.svelte';
+	import DisplayBoxContainer from '#lib/components/layout/db/DisplayBoxContainer.svelte';
+	import LinkBox from '#lib/components/layout/db/LinkBox.svelte';
+	import LangNameDisplay from '#lib/components/display/LangNameDisplay.svelte';
+	import PublishersFilters from '#lib/components/form/filters/publisher/PublishersFilters.svelte';
 
 	let { data } = $props();
 </script>

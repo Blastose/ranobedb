@@ -1,5 +1,5 @@
 import { expressionBuilder, sql, type SqlBool } from 'kysely';
-import { escapeRegex } from '$lib/db/match';
+import { escapeRegex } from '#lib/db/match.ts';
 import type { DB } from '../dbTypes';
 
 export function seriesSearch(query: string, seriesId?: number) {

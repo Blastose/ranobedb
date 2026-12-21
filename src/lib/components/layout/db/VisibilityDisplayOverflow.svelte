@@ -3,12 +3,12 @@
 </script>
 
 <script lang="ts" generics="T extends Rec">
-	import { languageNames } from '$lib/db/dbConsts';
+	import { languageNames } from '#lib/db/dbConsts.ts';
 	import type { CopyTo } from './VisibilityDisplay.svelte';
-	import type { DbItem, Language } from '$lib/server/db/dbTypes';
+	import type { DbItem, Language } from '#lib/server/db/dbTypes.ts';
 	import { DropdownMenu } from 'bits-ui';
 	import { fly } from 'svelte/transition';
-	import Icon from '$lib/components/icon/Icon.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
 
 	interface Props {
 		item: T;

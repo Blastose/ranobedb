@@ -1,10 +1,10 @@
 <script lang="ts">
-	import Icon from '$lib/components/icon/Icon.svelte';
-	import type { Language } from '$lib/server/db/dbTypes';
-	import { langsWithoutRomaji, languageNames } from '$lib/db/dbConsts';
-	import type { displayPrefsSchema } from '$lib/server/zod/schema';
+	import Icon from '#lib/components/icon/Icon.svelte';
+	import type { Language } from '#lib/server/db/dbTypes.ts';
+	import { langsWithoutRomaji, languageNames } from '#lib/db/dbConsts.ts';
+	import type { displayPrefsSchema } from '#lib/server/zod/schema.ts';
 	import { type SuperForm, arrayProxy, type Infer } from 'sveltekit-superforms';
-	import Hr from '$lib/components/layout/Hr.svelte';
+	import Hr from '#lib/components/layout/Hr.svelte';
 	import { flip } from 'svelte/animate';
 	import { quintOut } from 'svelte/easing';
 

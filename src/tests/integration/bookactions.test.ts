@@ -1,9 +1,9 @@
 import { describe, it, expect, beforeAll } from 'vitest';
-import { DBBookActions } from '$lib/server/db/books/actions';
-import { clearDatabase, db, initDatabase, ranobeBot } from './test-setup';
-import { DBBooks, type BookEdit } from '$lib/server/db/books/books';
-import { setupBookEditObjsForEqualityTest } from '$lib/db/obj';
-import type { MaybePromise } from '$lib/utils/types';
+import { DBBookActions } from '#lib/server/db/books/actions.ts';
+import { clearDatabase, db, initDatabase, ranobeBot } from './test-setup.ts';
+import { DBBooks, type BookEdit } from '#lib/server/db/books/books.ts';
+import { setupBookEditObjsForEqualityTest } from '#lib/db/obj.ts';
+import type { MaybePromise } from '#lib/utils/types.ts';
 
 beforeAll(async () => {
 	await clearDatabase(db);

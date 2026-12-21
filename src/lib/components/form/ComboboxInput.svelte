@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import type { Nullish } from '$lib/server/zod/schema';
+	import type { Nullish } from '#lib/server/zod/schema.ts';
 
 	type Rec = { id: number; name: string; romaji?: Nullish<string> };
 </script>

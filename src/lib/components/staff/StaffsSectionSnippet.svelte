@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { BookOne } from '$lib/server/db/books/books';
+	import type { BookOne } from '#lib/server/db/books/books.ts';
 	import NameDisplay from '../display/NameDisplay.svelte';
 
 	interface Props {

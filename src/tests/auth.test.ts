@@ -1,4 +1,4 @@
-import { generateIdFromEntropySize, generateUserId } from '$lib/server/lucia/lucia';
+import { generateIdFromEntropySize, generateUserId } from '#lib/server/lucia/lucia.ts';
 import { describe, it, expect } from 'vitest';
 
 describe('generate', () => {

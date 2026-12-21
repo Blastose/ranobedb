@@ -11,9 +11,9 @@
 
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { DateNumber } from '$lib/components/form/release/releaseDate';
-	import Icon from '$lib/components/icon/Icon.svelte';
-	import Cover from '$lib/components/image/Cover.svelte';
+	import { DateNumber } from '#lib/components/form/release/releaseDate.ts';
+	import Icon from '#lib/components/icon/Icon.svelte';
+	import Cover from '#lib/components/image/Cover.svelte';
 	import { releaseGraphPointDetails } from './release-graph-chart';
 	import { autoUpdate, computePosition, flip, offset, shift } from '@floating-ui/dom';
 

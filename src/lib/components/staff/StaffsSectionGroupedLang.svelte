@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { getLanguageFromString, groupBy, sortByLangObjEntries } from '$lib/db/array';
-	import type { Language } from '$lib/server/db/dbTypes';
-	import type { Series } from '$lib/server/db/series/series';
+	import { getLanguageFromString, groupBy, sortByLangObjEntries } from '#lib/db/array.ts';
+	import type { Language } from '#lib/server/db/dbTypes.ts';
+	import type { Series } from '#lib/server/db/series/series.ts';
 	import Collapsible from '../display/Collapsible.svelte';
 	import StaffsSectionSnippet from './StaffsSectionSnippet.svelte';
 

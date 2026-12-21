@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { DateNumber } from '$lib/components/form/release/releaseDate';
-	import { languageNames } from '$lib/db/dbConsts';
+	import { DateNumber } from '#lib/components/form/release/releaseDate.ts';
+	import { languageNames } from '#lib/db/dbConsts.ts';
 	import type { GraphChartPoint, GraphData } from './release-graph';
 
 	let { graph }: { graph: GraphData } = $props();
@@ -43,10 +43,7 @@
 						{#if point.bookId === null}
 							{point.title}
 						{:else}
-							<a
-								class="link"
-								href={resolve('/book/[id=integer]', { id: String(point.bookId) })}
-							>
+							<a class="link" href={resolve('/book/[id=integer]', { id: String(point.bookId) })}>
 								{point.title}
 							</a>
 						{/if}

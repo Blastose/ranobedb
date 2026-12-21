@@ -1,5 +1,5 @@
 import { sql } from 'kysely';
-import { db } from '$lib/server/db/db';
+import { db } from '#lib/server/db/db.ts';
 
 export async function sendRecentlyReleasedNotifications() {
 	console.log('Running recently released notifications job');

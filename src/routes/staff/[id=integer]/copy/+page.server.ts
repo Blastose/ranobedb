@@ -1,11 +1,11 @@
-import { revisionSchema, staffSchema } from '$lib/server/zod/schema.js';
+import { revisionSchema, staffSchema } from '#lib/server/zod/schema.ts';
 import { error, redirect } from '@sveltejs/kit';
 import { zod4 } from 'sveltekit-superforms/adapters';
-import { hasAddPerms, hasVisibilityPerms } from '$lib/db/permissions';
-import { DBStaff } from '$lib/server/db/staff/staff.js';
-import { db } from '$lib/server/db/db.js';
-import { buildRedirectUrl } from '$lib/utils/url.js';
-import { getCurrentVisibilityStatus } from '$lib/server/db/dbHelpers.js';
+import { hasAddPerms, hasVisibilityPerms } from '#lib/db/permissions.ts';
+import { DBStaff } from '#lib/server/db/staff/staff.ts';
+import { db } from '#lib/server/db/db.ts';
+import { buildRedirectUrl } from '#lib/utils/url.ts';
+import { getCurrentVisibilityStatus } from '#lib/server/db/dbHelpers.ts';
 import { superValidate } from 'sveltekit-superforms';
 
 export const load = async ({ params, locals, url }) => {
@@ -42,7 +42,7 @@ export const load = async ({ params, locals, url }) => {
 		}
 	}
 	if (!hasAddPerms(locals.user)) {
-		error(403, { missingPerm: 'add' });
+		error(403, 'Forbidden', { missingPerm: 'add' });
 	}
 
 	const form = await superValidate({ ...staff }, zod4(staffSchema), {

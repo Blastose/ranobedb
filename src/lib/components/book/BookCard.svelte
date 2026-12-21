@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { Book } from '$lib/server/db/books/books';
+	import type { Book } from '#lib/server/db/books/books.ts';
 	import TitleDisplay from '../display/TitleDisplay.svelte';
-	import Cover from '$lib/components/image/Cover.svelte';
+	import Cover from '#lib/components/image/Cover.svelte';
 
 	interface Props {
 		book: Book;

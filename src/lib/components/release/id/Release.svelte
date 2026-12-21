@@ -1,27 +1,27 @@
 <script lang="ts">
-	import NameDisplay from '$lib/components/display/NameDisplay.svelte';
-	import { DateNumber } from '$lib/components/form/release/releaseDate';
-	import DBItemShell from '$lib/components/layout/db/DBItemShell.svelte';
-	import MarkdownToHtml from '$lib/components/markdown/MarkdownToHtml.svelte';
-	import { languageNames } from '$lib/db/dbConsts';
-	import type { Release } from '$lib/server/db/releases/releases';
-	import type { User } from '$lib/server/lucia/lucia';
-	import { formatDuration } from '$lib/utils/duration';
+	import NameDisplay from '#lib/components/display/NameDisplay.svelte';
+	import { DateNumber } from '#lib/components/form/release/releaseDate.ts';
+	import DBItemShell from '#lib/components/layout/db/DBItemShell.svelte';
+	import MarkdownToHtml from '#lib/components/markdown/MarkdownToHtml.svelte';
+	import { languageNames } from '#lib/db/dbConsts.ts';
+	import type { Release } from '#lib/server/db/releases/releases.ts';
+	import type { User } from '#lib/server/lucia/lucia.ts';
+	import { formatDuration } from '#lib/utils/duration.ts';
 	import {
 		getDisplayPrefsContext,
 		getReleaseTitleDisplay,
 		getReleaseTitleDisplaySub,
-	} from '$lib/display/prefs';
-	import Cover from '$lib/components/image/Cover.svelte';
-	import Icon from '$lib/components/icon/Icon.svelte';
-	import TitleDisplay from '$lib/components/display/TitleDisplay.svelte';
-	import ReleaseOptions from '$lib/components/book/id/ReleaseOptions.svelte';
+	} from '#lib/display/prefs.ts';
+	import Cover from '#lib/components/image/Cover.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
+	import TitleDisplay from '#lib/components/display/TitleDisplay.svelte';
+	import ReleaseOptions from '#lib/components/book/id/ReleaseOptions.svelte';
 	import type { Infer, SuperValidated } from 'sveltekit-superforms';
-	import type { userListReleaseSchema } from '$lib/server/zod/schema';
-	import DbExtLinkShort from '$lib/components/db-links/DbExtLinkShort.svelte';
-	import ReadingListBadge from '$lib/components/book/ReadingListBadge.svelte';
-	import LangFlag from '$lib/components/titles/LangFlag.svelte';
-	import { hasEditPerms } from '$lib/db/permissions';
+	import type { userListReleaseSchema } from '#lib/server/zod/schema.ts';
+	import DbExtLinkShort from '#lib/components/db-links/DbExtLinkShort.svelte';
+	import ReadingListBadge from '#lib/components/book/ReadingListBadge.svelte';
+	import LangFlag from '#lib/components/titles/LangFlag.svelte';
+	import { hasEditPerms } from '#lib/db/permissions.ts';
 
 	interface Props {
 		release: Release;

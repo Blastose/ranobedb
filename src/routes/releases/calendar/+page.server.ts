@@ -1,14 +1,14 @@
-import { DateNumber, DateNumberGenerator } from '$lib/components/form/release/releaseDate.js';
-import { groupBy } from '$lib/db/array.js';
-import { db } from '$lib/server/db/db.js';
-import { DBReleases } from '$lib/server/db/releases/releases.js';
+import { DateNumber, DateNumberGenerator } from '#lib/components/form/release/releaseDate.ts';
+import { groupBy } from '#lib/db/array.ts';
+import { db } from '#lib/server/db/db.ts';
+import { DBReleases } from '#lib/server/db/releases/releases.ts';
 import {
 	pageSchema,
 	qSchema,
 	releaseFiltersCalendarSchema,
 	releaseFiltersObjCalendarSchema,
 	userListReleaseSchema,
-} from '$lib/server/zod/schema.js';
+} from '#lib/server/zod/schema.ts';
 import { DeduplicateJoinsPlugin, sql, type Expression, type SqlBool } from 'kysely';
 import { jsonObjectFrom } from 'kysely/helpers/postgres';
 import { superValidate } from 'sveltekit-superforms';

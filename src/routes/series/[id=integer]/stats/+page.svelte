@@ -1,8 +1,8 @@
 <script lang="ts">
-	import NoIndex from '$lib/components/layout/NoIndex.svelte';
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import Stats from '$lib/components/shared/Stats.svelte';
-	import { getDisplayPrefsContext, getTitleDisplay } from '$lib/display/prefs.js';
+	import NoIndex from '#lib/components/layout/NoIndex.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
+	import Stats from '#lib/components/shared/Stats.svelte';
+	import { getDisplayPrefsContext, getTitleDisplay } from '#lib/display/prefs.ts';
 
 	let { data } = $props();
 

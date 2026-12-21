@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromAction } from 'svelte/attachments';
 	import { superForm } from 'sveltekit-superforms';
 
 	interface Props {
@@ -15,7 +16,7 @@
 </script>
 
 <li>
-	<form method="post" {action} use:enhance>
+	<form method="post" {action} {@attach fromAction(enhance)}>
 		<button type="submit" class="sidebar-item">
 			{@render children?.()}
 			{#if !$delayed}{text}{:else}{textLoading}{/if}

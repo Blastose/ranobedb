@@ -1,7 +1,7 @@
-import { db } from '$lib/server/db/db.js';
-import type { SafeUser } from '$lib/server/db/user/user';
+import { db } from '#lib/server/db/db.ts';
+import type { SafeUser } from '#lib/server/db/user/user.ts';
 import { error } from '@sveltejs/kit';
-import type { User } from '$lib/server/lucia/lucia';
+import type { User } from '#lib/server/lucia/lucia.ts';
 
 export async function profilePrivateError(params: {
 	routeUser: SafeUser;
@@ -17,7 +17,7 @@ export async function profilePrivateError(params: {
 
 		const hasChanges = res !== undefined;
 
-		error(403, {
+		error(403, 'Private profile', {
 			profilePrivate: {
 				hasChanges,
 				user: {
@@ -25,7 +25,6 @@ export async function profilePrivateError(params: {
 					id_numeric: params.routeUser.id_numeric,
 				},
 			},
-			message: 'Private profile',
 		});
 	}
 }

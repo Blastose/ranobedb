@@ -1,12 +1,12 @@
-import { json, type RequestHandler } from '@sveltejs/kit';
-import { db } from '$lib/server/db/db';
+import type { RequestHandler } from '@sveltejs/kit';
+import { db } from '#lib/server/db/db.ts';
 import { superValidate } from 'sveltekit-superforms';
-import { searchNameSchema } from '$lib/server/zod/schema';
+import { searchNameSchema } from '#lib/server/zod/schema.ts';
 import { zod4 } from 'sveltekit-superforms/adapters';
-import { withSeriesTitleCte } from '$lib/server/db/series/series';
-import type { User } from '$lib/server/lucia/lucia';
-import { escapeRegex } from '$lib/db/match';
-import { seriesSearch } from '$lib/server/db/series/search';
+import { withSeriesTitleCte } from '#lib/server/db/series/series.ts';
+import type { User } from '#lib/server/lucia/lucia.ts';
+import { escapeRegex } from '#lib/db/match.ts';
+import { seriesSearch } from '#lib/server/db/series/search.ts';
 
 async function getSeriesByTitle(title: string, titleAsNumber: number, user: User | null) {
 	return await db
@@ -69,12 +69,12 @@ export type ApiSeries = Awaited<ReturnType<typeof getSeriesByTitle>>;
 export const GET: RequestHandler = async ({ url, locals }) => {
 	const form = await superValidate(url.searchParams, zod4(searchNameSchema));
 	if (!form.valid) {
-		return json([]);
+		return Response.json([]);
 	}
 
 	const nameAsNumber = Number(form.data.name);
 	const name = form.data.name;
 
 	const s = await getSeriesByTitle(name, nameAsNumber, locals.user);
-	return json(s);
+	return Response.json(s);
 };

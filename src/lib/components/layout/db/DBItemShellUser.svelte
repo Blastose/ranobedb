@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { buildAvatarImageUrl } from '$lib/components/book/book';
+	import { buildAvatarImageUrl } from '#lib/components/book/book.ts';
 
 	// This is a copy of DBItemShell.svelte, but for users only, since it's hard to refactor it for users
 

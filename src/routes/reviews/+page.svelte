@@ -1,13 +1,13 @@
 <script lang="ts">
-	import TitleDisplay from '$lib/components/display/TitleDisplay.svelte';
-	import Icon from '$lib/components/icon/Icon.svelte';
-	import Cover from '$lib/components/image/Cover.svelte';
-	import NoIndex from '$lib/components/layout/NoIndex.svelte';
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import PaginationContainer from '$lib/components/pagination/PaginationContainer.svelte';
-	import Spoilers from '$lib/components/review/Spoilers.svelte';
-	import { getDisplayPrefsContext, getTitleDisplay } from '$lib/display/prefs.js';
-	import { relativeTime } from '$lib/utils/relative-time';
+	import TitleDisplay from '#lib/components/display/TitleDisplay.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
+	import Cover from '#lib/components/image/Cover.svelte';
+	import NoIndex from '#lib/components/layout/NoIndex.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
+	import PaginationContainer from '#lib/components/pagination/PaginationContainer.svelte';
+	import Spoilers from '#lib/components/review/Spoilers.svelte';
+	import { getDisplayPrefsContext, getTitleDisplay } from '#lib/display/prefs.ts';
+	import { relativeTime } from '#lib/utils/relative-time.ts';
 
 	let { data } = $props();
 

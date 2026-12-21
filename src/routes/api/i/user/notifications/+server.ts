@@ -1,7 +1,7 @@
-import { db } from '$lib/server/db/db';
-import { Notifications } from '$lib/server/db/notifications/notifications';
+import { db } from '#lib/server/db/db.ts';
+import { Notifications } from '#lib/server/db/notifications/notifications.ts';
 import type { RequestHandler } from './$types';
-import { error, json } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 
 export const GET: RequestHandler = async ({ locals }) => {
 	const user = locals.user;
@@ -14,7 +14,7 @@ export const GET: RequestHandler = async ({ locals }) => {
 	const notificationsQuery = notif.getNotifications(user.id).limit(10);
 	const notifications = await notificationsQuery.execute();
 
-	return json(notifications);
+	return Response.json(notifications);
 };
 
 export const POST: RequestHandler = async ({ locals }) => {
@@ -33,7 +33,7 @@ export const POST: RequestHandler = async ({ locals }) => {
 		.where('notification.user_id', '=', user.id)
 		.execute();
 
-	return json({
+	return Response.json({
 		success: true,
 	});
 };

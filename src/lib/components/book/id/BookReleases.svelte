@@ -1,14 +1,14 @@
 <script lang="ts">
-	import Collapsible from '$lib/components/display/Collapsible.svelte';
-	import { getLanguageFromString, groupBy, sortByLangReleaseDates } from '$lib/db/array';
-	import type { BookOne } from '$lib/server/db/books/books';
-	import type { Language } from '$lib/server/db/dbTypes';
+	import Collapsible from '#lib/components/display/Collapsible.svelte';
+	import { getLanguageFromString, groupBy, sortByLangReleaseDates } from '#lib/db/array.ts';
+	import type { BookOne } from '#lib/server/db/books/books.ts';
+	import type { Language } from '#lib/server/db/dbTypes.ts';
 	import BookRelease from './BookRelease.svelte';
-	import Hr from '$lib/components/layout/Hr.svelte';
+	import Hr from '#lib/components/layout/Hr.svelte';
 	import type { SuperValidated } from 'sveltekit-superforms';
 	import type { Infer } from 'sveltekit-superforms/server';
-	import type { userListReleaseSchema } from '$lib/server/zod/schema';
-	import { getDisplayPrefsContext } from '$lib/display/prefs';
+	import type { userListReleaseSchema } from '#lib/server/zod/schema.ts';
+	import { getDisplayPrefsContext } from '#lib/display/prefs.ts';
 
 	interface Props {
 		releases: BookOne['releases'];

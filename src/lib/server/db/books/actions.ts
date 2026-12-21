@@ -1,7 +1,7 @@
-import type { bookSchema } from '$lib/server/zod/schema';
+import type { bookSchema } from '#lib/server/zod/schema.ts';
 import type { Infer } from 'sveltekit-superforms';
 import { RanobeDB } from '../db';
-import type { User } from '$lib/server/lucia/lucia';
+import type { User } from '#lib/server/lucia/lucia.ts';
 import { addChange } from '../change/change';
 import type { Insertable, Kysely } from 'kysely';
 import type {
@@ -12,8 +12,8 @@ import type {
 	BookTitle,
 	BookTitleHist,
 	DB,
-} from '$lib/server/db/dbTypes';
-import { hasVisibilityPerms, permissions } from '$lib/db/permissions';
+} from '#lib/server/db/dbTypes.ts';
+import { hasVisibilityPerms, permissions } from '#lib/db/permissions.ts';
 import { ChangePermissionError } from '../errors/errors';
 import { jsonArrayFrom } from 'kysely/helpers/postgres';
 

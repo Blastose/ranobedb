@@ -2,16 +2,16 @@ import pkg from 'pg';
 import { redirect } from '@sveltejs/kit';
 import { fail, message, setError, superValidate } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
-import { db } from '$lib/server/db/db.js';
-import { DBUsers } from '$lib/server/db/user/user.js';
-import { Lucia } from '$lib/server/lucia/lucia.js';
-import { verifyPasswordHash } from '$lib/server/password/hash.js';
+import { db } from '#lib/server/db/db.ts';
+import { DBUsers } from '#lib/server/db/user/user.ts';
+import { Lucia } from '#lib/server/lucia/lucia.ts';
+import { verifyPasswordHash } from '#lib/server/password/hash.ts';
 import {
 	changePasswordLimiter,
 	deleteAccountLimiter,
 	isLimited,
-} from '$lib/server/rate-limiter/rate-limiter.js';
-import { deleteAccountSchema, passwordSchema, usernameSchema } from '$lib/server/zod/schema.js';
+} from '#lib/server/rate-limiter/rate-limiter.ts';
+import { deleteAccountSchema, passwordSchema, usernameSchema } from '#lib/server/zod/schema.ts';
 import type { RequestEvent } from '../$types';
 
 const { DatabaseError } = pkg;

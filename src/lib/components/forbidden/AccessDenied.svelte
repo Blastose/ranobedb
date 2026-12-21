@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Perm } from '$lib/db/permissions';
+	import type { Perm } from '#lib/db/permissions.ts';
 
 	interface Props {
 		missingPerm: Perm | undefined;

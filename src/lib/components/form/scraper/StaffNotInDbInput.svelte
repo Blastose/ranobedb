@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { type SuperForm, arrayProxy, type Infer } from 'sveltekit-superforms';
-	import type { scrapedBookDataSchema } from '$lib/server/zod/schema';
-	import { staffRolesArray } from '$lib/db/dbConsts';
-	import TextField from '$lib/components/form/TextField.svelte';
+	import type { scrapedBookDataSchema } from '#lib/server/zod/schema.ts';
+	import { staffRolesArray } from '#lib/db/dbConsts.ts';
+	import TextField from '#lib/components/form/TextField.svelte';
 
 	interface Props {
 		form: SuperForm<Infer<typeof scrapedBookDataSchema>, App.Superforms.Message>;

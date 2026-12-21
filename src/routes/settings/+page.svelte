@@ -1,8 +1,8 @@
 <script lang="ts">
-	import SettingsForm from '$lib/components/form/settings/SettingsForm.svelte';
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import ThemeSelect from '$lib/components/form/settings/ThemeSelect.svelte';
-	import NoIndex from '$lib/components/layout/NoIndex.svelte';
+	import SettingsForm from '#lib/components/form/settings/SettingsForm.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
+	import ThemeSelect from '#lib/components/form/settings/ThemeSelect.svelte';
+	import NoIndex from '#lib/components/layout/NoIndex.svelte';
 
 	let { data } = $props();
 </script>

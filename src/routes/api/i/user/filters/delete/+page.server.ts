@@ -1,7 +1,7 @@
-import { db } from '$lib/server/db/db';
+import { db } from '#lib/server/db/db.ts';
 import { fail } from '@sveltejs/kit';
 import { z } from 'zod/v4';
-import { dbItemArray } from '$lib/db/dbConsts';
+import { dbItemArray } from '#lib/db/dbConsts.ts';
 
 const deleteSchema = z.object({
 	target: z.enum(dbItemArray),

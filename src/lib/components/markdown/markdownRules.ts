@@ -4,7 +4,7 @@ import SimpleMarkdown, {
 	type MatchFunction,
 	type ParseFunction,
 	type ParserRule,
-} from '$lib/components/markdown/simple-markdown';
+} from '#lib/components/markdown/simple-markdown.ts';
 
 type SimpleMarkdownRule = ParserRule & HtmlOutputRule;
 

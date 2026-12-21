@@ -1,6 +1,6 @@
-import { db } from '$lib/server/db/db.js';
-import { getPublishers } from '$lib/server/db/publishers/query.js';
-import { pageSchema, publishersFiltersSchema, qSchema } from '$lib/server/zod/schema.js';
+import { db } from '#lib/server/db/db.ts';
+import { getPublishers } from '#lib/server/db/publishers/query.ts';
+import { pageSchema, publishersFiltersSchema, qSchema } from '#lib/server/zod/schema.ts';
 import { superValidate } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
 

@@ -1,6 +1,6 @@
-import { db } from '$lib/server/db/db';
-import { getUserListCounts } from '$lib/server/db/user/list.js';
-import { DBUsers } from '$lib/server/db/user/user';
+import { db } from '#lib/server/db/db.ts';
+import { getUserListCounts } from '#lib/server/db/user/list.ts';
+import { DBUsers } from '#lib/server/db/user/user.ts';
 import { error, redirect } from '@sveltejs/kit';
 
 export const load = async ({ params, locals }) => {

@@ -1,7 +1,7 @@
-import { db } from '$lib/server/db/db.js';
-import { DBStaff } from '$lib/server/db/staff/staff.js';
+import { db } from '#lib/server/db/db.ts';
+import { DBStaff } from '#lib/server/db/staff/staff.ts';
 import type { RequestHandler } from './$types';
-import { error, json } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 
 async function get(params: { id: number; locals: App.Locals }) {
 	const { locals, id } = params;
@@ -18,5 +18,5 @@ async function get(params: { id: number; locals: App.Locals }) {
 export type StaffOneApi = Awaited<ReturnType<typeof get>>;
 
 export const GET: RequestHandler = async ({ locals, params }) => {
-	return json(await get({ locals, id: Number(params.id) }));
+	return Response.json(await get({ locals, id: Number(params.id) }));
 };

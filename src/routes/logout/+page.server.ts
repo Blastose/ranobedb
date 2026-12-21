@@ -1,5 +1,5 @@
-import { db } from '$lib/server/db/db';
-import { Lucia } from '$lib/server/lucia/lucia';
+import { db } from '#lib/server/db/db.ts';
+import { Lucia } from '#lib/server/lucia/lucia.ts';
 import { type Actions, fail, redirect } from '@sveltejs/kit';
 
 export const actions: Actions = {

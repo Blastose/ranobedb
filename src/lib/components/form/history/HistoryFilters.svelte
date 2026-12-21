@@ -1,9 +1,13 @@
 <script lang="ts">
-	import type { historyFiltersSchema } from '$lib/server/zod/schema';
+	import type { historyFiltersSchema } from '#lib/server/zod/schema.ts';
 	import { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
 	import SubmitButton from '../SubmitButton.svelte';
 	import SelectField from '../SelectField.svelte';
-	import { dbItemArray, historyFilterChangeType, historyFilterVisibilitys } from '$lib/db/dbConsts';
+	import {
+		dbItemArray,
+		historyFilterChangeType,
+		historyFilterVisibilitys,
+	} from '#lib/db/dbConsts.ts';
 	import CheckboxField from '../CheckboxField.svelte';
 	import Keyed from '../Keyed.svelte';
 	import MultiSelectField from '../MultiSelectField.svelte';

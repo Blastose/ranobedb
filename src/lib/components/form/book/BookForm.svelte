@@ -1,13 +1,14 @@
 <script lang="ts">
-	import type { bookSchema } from '$lib/server/zod/schema';
+	import { fromAction } from 'svelte/attachments';
+	import type { bookSchema } from '#lib/server/zod/schema.ts';
 	import { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
-	import SubmitButton from '$lib/components/form/SubmitButton.svelte';
-	import type { BookEdit } from '$lib/server/db/books/books';
-	import Hr from '$lib/components/layout/Hr.svelte';
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
+	import SubmitButton from '#lib/components/form/SubmitButton.svelte';
+	import type { BookEdit } from '#lib/server/db/books/books.ts';
+	import Hr from '#lib/components/layout/Hr.svelte';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
 	import VisibilityInputs from '../all/VisibilityInputs.svelte';
-	import { hasVisibilityPerms } from '$lib/db/permissions';
-	import type { User } from '$lib/server/lucia/lucia';
+	import { hasVisibilityPerms } from '#lib/db/permissions.ts';
+	import type { User } from '#lib/server/lucia/lucia.ts';
 	import BookEditionStaffInput from './BookEditionStaffInput.svelte';
 	import TextareaFieldMarkdown from '../TextareaFieldMarkdown.svelte';
 	import TitlesInput from './TitlesInput.svelte';
@@ -38,7 +39,7 @@
 	let submitButtonText = $derived(type === 'add' ? 'Submit' : 'Submit edit');
 </script>
 
-<form method="post" class="flex flex-col gap-4" action={actionUrl} use:enhance>
+<form method="post" class="flex flex-col gap-4" action={actionUrl} {@attach fromAction(enhance)}>
 	{#if book && type === 'edit'}
 		<h1 class="text-xl font-bold">Editing {book.title ?? book.title_orig ?? 'book'}</h1>
 	{:else}

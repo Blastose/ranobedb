@@ -1,12 +1,12 @@
-import type { DB, DbItem } from '$lib/server/db/dbTypes';
+import type { DB, DbItem } from '#lib/server/db/dbTypes.ts';
 import type { Expression, InferResult, Kysely, SqlBool, Transaction } from 'kysely';
-import type { User } from '$lib/server/lucia/lucia';
+import type { User } from '#lib/server/lucia/lucia.ts';
 import { error } from '@sveltejs/kit';
-import { hasVisibilityPerms } from '$lib/db/permissions';
+import { hasVisibilityPerms } from '#lib/db/permissions.ts';
 import { withBookHistTitleCte } from '../books/books';
 import { withSeriesHistTitleCte } from '../series/series';
 import { jsonObjectFrom } from 'kysely/helpers/postgres';
-import type { HistoryFilters } from '$lib/server/zod/schema';
+import type { HistoryFilters } from '#lib/server/zod/schema.ts';
 import { ranobeBot } from '../user/ranobebot';
 
 export class DBChanges {
@@ -143,7 +143,7 @@ export class DBChanges {
 				const change = await this.getChanges(itemName, itemId)
 					.orderBy('change.revision', 'desc')
 					.executeTakeFirstOrThrow();
-				error(403, {
+				error(403, 'Forbidden', {
 					dbItemDeleted: {
 						reason: change.comments,
 						title: title,

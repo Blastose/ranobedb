@@ -1,9 +1,9 @@
 <script lang="ts">
-	import BookImage from '$lib/components/book/BookImage.svelte';
-	import BookImageBadge from '$lib/components/book/BookImageBadge.svelte';
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import BookImageContainer from '$lib/components/layout/container/BookImageContainer.svelte';
-	import LinkBox from '$lib/components/layout/db/LinkBox.svelte';
+	import BookImage from '#lib/components/book/BookImage.svelte';
+	import BookImageBadge from '#lib/components/book/BookImageBadge.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
+	import BookImageContainer from '#lib/components/layout/container/BookImageContainer.svelte';
+	import LinkBox from '#lib/components/layout/db/LinkBox.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();

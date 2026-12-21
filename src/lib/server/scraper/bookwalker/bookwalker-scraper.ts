@@ -1,8 +1,8 @@
 import { BookScraper, type BookData } from '../scraper';
 import { scrapeBW } from './scraper';
 import { fromBwApi } from './scraper-api';
-import { db } from '$lib/server/db/db';
-import { scrapedBookDataSchema } from '$lib/server/zod/schema';
+import { db } from '#lib/server/db/db.ts';
+import { scrapedBookDataSchema } from '#lib/server/zod/schema.ts';
 import { z } from 'zod/v4';
 
 export const bookWalkerScraperUrlSchema = z.object({

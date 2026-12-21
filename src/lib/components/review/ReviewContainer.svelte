@@ -1,8 +1,8 @@
 <script lang="ts">
-	import Icon from '$lib/components/icon/Icon.svelte';
-	import DbRouteShell from '$lib/components/layout/db/DBRouteShell.svelte';
-	import type { Nullish } from '$lib/server/zod/schema';
-	import { getBgImageStyle, getThemeContext } from '$lib/stores/themeStore';
+	import Icon from '#lib/components/icon/Icon.svelte';
+	import DbRouteShell from '#lib/components/layout/db/DBRouteShell.svelte';
+	import type { Nullish } from '#lib/server/zod/schema.ts';
+	import { getBgImageStyle, getThemeContext } from '#lib/stores/themeStore.ts';
 
 	interface Props {
 		itemType: 'book' | 'series';

@@ -1,12 +1,13 @@
 <script lang="ts">
-	import type { userReviewSchema } from '$lib/server/zod/schema';
+	import { fromAction } from 'svelte/attachments';
+	import type { userReviewSchema } from '#lib/server/zod/schema.ts';
 	import SuperDebug, { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
-	import SubmitButton from '$lib/components/form/SubmitButton.svelte';
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
+	import SubmitButton from '#lib/components/form/SubmitButton.svelte';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
 	import TextareaFieldMarkdown from '../TextareaFieldMarkdown.svelte';
 	import CheckboxField from '../CheckboxField.svelte';
 	import { Dialog } from 'bits-ui';
-	import Icon from '$lib/components/icon/Icon.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
 	import { fade, fly } from 'svelte/transition';
 	import TextField from '../TextField.svelte';
 
@@ -40,7 +41,12 @@
 <!-- <SuperDebug data={$form} /> -->
 
 <Dialog.Root bind:open>
-	<form method="post" class="mt-2 flex flex-col gap-4" action={actionUrl} use:enhance>
+	<form
+		method="post"
+		class="mt-2 flex flex-col gap-4"
+		action={actionUrl}
+		{@attach fromAction(enhance)}
+	>
 		<h2 class="text-2xl font-bold">{type === 'add' ? 'Submit' : 'Edit'} {itemType} review</h2>
 
 		<div>
@@ -138,7 +144,7 @@
 							<form
 								action={actionUrl}
 								method="post"
-								use:enhance
+								{@attach fromAction(enhance)}
 								class="mt-6 flex justify-end gap-2"
 							>
 								<Dialog.Close type="button" class="btn btn-pad">Cancel</Dialog.Close>

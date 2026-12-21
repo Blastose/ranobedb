@@ -1,7 +1,7 @@
 <script lang="ts">
-	import Cover from '$lib/components/image/Cover.svelte';
-	import Icon from '$lib/components/icon/Icon.svelte';
-	import { getDisplayPrefsContext, getTitleDisplay } from '$lib/display/prefs';
+	import Cover from '#lib/components/image/Cover.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
+	import { getDisplayPrefsContext, getTitleDisplay } from '#lib/display/prefs.ts';
 	import type { PageProps } from '../../../routes/$types';
 
 	let { data }: { data: PageProps['data'] } = $props();

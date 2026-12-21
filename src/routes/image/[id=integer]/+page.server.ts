@@ -1,6 +1,6 @@
-import { db } from '$lib/server/db/db.js';
-import { hasEditPerms } from '$lib/db/permissions.js';
-import { imageContentsSchema } from '$lib/server/zod/schema.js';
+import { db } from '#lib/server/db/db.ts';
+import { hasEditPerms } from '#lib/db/permissions.ts';
+import { imageContentsSchema } from '#lib/server/zod/schema.ts';
 import { error, fail } from '@sveltejs/kit';
 import { superValidate, message } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';

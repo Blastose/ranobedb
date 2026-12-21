@@ -1,15 +1,15 @@
-import { loginSchema, redirectSchema } from '$lib/server/zod/schema';
+import { loginSchema, redirectSchema } from '#lib/server/zod/schema.ts';
 import { fail, redirect } from '@sveltejs/kit';
 import { superValidate, message } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
-import { buildUrlFromRedirect } from '$lib/utils/url.js';
+import { buildUrlFromRedirect } from '#lib/utils/url.ts';
 import { redirect as flashRedirect } from 'sveltekit-flash-message/server';
-import { db } from '$lib/server/db/db.js';
-import { DBUsers } from '$lib/server/db/user/user.js';
-import { validateTurnstile } from '$lib/server/cf.js';
-import { isLimited, loginLimiter } from '$lib/server/rate-limiter/rate-limiter.js';
-import { Lucia } from '$lib/server/lucia/lucia.js';
-import { verifyPasswordHash } from '$lib/server/password/hash.js';
+import { db } from '#lib/server/db/db.ts';
+import { DBUsers } from '#lib/server/db/user/user.ts';
+import { validateTurnstile } from '#lib/server/cf.ts';
+import { isLimited, loginLimiter } from '#lib/server/rate-limiter/rate-limiter.ts';
+import { Lucia } from '#lib/server/lucia/lucia.ts';
+import { verifyPasswordHash } from '#lib/server/password/hash.ts';
 
 export const load = async ({ locals }) => {
 	if (locals.user) {

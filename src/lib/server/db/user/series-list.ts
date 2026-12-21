@@ -7,8 +7,8 @@ import type {
 	UserListSeriesLang,
 } from '../dbTypes';
 import { getToAddAndToRemoveFromArrays } from './list';
-import type { Nullish } from '$lib/server/zod/schema';
-import { db } from '$lib/server/db/db';
+import type { Nullish } from '#lib/server/zod/schema.ts';
+import { db } from '#lib/server/db/db.ts';
 
 export function getUserSeriesLabels(userId: string, all: boolean) {
 	return db

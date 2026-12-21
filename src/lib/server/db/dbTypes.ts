@@ -4,23 +4,23 @@ import {
 	seriesBookTypeArray,
 	tagTypeArray,
 	userListReleaseStatus,
-} from '$lib/db/dbConsts';
-import { releaseFormatArray } from '$lib/db/dbConsts';
-import { dbItemArray } from '$lib/db/dbConsts';
+} from '#lib/db/dbConsts.ts';
+import { releaseFormatArray } from '#lib/db/dbConsts.ts';
+import { dbItemArray } from '#lib/db/dbConsts.ts';
 import {
 	releasePublisherTypeArray,
 	releaseTypeArray,
 	seriesRelTypeArray,
 	seriesStatusArray,
 	staffRolesArray,
-} from '$lib/db/dbConsts';
-import { languagesArray } from '$lib/db/dbConsts';
+} from '#lib/db/dbConsts.ts';
+import { languagesArray } from '#lib/db/dbConsts.ts';
 import type {
 	BehaviorSettings,
 	DisplayPrefs,
 	HomeDisplaySettings,
 	UserListSeriesSettings,
-} from '$lib/server/zod/schema';
+} from '#lib/server/zod/schema.ts';
 import type { ColumnType } from 'kysely';
 
 export type ArrayType<T> = ArrayTypeImpl<T> extends (infer U)[] ? U[] : ArrayTypeImpl<T>;

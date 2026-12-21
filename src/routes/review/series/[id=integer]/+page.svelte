@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { buildImageUrl } from '$lib/components/book/book';
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import ReviewOne from '$lib/components/review/ReviewOne.svelte';
-	import { getDisplayPrefsContext, getTitleDisplay } from '$lib/display/prefs';
+	import { buildImageUrl } from '#lib/components/book/book.ts';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
+	import ReviewOne from '#lib/components/review/ReviewOne.svelte';
+	import { getDisplayPrefsContext, getTitleDisplay } from '#lib/display/prefs.ts';
 
 	let { data } = $props();
 

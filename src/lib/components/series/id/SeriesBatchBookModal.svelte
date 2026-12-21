@@ -1,18 +1,19 @@
 <script lang="ts">
-	import Cover from '$lib/components/image/Cover.svelte';
+	import { fromAction } from 'svelte/attachments';
+	import Cover from '#lib/components/image/Cover.svelte';
 	import { Dialog } from 'bits-ui';
-	import Icon from '$lib/components/icon/Icon.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
 	import { fade, fly } from 'svelte/transition';
-	import type { userListBookBatchSchema } from '$lib/server/zod/schema';
+	import type { userListBookBatchSchema } from '#lib/server/zod/schema.ts';
 	import type { Infer, SuperValidated } from 'sveltekit-superforms';
 	import { superForm } from 'sveltekit-superforms';
-	import SubmitButton from '$lib/components/form/SubmitButton.svelte';
+	import SubmitButton from '#lib/components/form/SubmitButton.svelte';
 	import { tick } from 'svelte';
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
-	import { defaultUserListLabelsArrayAndRemove } from '$lib/db/dbConsts';
-	import TitleDisplay from '$lib/components/display/TitleDisplay.svelte';
-	import type { Series } from '$lib/server/db/series/series';
-	import SelectField from '$lib/components/form/SelectField.svelte';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
+	import { defaultUserListLabelsArrayAndRemove } from '#lib/db/dbConsts.ts';
+	import TitleDisplay from '#lib/components/display/TitleDisplay.svelte';
+	import type { Series } from '#lib/server/db/series/series.ts';
+	import SelectField from '#lib/components/form/SelectField.svelte';
 
 	interface Props {
 		series: Series;
@@ -82,7 +83,7 @@
 										action="/api/i/user/series/{series.id}/batch"
 										method="post"
 										class="flex flex-col gap-4"
-										use:enhance
+										{@attach fromAction(enhance)}
 									>
 										<div class="flex flex-wrap gap-x-4 gap-y-2">
 											<SelectField
@@ -132,10 +133,12 @@
 												</div>
 												<div class="grid grid-cols-1 gap-1 sm:grid-cols-2 md:grid-cols-4">
 													{#each series.books as book}
-														{@const checked = $form.book_ids.includes(book.id)}
+														{const checked = $derived($form.book_ids.includes(book.id))}
 														<button
-															class="book-select-item grid grid-cols-[48px_1fr] gap-2 rounded-md p-2"
-															class:clicked={checked}
+															class={[
+																'book-select-item grid grid-cols-[48px_1fr] gap-2 rounded-md p-2',
+																{ clicked: checked },
+															]}
 															type="button"
 															onclick={() => {
 																$form.book_ids.indexOf(book.id) >= 0
@@ -210,7 +213,7 @@
 															<form
 																action="/api/i/user/series/{series.id}/batch"
 																method="post"
-																use:enhance
+																{@attach fromAction(enhance)}
 																class="mt-6 flex justify-end gap-2"
 															>
 																<Dialog.Close type="button" class="btn btn-pad">Cancel</Dialog.Close

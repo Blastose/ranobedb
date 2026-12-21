@@ -1,11 +1,11 @@
-import { json, type RequestHandler } from '@sveltejs/kit';
-import { db } from '$lib/server/db/db';
+import type { RequestHandler } from '@sveltejs/kit';
+import { db } from '#lib/server/db/db.ts';
 import { sql, type Expression, type SqlBool } from 'kysely';
 import { superValidate } from 'sveltekit-superforms';
-import { searchNameSchema } from '$lib/server/zod/schema';
+import { searchNameSchema } from '#lib/server/zod/schema.ts';
 import { zod4 } from 'sveltekit-superforms/adapters';
-import { withBookTitleCte } from '$lib/server/db/books/books';
-import type { User } from '$lib/server/lucia/lucia';
+import { withBookTitleCte } from '#lib/server/db/books/books.ts';
+import type { User } from '#lib/server/lucia/lucia.ts';
 
 async function getBookByTitle(title: string, titleAsNumber: number, user: User | null) {
 	return await db
@@ -65,11 +65,11 @@ export type ApiBook = Awaited<ReturnType<typeof getBookByTitle>>;
 export const GET: RequestHandler = async ({ url, locals }) => {
 	const form = await superValidate(url.searchParams, zod4(searchNameSchema));
 	if (!form.valid) {
-		return json([]);
+		return Response.json([]);
 	}
 
 	const nameAsNumber = Number(form.data.name);
 	const name = form.data.name;
 	const s = await getBookByTitle(name, nameAsNumber, locals.user);
-	return json(s);
+	return Response.json(s);
 };

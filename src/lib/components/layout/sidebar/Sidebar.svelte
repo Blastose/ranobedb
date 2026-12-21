@@ -1,12 +1,12 @@
 <script lang="ts">
-	import RanobeDb from '$lib/components/layout/RanobeDB.svelte';
+	import RanobeDb from '#lib/components/layout/RanobeDB.svelte';
 	import { page } from '$app/state';
 	import SidebarListItem from './SidebarListItem.svelte';
 	import SidebarSection from './SidebarSection.svelte';
-	import type { User } from '$lib/server/lucia/lucia';
+	import type { User } from '#lib/server/lucia/lucia.ts';
 	import SidebarFormButton from './SidebarFormButton.svelte';
-	import Icon from '$lib/components/icon/Icon.svelte';
-	import { getSidebarStoreContext } from '$lib/stores/sidebarStore';
+	import Icon from '#lib/components/icon/Icon.svelte';
+	import { getSidebarStoreContext } from '#lib/stores/sidebarStore.ts';
 	import Hr from '../Hr.svelte';
 
 	interface Props {
@@ -37,10 +37,8 @@
 
 		node.addEventListener('click', handleAClick);
 
-		return {
-			destroy() {
-				node.removeEventListener('click', handleAClick);
-			},
+		return () => {
+			node.removeEventListener('click', handleAClick);
 		};
 	}
 
@@ -50,7 +48,7 @@
 	}
 </script>
 
-<aside use:watchNavigation class="sidebar thin-scrollbar" class:drawer={isDrawer}>
+<aside {@attach watchNavigation} class={['sidebar thin-scrollbar', { drawer: isDrawer }]}>
 	<div class="flex items-center justify-between">
 		<RanobeDb {user} hideTextWhenWidthSmall={false} />
 		{#if !isDrawer}

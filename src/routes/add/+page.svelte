@@ -1,6 +1,6 @@
 <script lang="ts">
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import LinkBox from '$lib/components/layout/db/LinkBox.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
+	import LinkBox from '#lib/components/layout/db/LinkBox.svelte';
 </script>
 
 <PageTitle title="Add to database" />

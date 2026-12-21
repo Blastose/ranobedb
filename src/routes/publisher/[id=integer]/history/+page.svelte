@@ -1,8 +1,8 @@
 <script lang="ts">
-	import HistoryPaged from '$lib/components/history/HistoryPaged.svelte';
-	import NoIndex from '$lib/components/layout/NoIndex.svelte';
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import { getDisplayPrefsContext, getNameDisplay } from '$lib/display/prefs.js';
+	import HistoryPaged from '#lib/components/history/HistoryPaged.svelte';
+	import NoIndex from '#lib/components/layout/NoIndex.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
+	import { getDisplayPrefsContext, getNameDisplay } from '#lib/display/prefs.ts';
 
 	let { data } = $props();
 

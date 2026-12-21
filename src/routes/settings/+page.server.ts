@@ -1,8 +1,8 @@
 import { superValidate, type Infer, type SuperValidated } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
-import { db } from '$lib/server/db/db.js';
-import { DBUsers } from '$lib/server/db/user/user.js';
-import { defaultUserListSeriesSettings, type SettingsTab } from '$lib/db/dbConsts.js';
+import { db } from '#lib/server/db/db.ts';
+import { DBUsers } from '#lib/server/db/user/user.ts';
+import { defaultUserListSeriesSettings, type SettingsTab } from '#lib/db/dbConsts.ts';
 import {
 	changeEmailSchema,
 	deleteAccountSchema,
@@ -19,7 +19,7 @@ import {
 	userListSeriesSettingsSchema,
 	usernameSchema,
 	verifyEmailSchema,
-} from '$lib/server/zod/schema.js';
+} from '#lib/server/zod/schema.ts';
 import { username, password, delete_account } from './actions/account';
 import { displayprefs, homedisplaysettings, privacysettings } from './actions/display';
 import { behaviorprefs } from './actions/behavior';

@@ -1,4 +1,4 @@
-import { DateNumber, DateNumberGenerator } from '$lib/components/form/release/releaseDate';
+import { DateNumber, DateNumberGenerator } from '#lib/components/form/release/releaseDate.ts';
 import {
 	accountDeletionPhrase,
 	booksUserListSortArray,
@@ -24,14 +24,14 @@ import {
 	tagTypeArray,
 	userListReleaseStatus,
 	userListStatus,
-} from '$lib/db/dbConsts';
-import { releaseFormatArray } from '$lib/db/dbConsts';
-import { publisherRelTypeArray } from '$lib/db/dbConsts';
-import { languagesArray } from '$lib/db/dbConsts';
+} from '#lib/db/dbConsts.ts';
+import { releaseFormatArray } from '#lib/db/dbConsts.ts';
+import { publisherRelTypeArray } from '#lib/db/dbConsts.ts';
+import { languagesArray } from '#lib/db/dbConsts.ts';
 import { z } from 'zod/v4';
 import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
-import { defaultUserListLabelsArray } from '$lib/db/dbConsts';
+import { defaultUserListLabelsArray } from '#lib/db/dbConsts.ts';
 
 dayjs.extend(customParseFormat);
 

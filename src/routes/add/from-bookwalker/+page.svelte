@@ -1,11 +1,11 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import NoIndex from '$lib/components/layout/NoIndex.svelte';
-	import UrlInput from '$lib/components/form/scraper/UrlInput.svelte';
-	import ScraperForm from '$lib/components/form/scraper/ScraperForm.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
+	import NoIndex from '#lib/components/layout/NoIndex.svelte';
+	import UrlInput from '#lib/components/form/scraper/UrlInput.svelte';
+	import ScraperForm from '#lib/components/form/scraper/ScraperForm.svelte';
 	import type { SuperValidated, Infer } from 'sveltekit-superforms';
-	import type { scrapedBookDataSchema } from '$lib/server/zod/schema';
+	import type { scrapedBookDataSchema } from '#lib/server/zod/schema.ts';
 
 	let {
 		data,

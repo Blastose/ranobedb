@@ -1,10 +1,10 @@
 <script lang="ts">
-	import NoIndex from '$lib/components/layout/NoIndex.svelte';
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
+	import NoIndex from '#lib/components/layout/NoIndex.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
 	import { page } from '$app/state';
-	import TitleDisplay from '$lib/components/display/TitleDisplay.svelte';
-	import Cover from '$lib/components/image/Cover.svelte';
-	import Icon from '$lib/components/icon/Icon.svelte';
+	import TitleDisplay from '#lib/components/display/TitleDisplay.svelte';
+	import Cover from '#lib/components/image/Cover.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
 
 	let { data } = $props();
 
@@ -36,10 +36,14 @@
 		>
 		<div class="flex justify-between">
 			<p>
-				<a class="link" href={buildLink(data.prevMonth, page.url)}>{'<-'} Previous month</a>
+				<a class="link" href={buildLink(data.prevMonth, new URL(page.url.href))}
+					>{'<-'} Previous month</a
+				>
 			</p>
 			<p>
-				<a class="link" href={buildLink(data.nextMonth, page.url)}>Next month {'->'}</a>
+				<a class="link" href={buildLink(data.nextMonth, new URL(page.url.href))}
+					>Next month {'->'}</a
+				>
 			</p>
 		</div>
 	</div>

@@ -1,13 +1,13 @@
 <script lang="ts">
-	import BookImage from '$lib/components/book/BookImage.svelte';
-	import BookImageBadge from '$lib/components/book/BookImageBadge.svelte';
-	import ReleaseTitleDisplay from '$lib/components/display/ReleaseTitleDisplay.svelte';
-	import { DateNumber } from '$lib/components/form/release/releaseDate';
-	import BookImageContainer from '$lib/components/layout/container/BookImageContainer.svelte';
-	import PaginationContainer from '$lib/components/pagination/PaginationContainer.svelte';
-	import Tabs from '$lib/components/tabs/Tabs.svelte';
-	import { publisherTabs, publisherTabsIconsMap } from '$lib/db/dbConsts';
-	import type { PublisherWorks } from '$lib/server/db/publishers/publishers';
+	import BookImage from '#lib/components/book/BookImage.svelte';
+	import BookImageBadge from '#lib/components/book/BookImageBadge.svelte';
+	import ReleaseTitleDisplay from '#lib/components/display/ReleaseTitleDisplay.svelte';
+	import { DateNumber } from '#lib/components/form/release/releaseDate.ts';
+	import BookImageContainer from '#lib/components/layout/container/BookImageContainer.svelte';
+	import PaginationContainer from '#lib/components/pagination/PaginationContainer.svelte';
+	import Tabs from '#lib/components/tabs/Tabs.svelte';
+	import { publisherTabs, publisherTabsIconsMap } from '#lib/db/dbConsts.ts';
+	import type { PublisherWorks } from '#lib/server/db/publishers/publishers.ts';
 
 	interface Props {
 		publisherId: number;

@@ -1,11 +1,11 @@
 import type { z } from 'zod/v4';
 import type { User } from '../lucia/lucia';
-import { DBBookActions } from '$lib/server/db/books/actions';
-import { DBPublisherActions } from '$lib/server/db/publishers/actions';
-import { DBReleaseActions } from '$lib/server/db/releases/actions';
-import { DBStaffActions } from '$lib/server/db/staff/actions';
-import { DBSeriesActions } from '$lib/server/db/series/actions';
-import { DBPublishers } from '$lib/server/db/publishers/publishers';
+import { DBBookActions } from '#lib/server/db/books/actions.ts';
+import { DBPublisherActions } from '#lib/server/db/publishers/actions.ts';
+import { DBReleaseActions } from '#lib/server/db/releases/actions.ts';
+import { DBStaffActions } from '#lib/server/db/staff/actions.ts';
+import { DBSeriesActions } from '#lib/server/db/series/actions.ts';
+import { DBPublishers } from '#lib/server/db/publishers/publishers.ts';
 import { db } from '../db/db';
 import {
 	bookSchema,

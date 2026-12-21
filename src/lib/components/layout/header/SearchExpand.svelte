@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { onNavigate } from '$app/navigation';
-	import Icon from '$lib/components/icon/Icon.svelte';
-	import { clickOutside } from '$lib/utils/actions';
-	import { search } from '$lib/components/layout/header/search.js';
+	import Icon from '#lib/components/icon/Icon.svelte';
+	import { clickOutside } from '#lib/utils/actions.ts';
+	import { search } from '#lib/components/layout/header/search.ts';
 	import { fly } from 'svelte/transition';
-	import TitleDisplay from '$lib/components/display/TitleDisplay.svelte';
-	import { DateNumber } from '$lib/components/form/release/releaseDate';
-	import NameDisplay from '$lib/components/display/NameDisplay.svelte';
+	import TitleDisplay from '#lib/components/display/TitleDisplay.svelte';
+	import { DateNumber } from '#lib/components/form/release/releaseDate.ts';
+	import NameDisplay from '#lib/components/display/NameDisplay.svelte';
 	import { onMount } from 'svelte';
-	import Cover from '$lib/components/image/Cover.svelte';
+	import Cover from '#lib/components/image/Cover.svelte';
 
 	let debounceTimer: ReturnType<typeof setTimeout>;
 	let searchController: AbortController | undefined;
@@ -92,7 +92,11 @@
 		searchInput.focus();
 	}
 
-	onNavigate(closeSearch);
+	onNavigate(({ shallow }) => {
+		if (shallow) return;
+
+		closeSearch();
+	});
 
 	onMount(() => {
 		updateSearchPosition();
@@ -118,14 +122,12 @@
 <svelte:window onresize={updateSearchPosition} />
 
 <div
-	class="search-input-slot"
+	class={['search-input-slot', { expanded: isSearchOpen }]}
 	bind:this={searchSlot}
-	class:expanded={isSearchOpen}
 	style:--search-left="{searchLeft}px"
-	use:clickOutside
+	{@attach clickOutside(closeSearch)}
 	onfocusin={openSearch}
 	onfocusout={handleFocusOut}
-	onoutclick={closeSearch}
 >
 	<div class="search-input-container">
 		<input
@@ -143,9 +145,9 @@
 			<Icon name="search" />
 		</div>
 		{#if inputValue}
-			<button class="absolute right-0 top-0 p-2" aria-label="Clear input" onclick={clearInput}>
-				<Icon name="close"></Icon>
-			</button>
+			<button class="absolute right-0 top-0 p-2" aria-label="Clear input" onclick={clearInput}
+				><Icon name="close" /></button
+			>
 		{/if}
 	</div>
 	{#if isSearchOpen && inputValue}
@@ -195,10 +197,11 @@
 										{/key}
 									{/if}
 									<div class="flex flex-col text-sm sm:text-base">
-										<p class="line-clamp-2 font-bold">
-											<TitleDisplay obj={book} />
+										<p class="line-clamp-2 font-bold"><TitleDisplay obj={book} /></p>
+
+										<p>
+											{new DateNumber(book.c_release_date).getDateFormatted()}
 										</p>
-										<p>{new DateNumber(book.c_release_date).getDateFormatted()}</p>
 									</div>
 								</a>
 							{/each}
@@ -220,10 +223,11 @@
 										{/key}
 									{/if}
 									<div class="flex flex-col text-sm sm:text-base">
-										<p class="line-clamp-2 font-bold">
-											<NameDisplay obj={release} />
+										<p class="line-clamp-2 font-bold"><NameDisplay obj={release} /></p>
+
+										<p>
+											{new DateNumber(release.release_date).getDateFormatted()}
 										</p>
-										<p>{new DateNumber(release.release_date).getDateFormatted()}</p>
 									</div>
 								</a>
 							{/each}
@@ -268,7 +272,8 @@
 					{/if}
 				{:else}
 					<p class="flex items-center gap-2">
-						<Icon class="animate-spin" name="loading"></Icon>Loading...
+						<Icon class="animate-spin" name="loading" />
+						Loading...
 					</p>
 				{/if}
 			</div>

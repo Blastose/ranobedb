@@ -2,8 +2,8 @@ import { fail } from '@sveltejs/kit';
 import type { Actions } from './$types';
 import { superValidate, message } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
-import { userListPublisherSchema } from '$lib/server/zod/schema';
-import { db } from '$lib/server/db/db';
+import { userListPublisherSchema } from '#lib/server/zod/schema.ts';
+import { db } from '#lib/server/db/db.ts';
 
 export const actions = {
 	default: async ({ params, request, locals }) => {

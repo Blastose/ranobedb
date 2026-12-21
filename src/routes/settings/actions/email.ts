@@ -1,23 +1,23 @@
-import { ORIGIN } from '$env/static/private';
+import { ORIGIN } from '$app/env/private';
 import { fail, message, superValidate } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
-import { db } from '$lib/server/db/db.js';
-import { DBUsers } from '$lib/server/db/user/user.js';
-import { EmailVerification } from '$lib/server/email/email.js';
-import { getMode } from '$lib/mode/mode.js';
+import { db } from '#lib/server/db/db.ts';
+import { DBUsers } from '#lib/server/db/user/user.ts';
+import { EmailVerification } from '#lib/server/email/email.ts';
+import { getMode } from '#lib/mode/mode.ts';
 import {
 	changeEmailLimiter,
 	isLimited,
 	sendVerificationCodelimiter,
 	verifyCodeLimiter,
-} from '$lib/server/rate-limiter/rate-limiter.js';
-import { verifyPasswordHash } from '$lib/server/password/hash.js';
-import { validateTurnstile } from '$lib/server/cf.js';
+} from '#lib/server/rate-limiter/rate-limiter.ts';
+import { verifyPasswordHash } from '#lib/server/password/hash.ts';
+import { validateTurnstile } from '#lib/server/cf.ts';
 import {
 	changeEmailSchema,
 	sendEmailVerificationSchema,
 	verifyEmailSchema,
-} from '$lib/server/zod/schema.js';
+} from '#lib/server/zod/schema.ts';
 import type { RequestEvent } from '../$types';
 
 export const sendemailverificationcode = async (event: RequestEvent) => {

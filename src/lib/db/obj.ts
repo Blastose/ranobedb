@@ -1,8 +1,8 @@
-import type { BookEdit, BookHistEdit } from '$lib/server/db/books/books';
-import type { PublisherEdit } from '$lib/server/db/publishers/publishers';
-import type { ReleaseEdit } from '$lib/server/db/releases/releases';
-import type { SeriesEdit } from '$lib/server/db/series/series';
-import type { StaffEdit } from '$lib/server/db/staff/staff';
+import type { BookEdit, BookHistEdit } from '#lib/server/db/books/books.ts';
+import type { PublisherEdit } from '#lib/server/db/publishers/publishers.ts';
+import type { ReleaseEdit } from '#lib/server/db/releases/releases.ts';
+import type { SeriesEdit } from '#lib/server/db/series/series.ts';
+import type { StaffEdit } from '#lib/server/db/staff/staff.ts';
 
 function deleteObjKey<T extends Record<K, unknown>, K extends keyof T>(obj: T, key: K) {
 	delete obj[key];

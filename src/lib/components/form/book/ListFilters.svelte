@@ -1,17 +1,18 @@
 <script lang="ts">
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
+	import { fromAction } from 'svelte/attachments';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
 	import { superForm, type Infer, type SuperValidated, formFieldProxy } from 'sveltekit-superforms';
-	import SubmitButton from '$lib/components/form/SubmitButton.svelte';
+	import SubmitButton from '#lib/components/form/SubmitButton.svelte';
 	import { Dialog } from 'bits-ui';
-	import Icon from '$lib/components/icon/Icon.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
 	import { fade, fly } from 'svelte/transition';
 	import { tick } from 'svelte';
-	import type { listFiltersSchema, SavedFilterEntry } from '$lib/server/zod/schema';
+	import type { listFiltersSchema, SavedFilterEntry } from '#lib/server/zod/schema.ts';
 	import HiddenInput from '../HiddenInput.svelte';
-	import { defaultFilterName } from '$lib/db/dbConsts';
+	import { defaultFilterName } from '#lib/db/dbConsts.ts';
 	import TextField from '../TextField.svelte';
 	import { invalidateAll } from '$app/navigation';
-	import Hr from '$lib/components/layout/Hr.svelte';
+	import Hr from '#lib/components/layout/Hr.svelte';
 
 	interface Props {
 		searchParams: SuperValidated<Infer<typeof listFiltersSchema>>;
@@ -188,7 +189,7 @@
 								<form
 									action="/api/i/user/filters"
 									method="post"
-									use:enhance
+									{@attach fromAction(enhance)}
 									class="flex flex-col gap-2"
 								>
 									<HiddenInput name="filters" value={searchParams.data.filters} />

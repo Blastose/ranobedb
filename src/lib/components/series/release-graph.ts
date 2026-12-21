@@ -1,7 +1,7 @@
-import { DateNumber } from '$lib/components/form/release/releaseDate';
-import { groupBy } from '$lib/db/array';
-import { languageNames } from '$lib/db/dbConsts';
-import type { Image, Language } from '$lib/server/db/dbTypes';
+import { DateNumber } from '#lib/components/form/release/releaseDate.ts';
+import { groupBy } from '#lib/db/array.ts';
+import { languageNames } from '#lib/db/dbConsts.ts';
+import type { Image, Language } from '#lib/server/db/dbTypes.ts';
 import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
 import utc from 'dayjs/plugin/utc';

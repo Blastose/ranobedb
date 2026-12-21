@@ -1,9 +1,9 @@
-import { error, json, type RequestEvent, type RequestHandler } from '@sveltejs/kit';
-import { userListSeriesSchema } from '$lib/server/zod/schema';
+import { error, type RequestEvent, type RequestHandler } from '@sveltejs/kit';
+import { userListSeriesSchema } from '#lib/server/zod/schema.ts';
 import * as z from 'zod';
-import { db } from '$lib/server/db/db';
-import { defaultUserListLabelsMap } from '$lib/db/dbConsts';
-import { DBSeriesListActions } from '$lib/server/db/user/series-list';
+import { db } from '#lib/server/db/db.ts';
+import { defaultUserListLabelsMap } from '#lib/db/dbConsts.ts';
+import { DBSeriesListActions } from '#lib/server/db/user/series-list.ts';
 
 const apiUserListSeriesSchema = userListSeriesSchema.omit({
 	type: true,
@@ -39,7 +39,7 @@ async function addOrEditUserListSeries(event: RequestEvent) {
 	const validatedBody = apiUserListSeriesSchema.safeParse(body);
 	if (!validatedBody.success) {
 		// cant use error() here because treeifyError doesnt satisfy Error
-		return json(z.treeifyError(validatedBody.error), { status: 400 });
+		return Response.json(z.treeifyError(validatedBody.error), { status: 400 });
 	}
 
 	const data = validatedBody.data;
@@ -113,7 +113,7 @@ async function addOrEditUserListSeries(event: RequestEvent) {
 			score: data.score ? data.score * 10 : data.score,
 		});
 	}
-	return json({ success: true, action: existingUserSeries ? 'edit' : 'add' });
+	return Response.json({ success: true, action: existingUserSeries ? 'edit' : 'add' });
 }
 
 async function deleteUserSeries(event: RequestEvent) {
@@ -136,7 +136,7 @@ async function deleteUserSeries(event: RequestEvent) {
 		remove_all: true,
 	});
 
-	return json({ success: true });
+	return Response.json({ success: true });
 }
 
 export const PUT: RequestHandler = addOrEditUserListSeries;

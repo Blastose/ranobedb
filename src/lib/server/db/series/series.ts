@@ -1,12 +1,12 @@
 import { jsonArrayFrom, jsonObjectFrom } from 'kysely/helpers/postgres';
 import { type InferResult, type ExpressionBuilder, expressionBuilder, Kysely } from 'kysely';
 import { titleSelection } from '../titleSelection';
-import { RanobeDB } from '$lib/server/db/db';
-import type { DB } from '$lib/server/db/dbTypes';
-import { type LanguagePriority } from '$lib/server/zod/schema';
-import { defaultLangPrio, type UserListStatus } from '$lib/db/dbConsts';
+import { RanobeDB } from '#lib/server/db/db.ts';
+import type { DB } from '#lib/server/db/dbTypes.ts';
+import { type LanguagePriority } from '#lib/server/zod/schema.ts';
+import { defaultLangPrio, type UserListStatus } from '#lib/db/dbConsts.ts';
 import { withBookTitleCte } from '../books/books';
-import type { User } from '$lib/server/lucia/lucia';
+import type { User } from '#lib/server/lucia/lucia.ts';
 import { seriesSearch } from './search';
 
 function titleCaseBuilder(

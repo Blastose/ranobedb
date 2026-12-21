@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { buildImageUrl } from '$lib/components/book/book';
-	import ReviewForm from '$lib/components/form/review/ReviewForm.svelte';
-	import DbRouteShell from '$lib/components/layout/db/DBRouteShell.svelte';
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import { getDisplayPrefsContext, getTitleDisplay } from '$lib/display/prefs';
-	import { getBgImageStyle, getThemeContext } from '$lib/stores/themeStore';
+	import { buildImageUrl } from '#lib/components/book/book.ts';
+	import ReviewForm from '#lib/components/form/review/ReviewForm.svelte';
+	import DbRouteShell from '#lib/components/layout/db/DBRouteShell.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
+	import { getDisplayPrefsContext, getTitleDisplay } from '#lib/display/prefs.ts';
+	import { getBgImageStyle, getThemeContext } from '#lib/stores/themeStore.ts';
 
 	let { data } = $props();
 

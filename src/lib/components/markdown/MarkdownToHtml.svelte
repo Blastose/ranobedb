@@ -18,18 +18,16 @@
 		spoilerTextElements.forEach((element) => {
 			element.addEventListener('click', addRevealedClass);
 		});
-		return {
-			destroy() {
-				spoilerTextElements.forEach((element) => {
-					element.removeEventListener('click', addRevealedClass);
-				});
-			},
+		return () => {
+			spoilerTextElements.forEach((element) => {
+				element.removeEventListener('click', addRevealedClass);
+			});
 		};
 	}
 
 	let html = $derived(converter(markdown, type));
 </script>
 
-<div class="markdown" class:singleline={type === 'singleline'} use:revealSpoilers>
+<div class={['markdown', { singleline: type === 'singleline' }]} {@attach revealSpoilers}>
 	{@html html}
 </div>

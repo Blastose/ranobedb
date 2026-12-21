@@ -1,5 +1,5 @@
 import { jsonArrayFrom, jsonObjectFrom } from 'kysely/helpers/postgres';
-import type { LanguagePriority, SeriesGraphFilters } from '$lib/server/zod/schema';
+import type { LanguagePriority, SeriesGraphFilters } from '#lib/server/zod/schema.ts';
 import { withBookTitleCte } from '../books/books';
 import { db } from '../db';
 import type { Language } from '../dbTypes';

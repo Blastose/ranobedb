@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { staffSchema } from '$lib/server/zod/schema';
+	import type { staffSchema } from '#lib/server/zod/schema.ts';
 	import { type SuperForm, arrayProxy, type Infer } from 'sveltekit-superforms';
 
 	interface Props {
@@ -54,11 +54,10 @@
 								<span>Name (in original script)</span>
 								<input
 									name="name"
-									class="input"
+									class={['input', { error: $valueErrors[i]?.name }]}
 									type="text"
 									placeholder="Name"
 									bind:value={$values[i].name}
-									class:error={$valueErrors[i]?.name}
 									aria-invalid={$valueErrors[i]?.name ? 'true' : undefined}
 								/>
 							</label>
@@ -71,11 +70,10 @@
 								<span>Romanization</span>
 								<input
 									name="romaji"
-									class="input"
+									class={['input', { error: $valueErrors[i]?.romaji }]}
 									type="text"
 									placeholder="Romanization"
 									bind:value={$values[i].romaji}
-									class:error={$valueErrors[i]?.romaji}
 									aria-invalid={$valueErrors[i]?.romaji ? 'true' : undefined}
 								/>
 							</label>
@@ -98,8 +96,10 @@
 							<span class="invisible">Hidden for padding</span>
 							<button
 								disabled={Boolean($values[i].ref_book_id) || $values[i].main_alias}
-								class="sub-btn h-fit"
-								class:loading={Boolean($values[i].ref_book_id) || $values[i].main_alias}
+								class={[
+									'sub-btn h-fit',
+									{ loading: Boolean($values[i].ref_book_id) || $values[i].main_alias },
+								]}
 								type="button"
 								onclick={() => {
 									handleRemoveAlias(i);

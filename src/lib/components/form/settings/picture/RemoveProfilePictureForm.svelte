@@ -1,13 +1,14 @@
 <script lang="ts">
-	import type { removeProfilePictureSchema } from '$lib/server/zod/schema';
+	import { fromAction } from 'svelte/attachments';
+	import type { removeProfilePictureSchema } from '#lib/server/zod/schema.ts';
 	import { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
-	import SubmitButton from '$lib/components/form/SubmitButton.svelte';
-	import Hr from '$lib/components/layout/Hr.svelte';
+	import SubmitButton from '#lib/components/form/SubmitButton.svelte';
+	import Hr from '#lib/components/layout/Hr.svelte';
 	import { Dialog } from 'bits-ui';
 	import { fade, fly } from 'svelte/transition';
 	import { tick } from 'svelte';
-	import Icon from '$lib/components/icon/Icon.svelte';
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
+	import Icon from '#lib/components/icon/Icon.svelte';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
 
 	interface Props {
 		removeProfilePictureForm: SuperValidated<Infer<typeof removeProfilePictureSchema>>;
@@ -82,7 +83,7 @@
 									<form
 										action="?/removeprofilepicture"
 										method="post"
-										use:enhance
+										{@attach fromAction(enhance)}
 										class="mt-6 flex justify-end gap-2"
 									>
 										<Dialog.Close type="button" class="btn btn-pad">Cancel</Dialog.Close>

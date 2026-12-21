@@ -1,15 +1,15 @@
-import { DBChanges } from '$lib/server/db/change/change.js';
-import { hasVisibilityPerms } from '$lib/db/permissions';
+import { DBChanges } from '#lib/server/db/change/change.ts';
+import { hasVisibilityPerms } from '#lib/db/permissions.ts';
 import { error, redirect } from '@sveltejs/kit';
-import { getCurrentVisibilityStatus } from '$lib/server/db/dbHelpers.js';
-import { DBPublishers } from '$lib/server/db/publishers/publishers.js';
-import { type Diff } from '$lib/components/history/utils.js';
-import { db } from '$lib/server/db/db.js';
-import { getDisplayPrefsUser } from '$lib/display/prefs.js';
+import { getCurrentVisibilityStatus } from '#lib/server/db/dbHelpers.ts';
+import { DBPublishers } from '#lib/server/db/publishers/publishers.ts';
+import { type Diff } from '#lib/components/history/utils.ts';
+import { db } from '#lib/server/db/db.ts';
+import { getDisplayPrefsUser } from '#lib/display/prefs.ts';
 import { superValidate } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
-import { pageSchema, publisherTabsSchema } from '$lib/server/zod/schema.js';
-import { getPublisherDiffs } from '$lib/server/db/publishers/diff.js';
+import { pageSchema, publisherTabsSchema } from '#lib/server/zod/schema.ts';
+import { getPublisherDiffs } from '#lib/server/db/publishers/diff.ts';
 
 export const load = async ({ params, locals, url }) => {
 	const page = await superValidate(url, zod4(pageSchema));

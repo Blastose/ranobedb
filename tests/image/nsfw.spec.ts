@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { Kysely, PostgresDialect } from 'kysely';
 import pkg from 'pg';
 const { Pool } = pkg;
-import type { DB } from '$lib/server/db/dbTypes';
+import type { DB } from '#lib/server/db/dbTypes.ts';
 import dotenv from 'dotenv';
 
 dotenv.config({ path: '.env.testing' });

@@ -1,11 +1,11 @@
 <script lang="ts">
-	import BookImage from '$lib/components/book/BookImage.svelte';
-	import BookImageBadge from '$lib/components/book/BookImageBadge.svelte';
-	import BookImageContainer from '$lib/components/layout/container/BookImageContainer.svelte';
-	import PaginationContainer from '$lib/components/pagination/PaginationContainer.svelte';
-	import Tabs from '$lib/components/tabs/Tabs.svelte';
-	import { staffTabs, staffTabsIconsMap } from '$lib/db/dbConsts';
-	import type { StaffWorks } from '$lib/server/db/staff/staff';
+	import BookImage from '#lib/components/book/BookImage.svelte';
+	import BookImageBadge from '#lib/components/book/BookImageBadge.svelte';
+	import BookImageContainer from '#lib/components/layout/container/BookImageContainer.svelte';
+	import PaginationContainer from '#lib/components/pagination/PaginationContainer.svelte';
+	import Tabs from '#lib/components/tabs/Tabs.svelte';
+	import { staffTabs, staffTabsIconsMap } from '#lib/db/dbConsts.ts';
+	import type { StaffWorks } from '#lib/server/db/staff/staff.ts';
 
 	interface Props {
 		staffId: number;

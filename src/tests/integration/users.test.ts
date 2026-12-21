@@ -1,10 +1,10 @@
 import { describe, it, expect, beforeAll } from 'vitest';
-import { clearDatabase, db, initDatabase } from './test-setup';
-import { DBUsers } from '$lib/server/db/user/user';
-import { DBListActions } from '$lib/server/db/user/list';
-import { DBBookActions } from '$lib/server/db/books/actions';
-import { DBChanges } from '$lib/server/db/change/change';
-import { deletedUser } from '$lib/server/db/user/ranobebot';
+import { clearDatabase, db, initDatabase } from './test-setup.ts';
+import { DBUsers } from '#lib/server/db/user/user.ts';
+import { DBListActions } from '#lib/server/db/user/list.ts';
+import { DBBookActions } from '#lib/server/db/books/actions.ts';
+import { DBChanges } from '#lib/server/db/change/change.ts';
+import { deletedUser } from '#lib/server/db/user/ranobebot.ts';
 
 beforeAll(async () => {
 	await clearDatabase(db);

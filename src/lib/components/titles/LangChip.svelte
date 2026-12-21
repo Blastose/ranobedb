@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Language } from '$lib/server/db/dbTypes';
+	import type { Language } from '#lib/server/db/dbTypes.ts';
 
 	interface Props {
 		lang: Language;

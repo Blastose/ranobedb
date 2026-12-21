@@ -4,7 +4,7 @@
 </script>
 
 <script lang="ts" generics="T extends Rec">
-	import { buildLink, type LinkBeforeAfter } from '$lib/components/db-links/db-ext-links';
+	import { buildLink, type LinkBeforeAfter } from '#lib/components/db-links/db-ext-links.ts';
 	import { formFieldProxy, type SuperForm, type FormPathLeaves } from 'sveltekit-superforms';
 
 	interface Props {
@@ -53,9 +53,7 @@
 					name={field}
 					{placeholder}
 					{disabled}
-					class="input"
-					class:reset-padding={resetPadding}
-					class:error={$errors}
+					class={['input', { 'reset-padding': resetPadding, error: $errors }]}
 					aria-invalid={$errors ? 'true' : undefined}
 					bind:value={$value}
 					{...$constraints}
@@ -67,9 +65,7 @@
 					name={field}
 					{placeholder}
 					{disabled}
-					class="input"
-					class:reset-padding={resetPadding}
-					class:error={$errors}
+					class={['input', { 'reset-padding': resetPadding, error: $errors }]}
 					aria-invalid={$errors ? 'true' : undefined}
 					bind:value={$value}
 					{...$constraints}

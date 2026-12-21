@@ -1,16 +1,16 @@
-import { getDisplayPrefsUser, getNameDisplay } from '$lib/display/prefs.js';
-import { DBChanges } from '$lib/server/db/change/change.js';
-import { db } from '$lib/server/db/db.js';
-import { paginationBuilderExecuteWithCount } from '$lib/server/db/dbHelpers.js';
-import type { Language, ReleaseFormat } from '$lib/server/db/dbTypes.js';
-import { DBStaff, type StaffWorks } from '$lib/server/db/staff/staff';
-import { DBUsers } from '$lib/server/db/user/user';
+import { getDisplayPrefsUser, getNameDisplay } from '#lib/display/prefs.ts';
+import { DBChanges } from '#lib/server/db/change/change.ts';
+import { db } from '#lib/server/db/db.ts';
+import { paginationBuilderExecuteWithCount } from '#lib/server/db/dbHelpers.ts';
+import type { Language, ReleaseFormat } from '#lib/server/db/dbTypes.ts';
+import { DBStaff, type StaffWorks } from '#lib/server/db/staff/staff.ts';
+import { DBUsers } from '#lib/server/db/user/user.ts';
 import {
 	pageSchema,
 	staffTabsSchema,
 	userListStaffSchema,
 	type UserListFormType,
-} from '$lib/server/zod/schema.js';
+} from '#lib/server/zod/schema.ts';
 import { error } from '@sveltejs/kit';
 import { jsonArrayFrom } from 'kysely/helpers/postgres';
 import { superValidate } from 'sveltekit-superforms';

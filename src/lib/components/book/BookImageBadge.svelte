@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { defaultUserListLabelsArray } from '$lib/db/dbConsts';
-	import { getDisplayPrefsContext } from '$lib/display/prefs';
+	import { defaultUserListLabelsArray } from '#lib/db/dbConsts.ts';
+	import { getDisplayPrefsContext } from '#lib/display/prefs.ts';
 	import Icon from '../icon/Icon.svelte';
 	import ReadingListBadge from './ReadingListBadge.svelte';
 

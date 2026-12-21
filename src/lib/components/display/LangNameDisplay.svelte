@@ -1,8 +1,8 @@
 <script lang="ts">
-	import LangFlag from '$lib/components/titles/LangFlag.svelte';
-	import NameDisplay from '$lib/components/display/NameDisplay.svelte';
-	import type { Language } from '$lib/server/db/dbTypes';
-	import type { NameDisplay as NameDisplayType } from '$lib/display/prefs';
+	import LangFlag from '#lib/components/titles/LangFlag.svelte';
+	import NameDisplay from '#lib/components/display/NameDisplay.svelte';
+	import type { Language } from '#lib/server/db/dbTypes.ts';
+	import type { NameDisplay as NameDisplayType } from '#lib/display/prefs.ts';
 
 	interface Props {
 		lang: Language;

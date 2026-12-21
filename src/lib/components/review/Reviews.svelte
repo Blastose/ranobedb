@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { BookReview } from '$lib/server/db/reviews/reviews';
-	import type { Nullish } from '$lib/server/zod/schema';
+	import type { BookReview } from '#lib/server/db/reviews/reviews.ts';
+	import type { Nullish } from '#lib/server/zod/schema.ts';
 	import ReviewContainer from './ReviewContainer.svelte';
 	import ReviewsList from './ReviewsList.svelte';
 

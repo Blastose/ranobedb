@@ -1,8 +1,7 @@
-import { DBBooks } from '$lib/server/db/books/books';
+import { DBBooks } from '#lib/server/db/books/books.ts';
 import { error } from '@sveltejs/kit';
-import { db } from '$lib/server/db/db.js';
+import { db } from '#lib/server/db/db.ts';
 import type { RequestHandler } from './$types';
-import { json } from '@sveltejs/kit';
 
 export const GET: RequestHandler = async ({ params, locals }) => {
 	const id = params.id;
@@ -26,5 +25,5 @@ export const GET: RequestHandler = async ({ params, locals }) => {
 		},
 	};
 
-	return json(rep);
+	return Response.json(rep);
 };

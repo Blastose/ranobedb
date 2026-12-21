@@ -1,6 +1,6 @@
-import { getNameDisplay, getReleaseTitleDisplay, getTitleDisplay } from '$lib/display/prefs';
-import type { Change } from '$lib/server/db/change/change';
-import type { DisplayPrefs } from '$lib/server/zod/schema';
+import { getNameDisplay, getReleaseTitleDisplay, getTitleDisplay } from '#lib/display/prefs.ts';
+import type { Change } from '#lib/server/db/change/change.ts';
+import type { DisplayPrefs } from '#lib/server/zod/schema.ts';
 import type { DbItem } from '../server/db/dbTypes';
 
 type DbItemPrefix = 'b' | 's' | 'st' | 'p' | 'r';

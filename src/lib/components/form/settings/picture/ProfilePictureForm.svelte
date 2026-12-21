@@ -1,14 +1,15 @@
 <script lang="ts">
-	import type { profilePictureSchema } from '$lib/server/zod/schema';
+	import { fromAction } from 'svelte/attachments';
+	import type { profilePictureSchema } from '#lib/server/zod/schema.ts';
 	import SuperDebug, {
 		fileProxy,
 		superForm,
 		type Infer,
 		type SuperValidated,
 	} from 'sveltekit-superforms';
-	import SubmitButton from '$lib/components/form/SubmitButton.svelte';
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
-	import { buildAvatarImageUrl } from '$lib/components/book/book';
+	import SubmitButton from '#lib/components/form/SubmitButton.svelte';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
+	import { buildAvatarImageUrl } from '#lib/components/book/book.ts';
 
 	interface Props {
 		profilePictureForm: SuperValidated<Infer<typeof profilePictureSchema>>;
@@ -49,7 +50,7 @@
 		class="flex flex-col gap-4"
 		enctype="multipart/form-data"
 		action="?/profilepicture"
-		use:enhance
+		{@attach fromAction(enhance)}
 	>
 		<div class="flex flex-col gap-2">
 			{#if profilePictureForm.data.current_filename}

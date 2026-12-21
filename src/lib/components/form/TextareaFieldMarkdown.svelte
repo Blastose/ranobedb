@@ -48,17 +48,15 @@
 		</label>
 		<div class="flex text-sm">
 			<button
-				class:active={view === 'edit'}
 				type="button"
-				class="view-button"
+				class={['view-button', { active: view === 'edit' }]}
 				onclick={() => {
 					view = 'edit';
 				}}>Markdown</button
 			>
 			<button
-				class:active={view === 'preview'}
 				type="button"
-				class="view-button"
+				class={['view-button', { active: view === 'preview' }]}
 				onclick={() => {
 					view = 'preview';
 				}}>Preview</button
@@ -73,9 +71,7 @@
 			cols={textareaCols}
 			rows={textareaRows}
 			{disabled}
-			class="input"
-			class:reset-padding={resetPadding}
-			class:error={$errors}
+			class={['input', { 'reset-padding': resetPadding, error: $errors }]}
 			aria-invalid={$errors ? 'true' : undefined}
 			bind:value={$value}
 			{...$constraints}
@@ -86,8 +82,10 @@
 		</div>
 	{/if}
 	<p
-		class:error-text-color={$value?.length >= ($constraints?.maxlength ?? Infinity)}
-		class="flex justify-end pt-1 text-sm"
+		class={[
+			'flex justify-end pt-1 text-sm',
+			{ 'error-text-color': $value?.length >= ($constraints?.maxlength ?? Infinity) },
+		]}
 	>
 		{$value?.trim()?.length || 0} / {$constraints?.maxlength} characters
 	</p>

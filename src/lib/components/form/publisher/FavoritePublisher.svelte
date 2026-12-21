@@ -1,11 +1,12 @@
 <script lang="ts">
-	import type { userListPublisherSchema } from '$lib/server/zod/schema';
+	import { fromAction } from 'svelte/attachments';
+	import type { userListPublisherSchema } from '#lib/server/zod/schema.ts';
 	import type { Infer, SuperValidated } from 'sveltekit-superforms';
 	import { superForm } from 'sveltekit-superforms';
-	import SubmitButton from '$lib/components/form/SubmitButton.svelte';
+	import SubmitButton from '#lib/components/form/SubmitButton.svelte';
 	import { tick } from 'svelte';
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
-	import type { Publisher } from '$lib/server/db/publishers/publishers';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
+	import type { Publisher } from '#lib/server/db/publishers/publishers.ts';
 	import HiddenInput from '../HiddenInput.svelte';
 
 	interface Props {
@@ -41,7 +42,7 @@
 	action="/api/i/user/publisher/{publisher.id}"
 	method="post"
 	class="flex flex-col gap-4"
-	use:enhance
+	{@attach fromAction(enhance)}
 >
 	<HiddenInput name="type" value={$form.type}></HiddenInput>
 	<div class="max-w-[10rem]">

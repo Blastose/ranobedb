@@ -1,9 +1,9 @@
-import type { publisherSchema } from '$lib/server/zod/schema';
+import type { publisherSchema } from '#lib/server/zod/schema.ts';
 import type { Infer } from 'sveltekit-superforms';
 import { RanobeDB } from '../db';
-import type { User } from '$lib/server/lucia/lucia';
+import type { User } from '#lib/server/lucia/lucia.ts';
 import { addChange } from '../change/change';
-import { hasVisibilityPerms, permissions } from '$lib/db/permissions';
+import { hasVisibilityPerms, permissions } from '#lib/db/permissions.ts';
 import { ChangePermissionError } from '../errors/errors';
 import { jsonArrayFrom } from 'kysely/helpers/postgres';
 import {
@@ -11,11 +11,11 @@ import {
 	type PublisherRelationHist,
 	type DB,
 	type PublisherRelType,
-} from '$lib/server/db/dbTypes';
+} from '#lib/server/db/dbTypes.ts';
 import type { Insertable, Kysely, Transaction } from 'kysely';
-import { arrayDiff } from '$lib/db/array';
-import { reverseRelationUpdateMarkdown } from '$lib/db/revision';
-import { publisherTypeReverseMap } from '$lib/db/dbConsts';
+import { arrayDiff } from '#lib/db/array.ts';
+import { reverseRelationUpdateMarkdown } from '#lib/db/revision.ts';
+import { publisherTypeReverseMap } from '#lib/db/dbConsts.ts';
 
 export class DBPublisherActions {
 	ranobeDB: RanobeDB;

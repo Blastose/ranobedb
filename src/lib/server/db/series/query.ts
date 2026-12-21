@@ -2,17 +2,17 @@ import {
 	listLabelsSchema,
 	seriesFiltersObjSchema,
 	seriesFiltersSchema,
-} from '$lib/server/zod/schema';
+} from '#lib/server/zod/schema.ts';
 import { superValidate, type Infer, type SuperValidated } from 'sveltekit-superforms';
 import { DBSeries } from './series';
 import { DeduplicateJoinsPlugin, sql, type Expression, type Kysely, type SqlBool } from 'kysely';
 import { type Language, type DB } from '../dbTypes';
-import type { User } from '$lib/server/lucia/lucia';
+import type { User } from '#lib/server/lucia/lucia.ts';
 import { zod4 } from 'sveltekit-superforms/adapters';
 import { paginationBuilderExecuteWithCount } from '../dbHelpers';
 import { getUserSeriesLabels } from '../user/series-list';
-import { dateStringToNumber } from '$lib/components/form/release/releaseDate';
-import { escapeRegex } from '$lib/db/match';
+import { dateStringToNumber } from '#lib/components/form/release/releaseDate.ts';
+import { escapeRegex } from '#lib/db/match.ts';
 
 export async function getSeries(params: {
 	currentPage: number;

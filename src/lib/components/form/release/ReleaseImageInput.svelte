@@ -18,14 +18,14 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
 	import { fileProxy, type Infer, type SuperForm } from 'sveltekit-superforms';
-	import type { releaseSchema } from '$lib/server/zod/schema';
-	import type { ReleaseEdit } from '$lib/server/db/releases/releases';
-	import Cover from '$lib/components/image/Cover.svelte';
+	import type { releaseSchema } from '#lib/server/zod/schema.ts';
+	import type { ReleaseEdit } from '#lib/server/db/releases/releases.ts';
+	import Cover from '#lib/components/image/Cover.svelte';
 	import CheckboxField from '../CheckboxField.svelte';
 	import TextField from '../TextField.svelte';
-	import ReleaseTitleDisplay from '$lib/components/display/ReleaseTitleDisplay.svelte';
-	import type { Language } from '$lib/server/db/dbTypes';
-	import { browser } from '$app/environment';
+	import ReleaseTitleDisplay from '#lib/components/display/ReleaseTitleDisplay.svelte';
+	import type { Language } from '#lib/server/db/dbTypes.ts';
+	import { browser } from '$app/env';
 
 	const COLLAPSED_COVER_COUNT = 4;
 	const IMAGE_PREVIEW_DEBOUNCE_MS = 300;

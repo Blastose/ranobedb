@@ -1,12 +1,12 @@
-import type { releaseSchema } from '$lib/server/zod/schema';
+import type { releaseSchema } from '#lib/server/zod/schema.ts';
 import type { Infer } from 'sveltekit-superforms';
 import { RanobeDB } from '../db';
-import type { User } from '$lib/server/lucia/lucia';
+import type { User } from '#lib/server/lucia/lucia.ts';
 import { addChange } from '../change/change';
-import { hasVisibilityPerms, permissions } from '$lib/db/permissions';
+import { hasVisibilityPerms, permissions } from '#lib/db/permissions.ts';
 import { ChangePermissionError } from '../errors/errors';
 import { jsonArrayFrom } from 'kysely/helpers/postgres';
-import { arrayDiff, arrayIntersection } from '$lib/db/array';
+import { arrayDiff, arrayIntersection } from '#lib/db/array.ts';
 import { sql, type Insertable, type Kysely, type Transaction } from 'kysely';
 import type {
 	DB,
@@ -14,8 +14,8 @@ import type {
 	ReleaseBookHist,
 	ReleasePublisher,
 	ReleasePublisherHist,
-} from '$lib/server/db/dbTypes';
-import { getTodayAsDateNumber } from '$lib/components/form/release/releaseDate';
+} from '#lib/server/db/dbTypes.ts';
+import { getTodayAsDateNumber } from '#lib/components/form/release/releaseDate.ts';
 import { generateNanoid, resizeImage, saveImageToR2 } from '../images/upload';
 import sizeOf from 'image-size';
 import { updateBookImageCache } from '../cron/book';

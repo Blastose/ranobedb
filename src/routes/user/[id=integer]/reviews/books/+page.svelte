@@ -1,6 +1,6 @@
 <script lang="ts">
-	import PageTitle from '$lib/components/layout/PageTitle.svelte';
-	import ReviewsUser from '$lib/components/review/ReviewsUser.svelte';
+	import PageTitle from '#lib/components/layout/PageTitle.svelte';
+	import ReviewsUser from '#lib/components/review/ReviewsUser.svelte';
 
 	let { data } = $props();
 

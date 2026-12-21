@@ -1,11 +1,11 @@
 <script lang="ts">
-	import TitleDisplay from '$lib/components/display/TitleDisplay.svelte';
-	import ReadingListBadge from '$lib/components/book/ReadingListBadge.svelte';
-	import Cover from '$lib/components/image/Cover.svelte';
-	import { relativeTime } from '$lib/utils/relative-time.js';
-	import type { Book } from '$lib/server/db/books/books';
-	import type { SeriesMany } from '$lib/server/db/series/series';
-	import Icon from '$lib/components/icon/Icon.svelte';
+	import TitleDisplay from '#lib/components/display/TitleDisplay.svelte';
+	import ReadingListBadge from '#lib/components/book/ReadingListBadge.svelte';
+	import Cover from '#lib/components/image/Cover.svelte';
+	import { relativeTime } from '#lib/utils/relative-time.ts';
+	import type { Book } from '#lib/server/db/books/books.ts';
+	import type { SeriesMany } from '#lib/server/db/series/series.ts';
+	import Icon from '#lib/components/icon/Icon.svelte';
 
 	interface Props {
 		title: string;
@@ -57,8 +57,10 @@
 						</div>
 						<div class="sub-text-alt px-1 text-xs">
 							{#if items.type === 'series'}
-								{@const vols_read = Number(
-									items.items[idx].vols_read?.volumes_read ?? items.items[idx].c_vols_read?.count,
+								{const vols_read = $derived(
+									Number(
+										items.items[idx].vols_read?.volumes_read ?? items.items[idx].c_vols_read?.count,
+									),
 								)}
 								{#if vols_read > 0}
 									<p>

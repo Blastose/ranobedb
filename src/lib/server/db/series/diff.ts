@@ -1,4 +1,4 @@
-import { DateNumber } from '$lib/components/form/release/releaseDate';
+import { DateNumber } from '#lib/components/form/release/releaseDate.ts';
 import {
 	generateSeriesBookChangeStringFromBooks,
 	generateSeriesRelationChangeStringFromSeries,
@@ -8,8 +8,8 @@ import {
 	getDiffWords,
 	pushIfNotUndefined,
 	type Diff,
-} from '$lib/components/history/utils.js';
-import type { DisplayPrefs } from '$lib/server/zod/schema';
+} from '#lib/components/history/utils.ts';
+import type { DisplayPrefs } from '#lib/server/zod/schema.ts';
 import type { SeriesHistFull } from './series';
 
 export function getSeriesDiffs(params: {

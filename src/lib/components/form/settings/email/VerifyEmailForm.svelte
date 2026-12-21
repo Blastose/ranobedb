@@ -1,12 +1,13 @@
 <script lang="ts">
-	import type { sendEmailVerificationSchema, verifyEmailSchema } from '$lib/server/zod/schema';
+	import { fromAction } from 'svelte/attachments';
+	import type { sendEmailVerificationSchema, verifyEmailSchema } from '#lib/server/zod/schema.ts';
 	import SuperDebug, { superForm, type Infer, type SuperValidated } from 'sveltekit-superforms';
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
-	import TextField from '$lib/components/form/TextField.svelte';
-	import SubmitButton from '$lib/components/form/SubmitButton.svelte';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
+	import TextField from '#lib/components/form/TextField.svelte';
+	import SubmitButton from '#lib/components/form/SubmitButton.svelte';
 	import Turnstile from '../../cf/Turnstile.svelte';
 	import PasswordField from '../../PasswordField.svelte';
-	import { PUBLIC_CF_TURNSTILE_SITE_KEY } from '$env/static/public';
+	import { PUBLIC_CF_TURNSTILE_SITE_KEY } from '$app/env/public';
 
 	interface Props {
 		sendEmailVerificationForm: SuperValidated<Infer<typeof sendEmailVerificationSchema>>;
@@ -70,7 +71,7 @@
 			method="post"
 			action="?/sendemailverificationcode"
 			class="flex max-w-lg flex-col gap-2"
-			use:enhanceE
+			{@attach fromAction(enhanceE)}
 		>
 			<PasswordField
 				form={sFormEmailVerify}
@@ -91,7 +92,12 @@
 			/>
 		</form>
 
-		<form method="post" action="?/verifyemail" class="flex max-w-lg flex-col gap-2" use:enhance>
+		<form
+			method="post"
+			action="?/verifyemail"
+			class="flex max-w-lg flex-col gap-2"
+			{@attach fromAction(enhance)}
+		>
 			<div class="flex flex-col gap-1">
 				<TextField form={sForm} field={'code'} type="text" placeholder="Code" label="Code" />
 			</div>

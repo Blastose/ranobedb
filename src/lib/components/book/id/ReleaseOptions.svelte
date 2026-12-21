@@ -1,13 +1,14 @@
 <script lang="ts">
-	import { addToast } from '$lib/components/toast/Toaster.svelte';
-	import type { BookOne } from '$lib/server/db/books/books';
+	import { fromAction } from 'svelte/attachments';
+	import { addToast } from '#lib/components/toast/Toaster.svelte';
+	import type { BookOne } from '#lib/server/db/books/books.ts';
 	import { superForm } from 'sveltekit-superforms';
 	import { DropdownMenu } from 'bits-ui';
 	import { fly } from 'svelte/transition';
-	import { userListReleaseStatus } from '$lib/db/dbConsts';
-	import Icon from '$lib/components/icon/Icon.svelte';
+	import { userListReleaseStatus } from '#lib/db/dbConsts.ts';
+	import Icon from '#lib/components/icon/Icon.svelte';
 	import type { SuperValidated, Infer } from 'sveltekit-superforms';
-	import type { userListReleaseSchema } from '$lib/server/zod/schema';
+	import type { userListReleaseSchema } from '#lib/server/zod/schema.ts';
 
 	interface Props {
 		release: BookOne['releases'][number];
@@ -84,7 +85,7 @@
 								class="flex flex-col"
 								action="/api/i/user/release/{release.id}"
 								method="POST"
-								use:enhance
+								{@attach fromAction(enhance)}
 							>
 								{#each userListReleaseStatus as status}
 									<DropdownMenu.Item
@@ -100,9 +101,10 @@
 										{#snippet child({ props: itemProps })}
 											<button
 												{...itemProps}
-												class="sidebar-item capitalize"
-												class:active={release.user_list_release?.release_status === status}
-												>{status}</button
+												class={[
+													'sidebar-item capitalize',
+													{ active: release.user_list_release?.release_status === status },
+												]}>{status}</button
 											>
 										{/snippet}
 									</DropdownMenu.Item>

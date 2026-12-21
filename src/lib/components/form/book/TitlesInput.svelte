@@ -1,6 +1,6 @@
 <script lang="ts" generics="T extends Record<string, unknown>, F extends FormPathArrays<T>">
-	import { langsWithoutRomaji, languageNames, languagesArray } from '$lib/db/dbConsts';
-	import type { Language } from '$lib/server/db/dbTypes';
+	import { langsWithoutRomaji, languageNames, languagesArray } from '#lib/db/dbConsts.ts';
+	import type { Language } from '#lib/server/db/dbTypes.ts';
 	import {
 		type SuperForm,
 		arrayProxy,
@@ -54,8 +54,7 @@
 				>{languageNames[title.lang]}
 				<input
 					placeholder="Title in {languageNames[title.lang]}"
-					class="input w-full"
-					class:error={$valueErrors[i]?.title}
+					class={['input w-full', { error: $valueErrors[i]?.title }]}
 					aria-invalid={$valueErrors[i]?.title ? 'true' : undefined}
 					type="text"
 					bind:value={$values[i].title}
@@ -67,8 +66,7 @@
 			{#if !langsWithoutRomaji.includes(title.lang)}
 				<input
 					placeholder="Romanization (leave empty if the title is already in romaji)"
-					class="input w-full"
-					class:error={$valueErrors[i]?.romaji}
+					class={['input w-full', { error: $valueErrors[i]?.romaji }]}
 					aria-invalid={$valueErrors[i]?.romaji ? 'true' : undefined}
 					type="text"
 					bind:value={$values[i].romaji}

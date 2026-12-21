@@ -1,6 +1,6 @@
 import { expressionBuilder, type AliasableExpression, type Expression, type SqlBool } from 'kysely';
 import type { DB, Language, TitlesCache } from './dbTypes';
-import type { LanguagePriority } from '$lib/server/zod/schema';
+import type { LanguagePriority } from '#lib/server/zod/schema.ts';
 
 export function titleSelection<Item extends 'book' | 'series'>(
 	item: Item,

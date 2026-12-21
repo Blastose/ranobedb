@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { languageCountryCode } from '$lib/db/dbConsts';
-	import type { Language } from '$lib/server/db/dbTypes';
-	import { flagUrl } from '$lib/components/db-links/db-ext-links';
+	import { languageCountryCode } from '#lib/db/dbConsts.ts';
+	import type { Language } from '#lib/server/db/dbTypes.ts';
+	import { flagUrl } from '#lib/components/db-links/db-ext-links.ts';
 
 	interface Props {
 		lang: Language;

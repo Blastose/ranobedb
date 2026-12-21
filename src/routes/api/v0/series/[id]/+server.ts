@@ -1,7 +1,7 @@
-import { db } from '$lib/server/db/db.js';
+import { db } from '#lib/server/db/db.ts';
 import type { RequestHandler } from './$types';
-import { error, json } from '@sveltejs/kit';
-import { DBSeries } from '$lib/server/db/series/series';
+import { error } from '@sveltejs/kit';
+import { DBSeries } from '#lib/server/db/series/series.ts';
 
 async function get(params: { id: number; locals: App.Locals }) {
 	const { id, locals } = params;
@@ -20,5 +20,5 @@ async function get(params: { id: number; locals: App.Locals }) {
 export type SeriesOneApi = Awaited<ReturnType<typeof get>>;
 
 export const GET: RequestHandler = async ({ params, locals }) => {
-	return json(await get({ id: Number(params.id), locals }));
+	return Response.json(await get({ id: Number(params.id), locals }));
 };

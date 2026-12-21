@@ -2,10 +2,10 @@ import { fail } from '@sveltejs/kit';
 import type { Actions } from './$types';
 import { superValidate, message } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
-import { userListBookSchema } from '$lib/server/zod/schema';
-import { defaultUserListLabelsMap } from '$lib/db/dbConsts';
-import { DBListActions } from '$lib/server/db/user/list';
-import { db } from '$lib/server/db/db';
+import { userListBookSchema } from '#lib/server/zod/schema.ts';
+import { defaultUserListLabelsMap } from '#lib/db/dbConsts.ts';
+import { DBListActions } from '#lib/server/db/user/list.ts';
+import { db } from '#lib/server/db/db.ts';
 
 export const actions = {
 	default: async ({ params, request, locals }) => {
