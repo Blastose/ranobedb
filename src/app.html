@@ -9,5 +9,17 @@
 	</head>
 	<body data-sveltekit-preload-data="hover">
 		<div style="display: contents">%sveltekit.body%</div>
+		<script>
+			if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+				try {
+					const index = history.state?.['sveltekit:metadata']?.historyIndex;
+					const saved = JSON.parse(sessionStorage.getItem('sveltekit:history-info'));
+					const position = saved?.[index]?.scroll;
+					if (position) window.scrollTo(position.x, position.y);
+				} catch {
+					//
+				}
+			}
+		</script>
 	</body>
 </html>
