@@ -41,7 +41,7 @@
 	{#if !data.user || data.homeDisplaySettings?.upcoming_releases}
 		<section>
 			<ReleaseBookImageCarousel
-				releases={data.upcomingReleases.releases}
+				releases={data.upcomingReleases}
 				heading="Upcoming releases"
 				viewAllLink="/releases?{data.upcomingReleasesFilters}"
 			/>
@@ -51,7 +51,7 @@
 	{#if !data.user || data.homeDisplaySettings?.recently_released}
 		<section>
 			<ReleaseBookImageCarousel
-				releases={data.recentlyReleased.releases}
+				releases={data.recentlyReleased}
 				heading="Recently released"
 				viewAllLink="/releases?{data.recentlyReleasedFilters}"
 			/>

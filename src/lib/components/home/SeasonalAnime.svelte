@@ -7,7 +7,7 @@
 	let { data }: { data: PageProps['data'] } = $props();
 </script>
 
-<BookCarousel viewAllLink={resolve('/seasonal-anime')}>
+<BookCarousel snapshotId="seasonal-anime" viewAllLink={resolve('/seasonal-anime')}>
 	{#snippet link()}
 		<h2 class="text-lg font-bold">{data.seasonalAnimeSeason} Anime</h2>
 	{/snippet}

@@ -1,22 +1,55 @@
 <script lang="ts">
+	import { snapshot } from '$app/navigation';
+	import { onDestroy, untrack } from 'svelte';
 	import Icon from '#lib/components/icon/Icon.svelte';
 	interface Props {
+		snapshotId: string;
 		link?: import('svelte').Snippet;
 		items?: import('svelte').Snippet;
 		viewAllLink?: string;
 	}
 
-	let { link, items, viewAllLink }: Props = $props();
+	let { snapshotId, link, items, viewAllLink }: Props = $props();
 
 	let width: number = $state(0);
 	let counter = $state(0);
 	let carouselContainer: HTMLDivElement | undefined = $state();
-	let numTracks = $derived(carouselContainer ? carouselContainer.scrollWidth / width - 1 : 1);
+	let numTracks = $derived(
+		carouselContainer && width ? carouselContainer.scrollWidth / width - 1 : 0,
+	);
+	let animation: { frame: number; target: number } | undefined;
+
+	snapshot({
+		id: untrack(() => `carousel:${snapshotId}`),
+		capture: () => ({
+			page: counter,
+			left: animation?.target ?? carouselContainer?.scrollLeft ?? 0,
+			width: carouselContainer?.clientWidth ?? 0,
+		}),
+		restore: (saved) => {
+			const container = carouselContainer;
+			if (!container || !container.clientWidth) return;
+			stopScrolling();
+			const pageWidth = container.clientWidth;
+			const lastPage = Math.ceil((container.scrollWidth - pageWidth) / pageWidth);
+			counter = Math.min(saved.page, lastPage);
+			container.scrollLeft = saved.width === pageWidth ? saved.left : counter * pageWidth;
+		},
+	});
+
+	function stopScrolling() {
+		clearTimeout(timeout);
+		if (animation) cancelAnimationFrame(animation.frame);
+		animation = undefined;
+	}
+
+	onDestroy(stopScrolling);
 
 	function scrollTo(element: HTMLElement | undefined, to: number, duration: number) {
 		if (!element) {
 			return;
 		}
+		stopScrolling();
 		const start = element.scrollLeft;
 		const change = to - start;
 		let currentTime = 0;
@@ -29,7 +62,9 @@
 				element.scrollLeft = val;
 			}
 			if (currentTime < duration) {
-				requestAnimationFrame(animateScroll);
+				animation = { frame: requestAnimationFrame(animateScroll), target: to };
+			} else {
+				animation = undefined;
 			}
 		}
 
@@ -46,19 +81,21 @@
 	let animationDuration = 1000;
 
 	let timeout: ReturnType<typeof setTimeout>;
-	let delay = 300;
-	function onWindowResize() {
+	function onWidthChange(nextWidth: number) {
+		if (width === nextWidth) return;
+		const previousWidth = width;
+		width = nextWidth;
 		clearTimeout(timeout);
+		if (!previousWidth || !width) return;
+
 		timeout = setTimeout(() => {
-			scrollTo(carouselContainer, 0, 1000);
+			scrollTo(carouselContainer, 0, animationDuration);
 			counter = 0;
-		}, delay);
+		}, 300);
 	}
 
 	let buttonDimensions = '28';
 </script>
-
-<svelte:window onresize={onWindowResize} />
 
 <div class="flex flex-col gap-2">
 	<div class="flex items-center justify-between">
@@ -95,7 +132,7 @@
 		</div>
 	</div>
 
-	<div class="grid overflow-x-hidden overflow-y-hidden" bind:clientWidth={width}>
+	<div class="grid overflow-x-hidden overflow-y-hidden" bind:clientWidth={null, onWidthChange}>
 		<div class="carousel-container overflow-x-hidden" bind:this={carouselContainer}>
 			{@render items?.()}
 		</div>

@@ -906,6 +906,8 @@ CREATE INDEX release_publisher_publisher_id_idx ON public.release_publisher USIN
 
 CREATE INDEX series_book_book_id_idx ON public.series_book USING btree (book_id);
 
+CREATE INDEX release_release_date_idx ON public.release USING btree (release_date);
+
 -- TODO This book and series index for user lists is needed because their respective ids are in a composite PK as the last item
 CREATE INDEX user_list_book_label_book_id_idx ON public.user_list_book_label USING btree (book_id);
 

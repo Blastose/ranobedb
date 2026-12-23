@@ -4,6 +4,13 @@
 	import TitleDisplay from '../display/TitleDisplay.svelte';
 	import Cover from '../image/Cover.svelte';
 
+	const titleSizes = {
+		default: 'text-sm sm:text-base',
+		xs: 'text-xs',
+		sm: 'text-sm',
+		base: 'text-base',
+	} as const;
+
 	interface Props {
 		book: {
 			title: string;
@@ -20,18 +27,27 @@
 			}>;
 		};
 		urlPrefix: string;
+		titleSize?: keyof typeof titleSizes;
+		reserveTwoTitleLines?: boolean;
 		blurTop?: boolean;
 		children?: import('svelte').Snippet;
 	}
 
-	let { book, urlPrefix, blurTop = false, children }: Props = $props();
+	let {
+		book,
+		urlPrefix,
+		titleSize = 'default',
+		reserveTwoTitleLines = false,
+		blurTop = false,
+		children,
+	}: Props = $props();
 </script>
 
 <a href="{urlPrefix}{book.id}" class="flex flex-col gap-1">
 	<Cover image={book.image} {blurTop} useDefaultCoverAspectRatio={true}>
 		{@render children?.()}
 	</Cover>
-	<p class="line-clamp-2 text-sm sm:text-base">
+	<p class={['line-clamp-2', titleSizes[titleSize], reserveTwoTitleLines && 'min-h-[2lh]']}>
 		<TitleDisplay
 			obj={{
 				lang: book.lang ?? 'en',

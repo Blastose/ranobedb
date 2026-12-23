@@ -6,7 +6,7 @@
 	let { data }: { data: PageProps['data'] } = $props();
 </script>
 
-<BookCarousel>
+<BookCarousel snapshotId="popular-series">
 	{#snippet link()}
 		<h2 class="text-lg font-bold">Most popular series</h2>
 	{/snippet}

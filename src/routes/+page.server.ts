@@ -12,7 +12,7 @@ import {
 	seasonalAnimeSeriesIds,
 	seasonalAnimeSeason,
 } from '#lib/server/db/series/seasonal-anime.ts';
-import { getReleases } from '#lib/server/db/releases/query.ts';
+import { getHomeReleases } from '#lib/server/db/releases/query.ts';
 import { z } from 'zod/v4';
 
 dayjs.extend(customParseFormat);
@@ -59,23 +59,21 @@ export const load = async ({ locals }) => {
 		zod4(releaseFiltersSchema),
 	);
 
-	const recentlyReleasedPromise = getReleases({
-		currentPage: 1,
+	const releaseOptions = {
 		db,
 		q: '',
 		listUser: locals.user,
 		currentUser: locals.user,
+	};
+	const recentlyReleasedPromise = getHomeReleases({
+		...releaseOptions,
 		form: recentlyReleasedForm,
-		limit: 10,
+		limit: 20,
 	});
-	const upcomingReleasesPromise = getReleases({
-		currentPage: 1,
-		db,
-		q: '',
-		listUser: locals.user,
-		currentUser: locals.user,
+	const upcomingReleasesPromise = getHomeReleases({
+		...releaseOptions,
 		form: upcomingReleasesForm,
-		limit: 10,
+		limit: 20,
 	});
 
 	const recentChangesPromise = dbChanges

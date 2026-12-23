@@ -200,7 +200,7 @@
 				<section>
 					<h2 class="text-lg font-bold">Series</h2>
 					<div class="flex flex-col gap-2">
-						<BookCarousel>
+						<BookCarousel snapshotId="book-series">
 							{#snippet link()}
 								<span>
 									<a class="link w-fit font-bold" href="/series/{book_series.id}"
